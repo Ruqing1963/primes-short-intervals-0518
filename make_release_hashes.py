@@ -40,6 +40,7 @@ FILES = [
     "gate_v2/audit_mid_dec_budget.py", "gate_v2/audit_mid_dec_budget.txt",
     "tex/paper4_short_intervals_0518.tex", "tex/paper4_short_intervals_0518.pdf",
     "tex/paper4_numerics_0518.tex",
+    "make_figures_0518.py", "tex/fig1_decision_tree_mid_dec.pdf", "tex/fig2_partition_0518.pdf", "tex/fig3_mid_share_levels.pdf",
     "make_release_hashes.py",
 ]
 missing = [f for f in FILES if not os.path.exists(os.path.join(HERE, f))]

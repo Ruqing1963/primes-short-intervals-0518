@@ -95,6 +95,42 @@ total & $0.99166$ & $0.99079$ \\
 \end{tabular}
 \end{table}
 
+Figure~\ref{fig:partition} shows the final partition: the contribution of each box, and the term which carries
+it. The boxes carried by $\mathrm{stop}(Q)$ lie in $E$, in the upper part of $A$ and in $D$ near $\al_1=\half$;
+elsewhere the decomposition is used. In the lower part of $C$ the bound is carried mostly by the stopped six-fold
+terms of the forward expansion, and in $D$ and $A$ mostly by the role reversal. The reversed five-fold terms of Mid
+carry the bound of $1787$ boxes, in $D$ and on bands of $C$, and make up at least a quarter of $\mathrm{dec}(Q)$ on
+$5901$ boxes
+(Figure~\ref{fig:mid-levels}\,(a)). Figure~\ref{fig:mid-levels}\,(b) shows how the refinement lowers the sum: the
+stopped two-fold terms fall from $0.597$ to $0.365$ as boxes pass from stopping to the decomposition, while the
+part of the role reversal, with Dec, rises from $0.158$ to $0.218$.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{fig2_partition_0518.pdf}
+\caption{(a) The $29\,067$ boxes of the final partition at $\theta=0.518$, each coloured by its contribution
+$W(Q)\min(\mathrm{stop}(Q),\mathrm{dec}(Q))$ to \eqref{eq:num-total} divided by its area, on a logarithmic scale;
+grey: bound $0$ ($77$ boxes); white: no box (outside the domain, or inside $B\cup F$, where the weight is $0$).
+(b) The term which carries the bound of each box: $\mathrm{stop}(Q)$ if $\mathrm{stop}(Q)\le\mathrm{dec}(Q)$, and
+otherwise the largest of the four parts of $\mathrm{dec}(Q)$ (four-fold terms stopped; six-fold terms stopped;
+reversed five-fold terms of Theorem~\ref{thm:mid}; reversed three-fold terms with Theorem~\ref{thm:dec}, including
+the cross-hyperplane cells); in parentheses, the numbers of boxes. The regions are those of \Pone{}, Section~4.1, at
+$\theta=0.518$. Both panels are drawn from the recorded final partition (script \file{make_figures_0518.py}).}
+\label{fig:partition}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{fig3_mid_share_levels.pdf}
+\caption{(a) The share of the reversed five-fold terms of Theorem~\ref{thm:mid} in $\mathrm{dec}(Q)$, for the
+$26\,469$ boxes carried by $\mathrm{dec}(Q)>0$; hatched: boxes carried by $\mathrm{stop}(Q)$, or with bound $0$.
+(b) The sum \eqref{eq:num-total} after each level of refinement, split by term as in
+Figure~\ref{fig:partition}\,(b): the final boxes of the earlier levels together with all boxes treated at the level
+(numbers below the bars). The bars are recomputed from the records of the run and reproduce its printed totals
+$1.21104$, $1.04913$, $0.99166$ (Table~\ref{tab:num-params}).}
+\label{fig:mid-levels}
+\end{figure}
+
 \subsection{Computational verification and numerical robustness}\label{ss:num-verification}
 
 \begin{sloppypar}

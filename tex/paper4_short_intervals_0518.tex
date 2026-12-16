@@ -2,6 +2,7 @@
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
 \usepackage{booktabs,array,enumitem}
 \usepackage[margin=1.15in]{geometry}
 \usepackage[colorlinks,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
@@ -141,6 +142,17 @@ different shape.
 $n'=h\,p_2p_3\,q\,k$ with two almost-prime variables $h$ and $k$. In \Pone{} both are stopped, with one layer of
 deductions each (the product lemma). Here the variable $k$ may instead be carried two Buchstab steps further, to
 terms $n'=h\,p_2p_3\,q\,q'q''k''$, before it is discarded.
+
+Figure~\ref{fig:tree} shows where the two continuations enter the choices which the computation makes on each box.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{fig1_decision_tree_mid_dec.pdf}
+\caption{The treatments among which the program chooses on each box (compare \Pone{}, Figure~1). Thick outlines,
+marked ``new'': the two continuations of this paper, Mid (Theorem~\ref{thm:mid}) for the five-fold terms of the
+forward expansion and Dec (Theorem~\ref{thm:dec}) for the positive terms of a role reversal. The outline colours of
+the terminal treatments are those of Figure~\ref{fig:partition}\,(b).}\label{fig:tree}
+\end{figure}
 
 Both mechanisms use only inputs which are already in \Pone{}: the sieve asymptotic formulae with three groups
 (\Pone{}, Lemmas~2.12 and~2.13), the Type~II region $\cG$ (\Pone{}, Definition~2.16), and the removal of

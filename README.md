@@ -130,6 +130,18 @@ python audit_mid_dec_budget.py          # < 5 s: comparisons of Mid and Dec, err
 The first two end with `RESULT: all checks passed`, the third with `RESULT: inventory of the new comparisons complete, every rule used` (exit code 0 in each case). Tests made before the main run (Paper 1 regression bit
 for bit on 145 boxes, thread determinism) are in `gate_v2/dr_tests/` (`DR_TESTS_REPORT.txt`, `PPS_REPORT.txt`).
 
+## Figures
+
+```
+python make_figures_0518.py     # < 1 min, single thread; needs numpy and matplotlib
+```
+
+writes `tex/fig1_decision_tree_mid_dec.pdf` (diagram of the treatments, with Mid and Dec),
+`tex/fig2_partition_0518.pdf` (the final partition: contribution of each box, and the term which carries it) and
+`tex/fig3_mid_share_levels.pdf` (share of Mid in dec(Q); the sum after each refinement level, split by term).
+Nothing is recomputed: the figures are drawn from the recorded final partition and the checkpoint of the run, and
+the script checks that the level totals reproduce those printed by the program.
+
 ## Files and SHA-256 digests
 
 The digests of all release files are in `SHA256SUMS.txt` (written by `make_release_hashes.py`); the principal ones
@@ -137,7 +149,8 @@ are printed in Table 4 of the paper.
 
 | file | role |
 |---|---|
-| `tex/paper4_short_intervals_0518.{tex,pdf}`, `tex/paper4_numerics_0518.tex` | the paper |
+| `tex/paper4_short_intervals_0518.{tex,pdf}`, `tex/paper4_numerics_0518.tex`, `tex/fig*.pdf` | the paper and its figures |
+| `make_figures_0518.py` | draws the figures from the records of the run |
 | `make_v2_dr_cpp.py` | generator of the directed program |
 | `bhp_gm_p3_v2_dr.cpp`, `ia_core.h` | the directed program |
 | `bhp_gm_p3_v2_dumpf.cpp` | floating-point program with Mid and Dec (input of the generator) |
