@@ -1,0 +1,22 @@
+theta = 0.51800   Gamma = 0.07170   beta0 = 0.27696   C++ (pointwise bounds, all reversal groupings); Proposition C ON, Guth-Maynard ON, mt = 6; TOL = 5e-06, maxlev = 2, maxref = 5000
+Proposition D ON (Guth-Maynard in D ON): 202^3 cells of width 0.0025 (in-cell refinement depth 2), accepted fraction 0.7019, table built in 0s
+v5: Guth-Maynard Proposition 12.1 ON (lower-corner test 5kap/6 <= g a- <= kap; g a > kap is covered by the mean value theorem)
+eps0 = 1e-05: every legality test tightened by 4 * eps0 = 4e-05 (beta0 above is the tightened value; c, delta of Propositions C, D = 0.00014)
+base grid 96 x 64+12; n3 = 12 (<= 7 bisections), n4 = 16 (<= 2), n5 = 10, n6 = 64, nq = 32, g-cells = 128; 29061 final outer boxes (levels [1138, 7948, 19975]), 25904062 alpha_3 cells, 45004s, 14 threads
+  history (level, boxes, total, s): (0, 4405, 1.2096, 4550)  (1, 12948, 1.0482, 16069)  (2, 19975, 0.9908, 45004)  
+  region (by box centre)    boxes  stop only  certified  decomposed
+  A                          4419    0.34713    0.29181       72.3%
+  B                            91    0.00291    0.00248       39.6%
+  C                         12637   18.64180    0.22290       99.3%
+  D                         11524    3.70491    0.33412       91.3%
+  E                           107    0.13095    0.13095        0.0%
+  F                            36    0.00282    0.00282        0.0%
+  -                           247    0.63168    0.00573       76.9%
+  by term: 2-fold stop 0.36472, 4-fold F* 0.20401, six-fold branch 0.20402, role reversal 0.21779, cross-hyperplane 0.00026  (sum 0.99079)
+  v5s: sec = 1, impmax = 1, dex = 1, dsec = 1, qfix = 1
+  paper4 Mid ON (mid = 1, nqm = 16, gqm = 32): of the six-fold branch 0.20402, six-fold stops 0.11887, Mid (reversed five-fold terms) 0.08516
+  Mid calls (all levels, incl. capped/discarded cells): alpha_5 cells rescued by Mid 641727636 (of which with zero cost 1666952), cells with neither grouping 3911805, cells where Mid beat the forward bound (mid=2) 0
+  per region, Mid part:  A 0.01681  B 0.00001  C 0.03491  D 0.03335  E 0.00000  F 0.00000  - 0.00007
+  v2: use_dec = 1 (nd1 = 6, nd2 = 8): q-cells tried 554313379, Dec available 214839410, Dec smaller than the product bound 212348250 (of which zero 63663094); wmirror = 0; boxes processed 29061 of 4405
+  v2: dec_no_d0_n1 = 1: D0 groupings with block 0 in N1 refused 840447739 (of which accepted by D1-D3 496526005); dec_fixed_level = 1: z lowered to ql 39289246 times, z2 lowered to q1l 264172926 times
+  TOTAL loss <= 0.99079    (< 1: PASS)

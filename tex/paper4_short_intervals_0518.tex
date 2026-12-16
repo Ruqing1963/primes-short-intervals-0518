@@ -1,0 +1,759 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,enumitem}
+\usepackage[margin=1.15in]{geometry}
+\usepackage[colorlinks,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\raggedbottom
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\half}{\tfrac12}
+\newcommand{\kap}{\kappa}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\al}{\alpha}
+\newcommand{\Fst}{F^{*}}
+\newcommand{\Pone}{\cite{P1}}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+
+\title[Primes in short intervals below the exponent $13/25$]{Primes in short intervals below the exponent $13/25$:\\
+a role reversal after five sieving primes}
+\author{Ruqing Chen}
+\address{Independent Researcher, Montreal, Quebec, Canada}
+\email{ruqing@hotmail.com}
+\thanks{\raggedright Code, computation records and source files:
+\url{https://github.com/Ruqing1963/primes-short-intervals-0518}; archived at Zenodo,
+\url{https://doi.org/10.5281/zenodo.25266794}.}
+\subjclass[2020]{Primary 11N05; Secondary 11N35, 11N36, 11M06}
+\keywords{Primes in short intervals, Harman's sieve, role reversal, stopping operator, computer-assisted proof, directed rounding}
+\date{December 15, 2026}
+
+\begin{document}
+
+\begin{abstract}
+In an earlier paper we showed that the interval $[x-x^{\theta},x]$ contains $\gg x^{\theta}/\log x$ primes for
+$\theta>13/25$, by a sieve decomposition in the framework of Baker, Harman and Pintz which is chosen box by box
+among all admissible continuations. Here we add two continuations to that list. In the first, a four-fold term is
+carried one Buchstab step further and the five-fold terms for which no forward step is available are treated by
+reversing the role of the largest prime; in the second, the positive terms which arise from a role reversal are
+carried two Buchstab steps further inside one of their two almost-prime variables before they are discarded. Both
+use only the arithmetic information of the earlier paper. We prove that, for $\theta\in(\half,\tfrac{13}{25}]$, the
+lower bound holds for every exponent greater than $\theta$ as soon as a certain explicit finite sum, an upper bound
+for the proportion of primes lost, is less than~$1$. For $\theta=0.518$ an evaluation of this sum over $29\,067$
+boxes, with outward rounding as in the earlier paper, gives the bound $0.99167$; hence the interval
+$[x-x^{\theta'},x]$ contains $\gg x^{\theta'}/\log x$ primes for every $\theta'>0.518$. The proof is
+computer-assisted. The partition, the weights, the total and the bounds of the stopped boxes have been checked
+independently of the program which computes the sum, and its decomposition bounds, including the two new branches,
+have been recomputed cell by cell by a second implementation on a sample of $24$ boxes; we state exactly what has
+and what has not been verified.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{Results}
+Let $\pi(x)$ denote the number of primes up to $x$. Baker, Harman and Pintz \cite{BHP} proved that
+$\pi(x)-\pi(x-x^{\theta})\gg x^{\theta}/\log x$ for $\theta=0.525$. In \Pone{} the exponent $13/25$ was obtained
+within their framework; the same exponent is claimed in \cite{Li23} by a different organisation of the sieve. The
+method of \Pone{} attaches to every $\theta$ a number $L(\theta)$, the \emph{loss}: an upper bound, given by a
+finite sum over boxes of the plane of the two largest sieving primes, for the proportion of primes which the
+sieve discards. The lower bound for $\pi(x)-\pi(x-x^{\theta})$ follows when $L(\theta)<1$. For $\theta=13/25$ the
+sum is $0.92738$; with the decomposition of \Pone{} it exceeds $1$ slightly below $13/25$.
+
+In this paper the set of admissible continuations of the decomposition is enlarged by two mechanisms, described in
+Section~\ref{ss:new}, and the sum is redefined accordingly; we denote the new sum by $L_{2}(\theta)$
+(Definition~\ref{def:L2}).
+
+\begin{theorem}\label{thm:main}
+Let $\half<\theta\le\tfrac{13}{25}$ and $0<\eps\le\eps_0=10^{-5}$. If $L_{2}(\theta)<1$, then for all sufficiently
+large $x$
+\[
+  \pi(x)-\pi(x-x^{\theta+\eps})\ \ge\ \bigl(1-L_{2}(\theta)+o(1)\bigr)\,\frac{x^{\theta+\eps}}{\log x}.
+\]
+Consequently $\pi(x)-\pi(x-x^{\theta'})\gg x^{\theta'}/\log x$ for every $\theta'>\theta$.
+\end{theorem}
+
+As in \Pone{}, the intervals have length $x^{\theta+\eps}$: the arithmetic inputs are mean value estimates on
+$[T_0,x^{1-\theta-\eps/2}]$, and the sum $L_2(\theta)$ is defined with every test of admissibility tightened by
+$4\eps_0$, so that it does not depend on $\eps\in(0,\eps_0]$.
+
+\begin{theorem}\label{thm:0518}
+For the partition and the parameters of Section~\ref{ss:num-params},
+\[
+  L_{2}(0.518)\ \le\ 0.99167 .
+\]
+Consequently, for every $\theta'>0.518$ and all sufficiently large $x$,
+\[
+  \pi(x)-\pi(x-x^{\theta'})\ \gg\ \frac{x^{\theta'}}{\log x},
+\]
+and for $0<\eps\le\eps_0$, $y=x^{0.518+\eps}$ and $x\ge x_0(\eps)$ the interval $[x-y,x]$ contains at least
+$0.008\,y/\log x$ primes.
+\end{theorem}
+
+The second assertion follows from the first by Theorem~\ref{thm:main}. The proof of the first is
+computer-assisted, in the same sense as the proof of \Pone{}, Theorem~1.2: the sum is evaluated by a program in
+which the quantities which enter the loss are rounded outwards operation by operation, and the tests of
+admissibility are protected by a margin which exceeds their error by several orders of magnitude
+(Section~\ref{ss:program} and Section~\ref{ss:num-verification}\,(iv)); this raised the total from $0.99079$, the
+value of the floating-point program, to $0.99167$ (in \Pone{}: from $0.92689$ to $0.92737$). What the proof uses
+is this program and the record of its run. The following has been checked independently of it
+(Section~\ref{ss:num-verification}): the partition, the weights and the total, exactly; the bounds of all boxes
+which are stopped, by a second implementation; and, on a sample of $24$ boxes, the decomposition bounds
+$\mathrm{dec}(Q)$ cell by cell, by a second implementation which contains the two new branches. The decomposition
+bounds of the other boxes, which carry $0.627$ of the total, and the table of Proposition~D are the output of the
+program alone; in \Pone{} the decomposition bounds were likewise compared on sample cells.
+
+\subsection{The two new continuations}\label{ss:new}
+We use the notation of \Pone{}: $p_i=x^{\al_i}$ are the sieving primes, $s_n=\al_1+\dots+\al_n$, and a term
+$T(p_1\cdots p_n,p_n)$ counts the integers $n'=p_1\cdots p_n\,h$ of the interval in which $h$ has no prime factor
+below $p_n$.
+
+\emph{Mid} (Section~\ref{sec:mid}). In \Pone{} a positive four-fold term $T(p_1\cdots p_4,p_4)$ is either
+stopped, or expanded once more, and in the second case \emph{every} five-fold term which arises must admit a
+further forward step. If one value of $\al_5$ fails, the whole four-fold term is stopped. Here a five-fold term
+which has no forward step may instead be treated by a role reversal of $p_1$: writing $n'=p_1\cdot e$ with
+$e=h\,p_2p_3p_4p_5$, one uses that $p_1$ is prime exactly when it has no prime factor below $p_1^{1/2}$, and sieves
+the cofactor of $e$. This requires an asymptotic formula for the five blocks $\{h,p_2,p_3,p_4,p_5\}$, which is
+tested box by box. The same device, for three blocks, is the role reversal of \cite{BHP} and \Pone{}; with five
+blocks it appears in \cite{Che26} in a different sieve problem, where the available arithmetic information has a
+different shape.
+
+\emph{Dec} (Section~\ref{sec:dec}). A role reversal produces positive terms counting
+$n'=h\,p_2p_3\,q\,k$ with two almost-prime variables $h$ and $k$. In \Pone{} both are stopped, with one layer of
+deductions each (the product lemma). Here the variable $k$ may instead be carried two Buchstab steps further, to
+terms $n'=h\,p_2p_3\,q\,q'q''k''$, before it is discarded.
+
+Both mechanisms use only inputs which are already in \Pone{}: the sieve asymptotic formulae with three groups
+(\Pone{}, Lemmas~2.12 and~2.13), the Type~II region $\cG$ (\Pone{}, Definition~2.16), and the removal of
+cross-conditions (\Pone{}, Proposition~2.19). No new estimate for Dirichlet polynomials enters. The gain comes from
+terms which the earlier decomposition had to stop for a combinatorial reason.
+
+\subsection{What does not help}
+Three further modifications were examined and are not used; we record them because they are natural. (i)
+Jutila's large value estimate with $k=3$, inserted into the level-set arguments of \Pone{}, changes the
+pointwise estimates of the loss by less than $10^{-4}$. (ii) Lemmas~16 and~17 of \cite{BHP}, which treat the
+region $\al_2>\beta_0$, can be restated on subregions for every $\theta>\half$, but the decomposition they
+allow does not lose less than stopping. (iii) The weights of \Pone{}, (4.2), can be replaced by their mirror
+image under $(\al_1,\al_2)\mapsto(1-\al_1-\al_2,\al_2)$ on any measurable part of $A\cup E$; for $\theta=0.5175$
+the mirrored terms, which admit no decomposition, lose more than the terms they replace. With the present
+decomposition a sample of $50$ boxes puts the sum for $\theta=0.5175$ near $1.09$, so that $0.518$ is close to the
+limit of the method as it stands.
+
+\subsection*{Use of artificial intelligence}
+The author used the large language model Claude (Anthropic) throughout this work: to write and revise the C++
+programs of the computation, in particular the directed-rounding program and the script which generates it
+(Section~\ref{ss:program}); to write the Python scripts of the independent checks and of the audit of the error
+budget (Section~\ref{ss:num-verification}); and to draft and revise the exposition and the analytical proofs,
+including Lemma~\ref{lem:V} on variable levels and Theorems~\ref{thm:mid} and~\ref{thm:dec}. The independent
+checks to which the computation was submitted, and the error budget for its tests of admissibility, are recorded in
+Section~\ref{ss:num-verification}; the scripts and their outputs are part of the archive and can be reproduced
+independently. All mathematical arguments, proofs, and computational certificates were verified by the author. No
+artificial intelligence system is an author of this paper, and the author takes full responsibility for its
+content.
+
+\section{The framework}\label{sec:frame}
+
+\subsection{Notation}
+Throughout, $\half<\theta\le\tfrac{13}{25}$, $\eps_0=10^{-5}$, $0<\eps\le\eps_0$, $w=2\theta-1$, $\kap=1-\theta$,
+$\beta_0=\half(3\theta-1)$, $\cL=\log x$, $y=x^{\theta+\eps}$, $y_1=x\exp(-3\cL^{1/3})$, $\varrho=y_1/x$,
+$T_0=\exp(\cL^{1/3})$, $T=x^{\kap-\eps/2}$, $\cA=[x-y,x)\cap\mathbb Z$ and $\cB=[x-y_1,x)\cap\mathbb Z$, as in
+\Pone{}, Section~1.5. For a set $\cC$ of integers, $\cC_d=\{n:\ dn\in\cC\}$ and
+$S(\cC_d,z)=\#\{n\in\cC_d:\ (n,P(z))=1\}$, $P(z)=\prod_{p<z}p$. The \emph{size} of $n$ is $|n|=\log n/\log x$.
+$\omega$ is Buchstab's function. A \emph{block} is a variable whose generating Dirichlet polynomial is of type
+(2.4) of \cite{BHP} (see \Pone{}, Section~2.2): a prime, or an integer without prime factors below a given level
+(which is split according to the number, at most $1/w$, of its prime factors), or a product of boundedly many of
+these. The functions $\nu(\al)$, $\al^{*}(\al)$ and $\Gamma(\theta)$ are those of \Pone{}, (2.11);
+$\Gamma(0.518)=242/3375$, the maximum in the definition of $\Gamma$ being attained at $g=7$.
+
+\subsection{The inputs}\label{ss:inputs}
+We use three statements of \Pone{}, called (I), (II) and (P) below. In \Pone{} they are formulated under the
+standing assumption $\tfrac{13}{25}\le\theta\le\tfrac{21}{40}$ of its Section~1.5. We first record why they hold,
+with the same proofs, for every $\half<\theta\le\tfrac{13}{25}$.
+
+\smallskip\noindent\textbf{The range of $\theta$.} The proofs of \Pone{}, Section~2, involve $\theta$ in three
+ways.
+
+\emph{(i) As a parameter.} The bound for prime polynomials on intervals, the large value estimates, Proposition~C
+and Proposition~D (\Pone{}, Lemmas~2.2--2.7, Propositions~2.8 and~2.10), the proof of \Pone{}, Lemma~2.13, and the
+removal of cross-conditions (\Pone{}, Lemma~2.18 and Proposition~2.19) contain $\theta$ only through $\kap$, $w$
+and $T=x^{\kap-\eps/2}$, and use no inequality for $\theta$. In particular Proposition~D holds for every
+$\theta\in(\half,1)$: its hypotheses (T) and (L) are conditions on the sizes $(a_0,a_1,a_2,k)$ in which $\kap$ is a
+parameter, and its proof combines the large value estimates for a block (\Pone{}, Lemma~2.7), Watt's theorem at
+well-spaced points (\Pone{}, Lemma~2.5) and the pointwise bound for a $\zeta$-factor of length $K>4U$. The proof of
+\Pone{}, Lemma~2.14 (levels depending on the variables), uses in addition $\Gamma(\theta)<\half(1-\theta)$, which
+holds for $\theta<\tfrac59$ because $\Gamma(\theta)\le2w$ (see (iii)). The two lemmas of \Pone{}, Section~2.9
+(Lemmas~2.21 and~2.22, on layers of width $y/x$), hold for $\half<\theta<\tfrac23$; where they are applied in
+\Pone{}, Section~4, the hypothesis \Pone{}, (2.18), holds with $\delta=\half w$ for every $\theta>\half$ (at
+$\theta=\tfrac{13}{25}$ this is the value $\delta=\tfrac1{50}$ used there).
+
+\emph{(ii) Through the lemmas of \cite{BHP}.} \Pone{}, Appendix~B, goes through the proofs of Lemmas~3, 4, 5, 8,
+10, 11, 12, 13 and~18 of \cite{BHP} and records every step at which a numerical property of $\theta$ is used. The
+outcome is: Lemmas~3 and~4 need $\theta<\tfrac7{11}$; Lemmas~5 and~8 use $\theta$ through identities which hold for
+$\half<\theta<\tfrac35$; Lemmas~10 and~11 need $\theta>\half$ only; Lemmas~13 and~18 use nothing further; and
+Lemma~12 holds for $\half<\theta\le\tfrac7{13}$ once the cap of the level is $\Gamma(\theta)$, given Lemma~9.
+Lemma~9 of \cite{BHP} is proved in \Pone{}, Appendix~B.8, for $\half<\theta<\tfrac47$ and every $g\in\mathbb N$.
+
+\emph{(iii) Through the cap $\Gamma(\theta)$.} With $w=2\theta-1$ the three terms in the definition of
+$\Gamma(\theta)$ are
+\[
+  2w,\qquad w+\frac{1-w}{4g-1},\qquad \frac{12gw-1}{4g-1},
+\]
+and the third is at least $w$ as soon as $(8g+1)w\ge1$. Hence $w<\Gamma(\theta)\le2w$ for every $\theta>\half$, the
+maximum over $g$ being attained because the minimum of the three terms tends to $w$ as $g\to\infty$. Moreover
+$\nu(\al)\ge w$: by the minimality of $h=h(\al)$ we have $\al\le\half-(h-1)w$, which is
+$2(\theta-\al)/(2h-1)\ge w$.
+
+The thresholds $\tfrac{11}{21}$ and $\tfrac{13}{25}$ enter \cite{BHP} only in the proofs of its Lemmas~16
+and~17 (\Pone{}, Appendix~B.9). These lemmas concern the region $\al_2>\beta_0$; they are used neither in \Pone{}
+nor here, where the terms with $\al_2>\beta_0$, in particular those of $E\cup F$, are stopped. Consequently the
+statements (I), (II), (P) below, and Proposition~D, hold for every $\half<\theta\le\tfrac{13}{25}$.
+
+\smallskip\noindent\textbf{(I) Groupings.} Finitely many blocks $b_1,\dots,b_r$ \emph{have a grouping} on a
+polyhedron $\Omega$ of sizes if they can be distributed into three groups $(M\mid N_1\mid N_2)$ whose sizes
+$(\al,\beta,\gamma)$ satisfy, at every point of $\Omega$, $0\le\al\le\half$ and one of the conditions $D_0$,
+$D_1$, $D_2$ of \Pone{}, Lemma~2.12, or $D_3$ of \Pone{}, Lemma~2.13 (with the same condition at every point). Then
+for every $\nu'\le\nu:=\inf_\Omega\nu(\al)$
+\begin{equation}\label{eq:asy}
+  \sum_{\Omega}S(\cA_{b_1\cdots b_r},x^{\nu'})=\frac{y}{y_1}\sum_{\Omega}S(\cB_{b_1\cdots b_r},x^{\nu'})
+  +O_A\bigl(y\cL^{-A}\bigr).
+\end{equation}
+We call $\nu$ the \emph{level} of the grouping. A sum for which \eqref{eq:asy} holds is said to have an asymptotic
+formula; the proofs give the error term in this form (\cite[Lemma~6]{BHP}; \Pone{}, (2.12)).
+
+\smallskip\noindent\textbf{(II) The region $\cG$.} \Pone{}, Definition~2.16: a configuration of blocks lies in
+$\cG$ if its sizes satisfy one of the conditions (II-9), (II-18), (II-C); the last two are used for at most five
+blocks. Sums over polyhedra of configurations in $\cG$ have an asymptotic formula (\Pone{}, Section~2.7 with
+Lemma~2.17, and Proposition~2.19).
+
+\smallskip\noindent\textbf{(P) Cross-conditions.} \Pone{}, Proposition~2.19: boundedly many conditions
+$\sum_i c_i|n_i|\le\gamma$ on the sizes of the variables, with coefficients $c_i$ from a fixed finite set, may be
+imposed on the sums in (I) and (II) without affecting the asymptotic formulae, provided that every condition is
+\emph{transversal}, that is, its coefficients are not all equal (\Pone{}, (2.16)); a condition on the product of
+all the variables alone is excluded (\Pone{}, Remark~2.20). The error term is uniform in the thresholds $\gamma$:
+in the proof of \Pone{}, Proposition~2.19, the implied constants depend on $A$, on the bounds for the numbers of
+variables and of conditions and on the set of coefficients; a threshold enters only through a factor of
+modulus~$1$ in the truncated Perron integral and through the position of the thin layer $|\ell-\gamma|<\Delta$,
+which is estimated uniformly.
+
+The cross-conditions introduced in this paper are transversal for the same reason as those listed in \Pone{},
+Table~1: every one of them is a condition on the sizes of named variables (the sieving primes, the prime factors
+of $h$, and $q$, $q'$, $q''$), in which the free block, that is the cofactor or, after a role reversal, the block
+$k$, $k'$ or $k''$, has coefficient $0$, while some named variable has a non-zero coefficient. This applies to the
+cells of $\al_5$ and the reversed five-fold terms in Mid (Theorem~\ref{thm:mid}), whose conditions on
+$\al_1=1-\gamma-\al_2-\dots-\al_5$ are those of the last row of \Pone{}, Table~1; to the conditions
+$z\le|q'|<|q|$, $2|q'|\le R$, $z'\le|q''|<|q'|$, $2|q''|\le R-|q'|$, the end points of the cells of $|q'|$, $|q''|$
+and the restriction of $\tilde h$ in Dec (Theorem~\ref{thm:dec}); and to the two conditions on the level which
+define the sets $\Omega_j$ in the proof of Lemma~\ref{lem:V}. In particular no condition of Mid or Dec is a
+condition on the total product alone, and Proposition~2.19 of \Pone{} applies to all of them.
+
+\smallskip\noindent\textbf{Restricted blocks.} In Section~\ref{sec:dec} there occurs a block $\tilde h$ of the
+following kind: an integer $h$ without prime factors below a given prime, which is either prime or has its least
+prime factor $g$ of size outside a finite union of intervals whose end points are affine functions of the sizes of
+the variables. After $h$ has been split according to the number of its prime factors $g_1\le\dots\le g_j$, the
+restriction is a set of cross-conditions on $|g_1|$. We call a grouping of blocks, one of which is restricted in
+this way, \emph{admissible} if it is of type $D_1$, $D_2$ or $D_3$, or of type $D_0$ with the restricted block in
+the group $M$. For admissible groupings (I) and (P) hold as stated, by the proof of \Pone{}, Proposition~2.19: the
+induction on the number of cross-conditions given there uses of the sum without cross-conditions only that its
+asymptotic formula persists, uniformly, when the prime variables are restricted to subintervals and twisted by
+$n^{i\tau}$, $|\tau|\ll T_0^{1/2}$. Now the proofs of \Pone{}, Lemmas~2.12 and~2.13, use of the polynomial $M$ in
+every case, and of $N_1$, $N_2$ in the cases $D_1$, $D_2$ (\cite[Lemmas~3, 4]{BHP}) and $D_3$ (Proposition~D), only
+that the coefficients are non-negative and bounded by a divisor function, and that the factor of size greater than
+$\tfrac1{13}$ satisfies \Pone{}, (2.2); the first two properties are not affected by restriction and twisting, and
+the third persists by \Pone{}, Lemma~2.18. In the case $D_0$ the proof of \cite[Lemma~5]{BHP} uses in addition the
+special form of $N_1$, which it decomposes by Heath-Brown's identity (\cite[Lemma~1]{BHP}). We do not use a
+restricted block in that position; the hypotheses of Theorem~\ref{thm:dec} are formulated accordingly. Restricted
+blocks occur in groupings nowhere else in this paper.
+
+\subsection{The stopping operator}
+For a non-negative term whose last sieving prime has size $a$ and whose cofactor has size $R$, and a measurable set
+$\cG^{0}$ of values $g\in[a,R/2]$ for which the configuration with the cofactor split as $g$, $R-g$ lies in $\cG$,
+\[
+  \Fst(R,a;\cG^{0})=\frac1a\,\omega\Bigl(\frac Ra\Bigr)-\int_{\cG^{0}}\omega\Bigl(\frac{R-g}{g}\Bigr)\frac{dg}{g^{2}}
+  \ \ge\ \frac1R
+\]
+(\Pone{}, Definition~3.1). Discarding the term after the deduction of the part with least prime factor in $\cG^{0}$
+costs $\int\Fst\,d\mu$, $d\mu=\prod_i d\al_i/\al_i$ (\Pone{}, Lemma~3.2). A \emph{decomposition} is a finite
+identity $S(\cA,x^{1/2})=\Sigma^{\rm asy}+\Sigma^{+}$ obtained by Buchstab's identity and role reversals, in which
+every term of $\Sigma^{\rm asy}$ has an asymptotic formula and $\Sigma^{+}\ge0$; its \emph{loss} is the density of
+$\Sigma^{+}$ on $\cB$ relative to $y_1/\cL$. By \Pone{}, Lemma~2.1, a decomposition of loss $L<1$ gives
+$\pi(x)-\pi(x-y)\ge(1-L+o(1))\,y/\cL$.
+
+\section{Three lemmas}\label{sec:lemmas}
+
+\subsection{Sums with a variable sieving level}
+The role reversal produces sums $\sum S(\cA_b,x^{\lambda})$ in which the level $\lambda$ depends on the summation
+variables. In \cite{BHP} such sums are used without comment when $\lambda$ does not exceed the level of a grouping.
+\Pone{}, Lemma~2.14, allows the level $\min(x^{\nu},Z_0)$, where $Z_0$ depends on the variables of the group $M$
+alone or is a prime variable of $N_1$ or $N_2$. The following lemma allows a level which is an affine function of
+the sizes of all the blocks.
+
+\begin{lemma}[Variable level]\label{lem:V}
+Let the blocks $b_1,\dots,b_r$ have a grouping on $\Omega$ with level $\nu$, let $\lambda_0>0$ be fixed, and let
+$\lambda$ be an affine function of their sizes, with rational coefficients, such that on $\Omega$
+\begin{equation}\label{eq:Vhyp}
+  \lambda_0\le\lambda\le\nu\qquad\text{and}\qquad\lambda\le1-\sum_{i\le r}|b_i|-\lambda_0 .
+\end{equation}
+Then, with $b=b_1\cdots b_r$,
+\begin{equation}\label{eq:V}
+  \sum_{\Omega}S\bigl(\cA_{b},x^{\lambda}\bigr)=\frac{y}{y_1}\sum_{\Omega}S\bigl(\cB_{b},x^{\lambda}\bigr)
+  +O_A\bigl(y\cL^{-A}\bigr).
+\end{equation}
+\end{lemma}
+
+The second condition in \eqref{eq:Vhyp} says that the level stays below the size of the cofactor of $b$ by a fixed
+amount.
+
+\begin{proof}
+Let $\eta=\cL^{-A}$, $\lambda_j=\lambda_0+j\eta$, $\lambda_j^{+}=\min(\lambda_{j+1},\nu)$ and
+$\Omega_j=\Omega\cap\{\lambda_j\le\lambda<\lambda_{j+1}\}$, $0\le j\le\eta^{-1}$. The sets $\Omega_j$ are
+disjoint and cover $\Omega$; each is $\Omega$ with two cross-conditions whose coefficients are those of $\lambda$,
+and only their thresholds depend on $j$. The grouping is a grouping on $\Omega_j$, with a level at least $\nu$.
+
+\emph{Fixed levels.} For every $j$ and every fixed level $\nu'\in[\lambda_0,\nu]$ the sums over $\Omega_j$ satisfy
+\eqref{eq:asy}, by (I) and (P). We claim that the error term is $O_{A'}(y\cL^{-A'})$ with a constant which does not
+depend on $j$ or on $\nu'$. To see this we follow the proof of \Pone{}, Lemma~2.13; the proof of \Pone{},
+Lemma~2.12, that is of \cite[Lemmas~12, 13]{BHP}, has the same steps, with \cite[Lemmas~5, 3, 4]{BHP} in the
+place of Proposition~D in the last. In the rest of this paragraph the notation, including the index $j$, is that
+of the proof of \Pone{}, Lemma~2.13. The level $z=x^{\nu'}$ occurs there in three places. First, in the conditions
+$(\mathrm C_j)$ of Step~1, as the upper end of the range $w_0\le p_j<\dots<p_1<z$ of the sieving primes produced by
+Buchstab's identity; in Step~2a these conditions are absorbed into the coefficients $a'_e$, whose bound
+$\tau(e)^{B+1}$ does not depend on $z$. Secondly, through the inequalities $p_i<x^{\nu'}\le x^{\nu(\al)}$, from
+which the hypotheses of \cite[Lemmas~10, 11]{BHP} and the bound $\Gamma(\theta)$ for the size of $p_{j+1}$ are
+derived (Steps~2a and~2b); these hold for every $\nu'\le\nu(\al)$. Thirdly, in Step~2b the range $[w_0,z)$ of
+$p_{j+1}$ is divided into at most $\cL^{A_1+1}$ short intervals, a number which does not depend on $z$. The number
+of sums obtained in Step~1 is $O(\log\cL)$, whatever the level, because the sieving primes exceed
+$w_0=\exp(\cL/\log\cL)$. The estimates which are then applied to each sum are \cite[Lemmas~6, 7, 8]{BHP},
+Lemma~9 of \cite{BHP} in the form of \Pone{}, Lemma~B.1, \Pone{}, Lemma~2.2, Shiu's bound \Pone{}, (2.13), and
+Proposition~D or \cite[Lemmas~3--5]{BHP}; the two cross-conditions which define $\Omega_j$ are removed by
+\Pone{}, Proposition~2.19 (they are transversal, since the sifted variable does not occur in them). The implied
+constants depend on $A'$, on $\eps$, on the exponent $B$ of the divisor bounds, on the bounds for the numbers of
+variables and of cross-conditions, and on the finite set of coefficients of the cross-conditions, but not on the
+lengths of the polynomials or on the thresholds. This proves the claim.
+
+\emph{Comparison.} For $\cC=\cA$ or $\cB$ the function $z\mapsto S(\cC_b,z)$ is non-increasing, and on $\Omega_j$ we
+have $\lambda_j\le\lambda\le\lambda_j^{+}$, so that
+\begin{equation}\label{eq:mono}
+  S(\cC_b,x^{\lambda_j^{+}})\le S(\cC_b,x^{\lambda})\le S(\cC_b,x^{\lambda_j}).
+\end{equation}
+The levels $\lambda_j$, $\lambda_j^{+}$ lie in $[\lambda_0,\nu]$ when $\Omega_j$ is not empty. From
+\eqref{eq:mono}, applied to $\cA$ and to $\cB$, and from \eqref{eq:asy} at these two levels,
+\begin{gather*}
+  \Bigl|\sum_{\Omega_j}S(\cA_b,x^{\lambda})-\frac y{y_1}\sum_{\Omega_j}S(\cB_b,x^{\lambda})\Bigr|
+  \le\frac y{y_1}\,\Delta_j+O_{A'}\bigl(y\cL^{-A'}\bigr),\\
+  \Delta_j=\sum_{\Omega_j}\bigl[S(\cB_b,x^{\lambda_j})-S(\cB_b,x^{\lambda_j^{+}})\bigr]\ge0 .
+\end{gather*}
+
+\emph{The sum of the $\Delta_j$.} The quantity $\Delta_j$ counts the integers $n=bm\in\cB$, $b\in\Omega_j$, in
+which the least prime factor $p$ of $m$ has size in $[\lambda_j,\lambda_{j+1})$. Write $m=pm'$. The case $m'=1$
+does not occur when $x$ is large: then $|p|=|n|-|b|\ge1-|b|-2\varrho/\cL$, while
+$|p|<\lambda_{j+1}\le\lambda+\eta\le1-|b|-\lambda_0+\eta$ by \eqref{eq:Vhyp}. Hence $m'>1$. All prime factors of
+$m'$ are at least $p\ge x^{\lambda_0}$, and $m'$ lies in an interval of length $Y=y_1/(bp)$, where
+$Y\ge\varrho\,m'\ge\varrho\,x^{\lambda_0}\ge x^{\lambda_0/2}$. An upper bound sieve of level $x^{\lambda_0/4}$ shows
+that the number of such $m'$ is $\ll Y/(\lambda_0\cL)$. By the prime number theorem the sum of $1/p$ over the
+primes with $\lambda_j\le|p|<\lambda_{j+1}$ is $\log(\lambda_{j+1}/\lambda_j)+O(\cL^{-2A})\ll\eta/\lambda_0$. Hence
+\[
+  \Delta_j\ll\frac{\eta\,y_1}{\lambda_0^{2}\cL}\sum_{b\in\Omega_j}\frac1b ,\qquad
+  \sum_j\Delta_j\ll_{r,\lambda_0}\frac{\eta\,y_1}{\cL},
+\]
+because the $\Omega_j$ are disjoint and $\sum_{b\in\Omega}1/b\ll_r1$ (each block is a prime, or an integer without
+small prime factors, of size in a fixed range bounded away from $0$). Summing over the at most $\eta^{-1}+1$ values
+of $j$ we find that the two sides of \eqref{eq:V} differ by $\ll\eta\,y/\cL+\eta^{-1}y\cL^{-A'}$, and we take
+$A'=2A$.
+\end{proof}
+
+Lemma~\ref{lem:V} is used in Lemma~\ref{lem:rev} below, for its last assertion (and through it in
+Theorem~\ref{thm:mid}), and in Remark~\ref{rem:dec}\,(i). In Theorem~\ref{thm:dec} all levels are fixed. For $r=3$
+the last assertion of Lemma~\ref{lem:rev} is obtained in \Pone{}, Section~4.3 (the paragraph after (4.8)), by a
+different argument, which applies for every $r$: where $\al_1/2\le\nu_r$, every integer $m\ge2$ with $em\in\cA$ and
+no prime factor below $x^{\nu_r}$ is prime, so that the sum at the level $x^{\al_1/2}$ equals the sum at the fixed
+level $x^{\nu_r}$.
+
+\subsection{Role reversal with \texorpdfstring{$r$}{r} blocks}
+
+\begin{lemma}[Reversal]\label{lem:rev}
+Let $r\ge3$ and let $\Omega$ be a polyhedron of sizes $(\al_1,\dots,\al_r)$ of a term $T(p_1\cdots p_r,p_r)$,
+which counts $n=p_1\cdot e$, $e=h\,p_2\cdots p_r$, where $h$ has size $c=1-s_r$ and no prime factor below $p_r$.
+Then
+\begin{equation}\label{eq:rev1}
+  \sum_{\Omega}T(p_1\cdots p_r,p_r)=\sum_{h,p_2,\dots,p_r}S\bigl(\cA_{e},(x/e)^{1/2}\bigr).
+\end{equation}
+If the $r$ blocks $\{h,p_2,\dots,p_r\}$ have a grouping on $\Omega$ with level $\nu_r$, then on the part of
+$\Omega$ where $\nu_r<\al_1/2$
+\begin{equation}\label{eq:rev2}
+  S\bigl(\cA_{e},x^{\al_1/2}\bigr)=S\bigl(\cA_{e},x^{\nu_r}\bigr)-\sum_{\nu_r\le|q|<\al_1/2}S(\cA_{eq},q),
+\end{equation}
+where the first term has an asymptotic formula and the terms $S(\cA_{eq},q)$ count $n=h\,p_2\cdots p_r\,q\,k$ with
+$k$ of size $\al_1-|q|$ and without prime factors below $q$; on the part where $\nu_r\ge\al_1/2$ the left side of
+\eqref{eq:rev2} has an asymptotic formula.
+\end{lemma}
+
+\begin{proof}
+\eqref{eq:rev1}: for $e$ and an integer $m\ge2$ with $em\in\cA$, $m$ is prime if and only if it has no prime
+factor below $(x/e)^{1/2}$. On the right of \eqref{eq:rev1} the conditions which involve $\al_1$ are imposed on
+$1-|e|$ instead of the true size of $m=p_1$; the two sides differ only on layers of width $O(y/x)$, which
+contribute $O(yx^{-\delta/2})$ on $\cA$ and $O(y_1\cL^{-A})$ on $\cB$ by \Pone{}, Lemmas~2.21 and~2.22, exactly as
+for $r=3$ in \Pone{}, Section~4.3 (``Exactness of (4.6)''); the conditions are the same, and the cofactor $h$ has
+size at least $\al_r\ge w$. After splitting $h$ according to the
+number ($\le1/w$) of its prime factors, the blocks are of type (2.4) of \cite{BHP} with non-negative coefficients.
+\eqref{eq:rev2} is Buchstab's identity, and its first term has an asymptotic formula by (I). The conditions which
+involve $\al_1=1-|e|$ (the definition of $\Omega$, $p_1>p_2$, the faces of a box) are linear in the sizes of the
+blocks and are removed by (P). The last assertion is Lemma~\ref{lem:V} with $\lambda=\half(1-|e|)=\half\al_1$ and
+$\lambda_0=\half w$: on the part in question $\lambda\le\nu_r$, and since $\al_1>\al_r\ge w$ we have
+$\lambda\ge\half w$ and $1-|e|-\lambda=\half\al_1\ge\lambda_0$, which is \eqref{eq:Vhyp}. (Alternatively, the
+argument of \Pone{} recalled after Lemma~\ref{lem:V} reduces this case to the fixed level $\nu_r$.) For $r=3$ the
+lemma is \Pone{}, (4.6)--(4.8).
+\end{proof}
+
+\subsection{The product of two deductions}
+
+\begin{lemma}[Product lemma with $t$ prime blocks]\label{lem:product}
+Consider the sum over $n=h\,m_1\cdots m_t\,q\,k$, where $m_1,\dots,m_t,q$ are primes of sizes
+$\beta_1,\dots,\beta_t,|q|$ in a polyhedron, $h$ has size $c$ and no prime factor below $x^{a_h}$, where $a_h$ is
+the size of one of the $m_j$, and $k$ has size $\varkappa$ and no prime factor below $q$. Let
+\[
+  \cG_h=\{g:\ (g,c-g,\beta_1,\dots,\beta_t,|q|,\varkappa)\in\cG\},\qquad
+  \cG_k=\{g':\ (c,\beta_1,\dots,\beta_t,|q|,g',\varkappa-g')\in\cG\},
+\]
+and let $\cG_h^{0}\subset\cG_h$, $\cG_k^{0}\subset\cG_k$ be finite unions of intervals whose end points are affine
+functions of $(c,\beta,|q|,\varkappa)$. Then the sum equals $\Sigma^{\rm asy}+\Sigma^{+}$, where
+$\Sigma^{+}\ge0$ has loss density
+\[
+  \Fst(c,a_h;\cG_h^{0})\,\Fst(\varkappa,|q|;\cG_k^{0})\qquad\text{with respect to}\quad
+  dc\,\prod_{j\le t}\frac{d\beta_j}{\beta_j}\,\frac{d|q|}{|q|}.
+\]
+\end{lemma}
+
+\begin{proof}
+For $t=2$ this is \Pone{}, Lemma~3.3, and the proof given there does not use the value of $t$. We recall its
+three steps. Let $S_1$ be the set of pairs $(h,k)$ in which $h=gh'$ has least prime factor $g$ with
+$|g|\in\cG_h^{0}$; $S_2$ the set of pairs not in $S_1$ in which $k=g'k'$ has least prime factor $g'$ with
+$|g'|\in\cG_k^{0}$; $S_3$ the rest. The sum over $S_1$ is a sum over the blocks $(g,h',m_1,\dots,m_t,q,k)$ on a
+polyhedron inside $\cG$ and has an asymptotic formula by (II) and (P). The sum over $S_2$ is a sum over the blocks
+$(h,m_1,\dots,m_t,q,g',k')$ inside $\cG$, in which $h$ is restricted to be prime or to have its least prime factor
+outside $\cG_h^{0}$. The restriction is harmless: where the group containing $h$ needs only coefficients bounded by
+a divisor function, any restriction is allowed; if $h$ alone is the block $L$ of (II-9), then
+$c<\Gamma(\theta)\le2w\le2a_h$, so that $h$ is prime; and where a bound of prime type is needed, $h$ is split
+according to the number of its prime factors, and the restriction becomes a cross-condition on the size of the
+least one, removed by (P). Finally $S_3$ is a product set: for fixed $(h,m,q)$ the number of admissible $k$ with
+$hm_1\cdots m_tqk\in\cB$ is $(1+o(1))\,y_1(hm_1\cdots m_tq\,\cL)^{-1}\Fst(\varkappa,|q|;\cG_k^{0})$, because
+$\cG_k^{0}$ depends on $h$ through its size only, and the sum of $1/h$ over the admissible $h$ of size in $dc$ is
+$\Fst(c,a_h;\cG_h^{0})\,dc$.
+\end{proof}
+
+With $t\ge3$ the configurations in $\cG_h$, $\cG_k$ have at least seven blocks, so that by the convention of (II)
+only (II-9) is used for them.
+
+\section{Mid: a role reversal after five sieving primes}\label{sec:mid}
+
+\begin{theorem}[Mid]\label{thm:mid}
+Let $\Omega_4$ be a polyhedron of sizes of a positive four-fold term $T(p_1\cdots p_4,p_4)$. Suppose that
+\begin{enumerate}[label=\textup{(M\arabic*)},leftmargin=3.2em]
+\item the blocks $\{p_1,\dots,p_4\}$ have a grouping on $\Omega_4$, with level $\nu_4$;
+\item the range $[\nu_4,\al_4)$ of $\al_5$ is divided into finitely many intervals, on each of which, together
+with $\Omega_4$, one of the following holds:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item the six blocks $(\al_1,\dots,\al_5,1-s_5)$ lie in $\cG$;
+\item the blocks $\{p_1,\dots,p_5\}$ have a grouping, with level $\nu_5$;
+\item the five blocks $\{h,p_2,p_3,p_4,p_5\}$, where $h$ has size $\gamma=1-s_5$ and no prime factor below $p_5$,
+have a grouping, with level $\nu_r$.
+\end{enumerate}
+\end{enumerate}
+Then $\sum_{\Omega_4}T(p_1\cdots p_4,p_4)=\Sigma^{\rm asy}+\Sigma^{+}$ with $\Sigma^{+}\ge0$ of loss density, with
+respect to $\prod_{i\le4}d\al_i/\al_i$, at most
+\begin{multline}\label{eq:mid}
+  \int_{\textup{(b)}}\int_{\substack{\nu_5\le\al_6<\al_5\\ \notin\cG}}\Fst(1-s_6,\al_6;\cG^{0})\,
+  \frac{d\al_6}{\al_6}\frac{d\al_5}{\al_5}\\
+  +\ \al_1\int_{\textup{(c)}}\int_{\substack{\nu_r\le|q|<\al_1/2\\ (h,p_2,\dots,p_5,q,k)\notin\cG}}
+  \Fst(\gamma,\al_5;\cG_h^{0})\,\Fst(\al_1-|q|,|q|;\cG_k^{0})\,\frac{d|q|}{|q|}\frac{d\al_5}{\al_5},
+\end{multline}
+where $\cG_h^{0}$, $\cG_k^{0}$ are as in Lemma~\ref{lem:product} with $t=4$ and $\varkappa=\al_1-|q|$.
+\end{theorem}
+
+\begin{proof}
+By (M1) and Buchstab's identity,
+\[
+  T(p_1\cdots p_4,p_4)=T(p_1\cdots p_4,x^{\nu_4})-\sum_{\nu_4\le\al_5<\al_4}T(p_1\cdots p_5,p_5),
+\]
+and the first term has an asymptotic formula. As in \Pone{}, (4.5), the identity is used with the level
+$\min(x^{\nu_4},p_4)$ in its first term, which has an asymptotic formula by \Pone{}, Lemma~2.14, so that the sum is
+empty at the points with $\al_4\le\nu_4$; the same convention applies to the level $\nu_5$ in (b). The five-fold
+terms enter with a negative sign and must all be treated; the
+intervals of (M2) are separated by (P). On the intervals of type (a) the terms have an asymptotic formula by
+(II). On those of type (b) one more Buchstab step gives positive six-fold terms; those in $\cG$ are evaluated and
+the others are stopped, which gives the first integral (this is the forward expansion of \Pone{},
+Section~4.2). On the intervals of type (c) we apply Lemma~\ref{lem:rev} with $r=5$: the five-fold terms become
+terms with an asymptotic formula plus the positive terms $\sum S(\cA_{eq},q)$, $e=hp_2\cdots p_5$, which count
+$n=h\,p_2p_3p_4p_5\,q\,k$. The part where the seven blocks lie in $\cG$ has an asymptotic formula. To the rest we
+apply Lemma~\ref{lem:product} with $t=4$, $a_h=\al_5$: its loss density is the product of the two stopping
+operators with respect to $d\gamma\prod_{2\le i\le5}d\al_i/\al_i\cdot d|q|/|q|$, and for fixed $\al_2,\dots,\al_5$
+we have $d\gamma=d\al_1=\al_1\,d\al_1/\al_1$.
+\end{proof}
+
+\begin{remark}\label{rem:mid}
+(i) Condition (c) is not automatic; it is tested on each cell of $\al_5$. If on some interval none of (a), (b),
+(c) holds, the theorem does not apply and the four-fold term is stopped. (ii) In the computation branch (c) is
+used only on the intervals where (b) fails. Using the smaller of the two bounds where both are available changes
+the total by about $10^{-4}$ in the tests we made.
+\end{remark}
+
+\section{Dec: two further steps after a role reversal}\label{sec:dec}
+
+Let $\Omega_3$ be a polyhedron of sizes of a negative three-fold term $-T(p_1p_2p_3,p_3)$ on which the three
+blocks $\{h,p_2,p_3\}$, $|h|=c=1-s_3$, have a grouping with level $\nu_r$. By Lemma~\ref{lem:rev} and
+Lemma~\ref{lem:product} with $t=2$ (this is \Pone{}, Section~4.3) the term equals a sum with an asymptotic formula
+plus positive terms $\sum S(\cA_{hp_2p_3q},q)$, $\nu_r\le|q|<\al_1/2$, and the terms whose five blocks
+$(h,p_2,p_3,q,k)$ are not in $\cG$ lose at most
+\begin{equation}\label{eq:prod}
+  \al_1\,\Fst(c,\al_3;\cG_h^{0})\,\Fst(\al_1-|q|,|q|;\cG_k^{0})
+\end{equation}
+with respect to $\prod_{i\le3}d\al_i/\al_i\cdot d|q|/|q|$. The next theorem gives a second bound for the same
+terms.
+
+\begin{theorem}[Dec]\label{thm:dec}
+In this situation let $J$ be an interval and let $\Omega$ be the set of $(\al_1,\al_2,\al_3,|q|)$ with
+$(\al_1,\al_2,\al_3)\in\Omega_3$, $|q|\in J$ and $\nu_r\le|q|<\al_1/2$; assume that $(h,p_2,p_3,q,k)\notin\cG$ on
+$\Omega$. Write $R=\al_1-|q|$. Let
+\[
+  \cG_h^{0}\subset\{g:\ (g,c-g,\al_2,\al_3,|q|,R)\in\cG\},
+\]
+in which $k$ is one block, be a finite union of intervals whose end points are affine functions of
+$(c,\al_2,\al_3,|q|)$, and let $\tilde h$ denote the block $h$ restricted to be prime or to have its least prime
+factor of size outside $\cG_h^{0}$. Suppose that
+\begin{enumerate}[label=\textup{(D\arabic*)},leftmargin=3.2em]
+\item the four blocks $\{\tilde h,p_2,p_3,q\}$ have on $\Omega$ a grouping which is admissible in the sense of
+Section~\ref{ss:inputs}, that is, a grouping of type $D_1$, $D_2$ or $D_3$, or a grouping of type $D_0$ in which
+$\tilde h$ does not belong to the group $N_1$; and $z$ is a number with $w\le z\le\inf_J|q|$ which does not exceed
+the level of this grouping;
+\item the range $z\le|q'|<|q|$, $2|q'|\le R$ of $|q'|$ is divided into finitely many intervals, with end points
+affine in $(\al_1,\al_2,\al_3,|q|)$, on each of which, together with $\Omega$, one of the following holds: either
+the six blocks $(\tilde h,p_2,p_3,q,q',k')$, $|k'|=R-|q'|$, lie in $\cG$; or the five blocks
+$\{\tilde h,p_2,p_3,q,q'\}$ have an admissible grouping (of type $D_1$, $D_2$ or $D_3$, or of type $D_0$ with
+$\tilde h$ not in $N_1$), and a number $z'$ is given with $w\le z'\le\inf|q'|$ on the interval which does not
+exceed the level of this grouping.
+\end{enumerate}
+Then the positive terms $\sum_{\Omega}S(\cA_{hp_2p_3q},q)$ equal $\Sigma^{\rm asy}+\Sigma^{+}$ with
+$\Sigma^{+}\ge0$ of loss density, with respect to $\prod_{i\le3}d\al_i/\al_i\cdot d|q|/|q|$, at most
+\begin{equation}\label{eq:dec}
+  \al_1\,\Fst(c,\al_3;\cG_h^{0})\int\!\!\int\frac{1}{|q''|}\,
+  \omega\Bigl(\frac{R-|q'|-|q''|}{|q''|}\Bigr)\frac{d|q'|}{|q'|}\frac{d|q''|}{|q''|},
+\end{equation}
+the integral being over the $|q'|$ with $z\le|q'|<|q|$, $2|q'|\le R$ and $(\tilde h,p_2,p_3,q,q',k')\notin\cG$,
+and the $|q''|$ with $z'\le|q''|<|q'|$, $2|q''|\le R-|q'|$ and $(\tilde h,p_2,p_3,q,q',q'',k'')\notin\cG$,
+$|k''|=R-|q'|-|q''|$.
+\end{theorem}
+
+\begin{proof}
+Write $e=hp_2p_3$, $R'=R-|q'|$, $R''=R'-|q''|$, so that $x^{R}=x/(eq)$ and $x^{R'}=x/(eqq')$; recall
+$\varrho=y_1/x$. All sums are over $\Omega$; faces, orderings and end points of intervals are linear conditions on
+the sizes, removed by (P). Note that $q<x^{\al_1/2}\le x^{1/4}$, that $R>\half\al_1\ge\half w$, and that
+$y/x=x^{\theta+\eps-1}<x^{-1/4}$.
+
+\emph{Step 0: the deduction in $h$.} Let $S_1$ be the set of $h=gh'$, $h'>1$, whose least prime factor $g$ has
+$|g|\in\cG_h^{0}$, and $S_1^{c}$ its complement. Trivially
+\begin{equation}\label{eq:d0}
+  \sum S(\cA_{eq},q)=\sum_{h\in S_1}S(\cA_{eq},q)+\sum_{h\in S_1^{c}}S(\cA_{eq},q).
+\end{equation}
+The first sum counts $n=g\,h'p_2p_3\,q\,k$, six blocks on a polyhedron inside $\cG$, and has an asymptotic
+formula by (II). In it $k$ is a single block; the set $\cG_h^{0}$ does not involve $q'$, $q''$. Since
+\eqref{eq:d0} and the identities below hold for each fixed $(h,p_2,p_3,q)$, restricting the latter to
+$h\in S_1^{c}$ is legitimate. The block $h$ restricted to $S_1^{c}$ is the block $\tilde h$ of the statement. Its
+coefficient is non-negative. After splitting according to the number $j\le1/w$ of prime factors
+$g_1\le\dots\le g_j$ of $h$, the restriction is void for $j=1$ and, for $j\ge2$, is the condition that $|g_1|$ lies
+in one of finitely many intervals whose end points are affine in $(c,\al_2,\al_3,|q|)$. For each $j$ these are
+cross-conditions, linear in the sizes $|g_1|,\dots,|g_j|,\al_2,\al_3,|q|$ since $c=|g_1|+\dots+|g_j|$; thus
+$\tilde h$ is a restricted block in the sense of Section~\ref{ss:inputs}. The criteria for groupings and for $\cG$
+involve sizes only.
+
+\emph{Step 1.} For $h\in S_1^{c}$, since $x^{z}\le q$ by (D1), Buchstab's identity gives
+\begin{equation}\label{eq:d1}
+  S(\cA_{eq},q)=S(\cA_{eq},x^{z})-\sum_{z\le|q'|<|q|}S(\cA_{eqq'},q'),
+\end{equation}
+and the same with $\cB$. The sum $\sum S(\cA_{eq},x^{z})$, over the four blocks $\{\tilde h,p_2,p_3,q\}$ at the
+fixed level $z$, has an asymptotic formula by (I) and (P), which apply because the grouping of (D1) is admissible.
+
+\emph{Step 2: the terms of \eqref{eq:d1} with $2|q'|>R$.} A term $S(\cC_{eqq'},q')$, $\cC=\cA$ or $\cB$, counts
+$n=eqq'k'\in\cC$ with $k'$ free of prime factors below $q'$, so that $k'=1$ or $k'\ge q'$. If $k'\ge q'$, then
+$q'^{2}\le n/(eq)\le x^{R}$, that is $2|q'|\le R$. Hence the terms with $2|q'|>R$ count only the integers
+$n=eqq'$, in which $n/(eq)=q'<q$. For $\cC=\cA$ there are none: $q^{2}<x/e$ and $n\ge x-y$ give
+$n/(eq)>q(1-y/x)>q-1$, because $q\le x^{1/4}<x/y$, and so the integer $n/(eq)$ is at least $q$. For $\cC=\cB$ the
+same computation gives $q(1-\varrho)<q'<q<(x/e)^{1/2}$ and $q^{2}>(x/e)(1-\varrho)$; hence, for given $e$, both $q$
+and $q'$ lie in an interval of length $2\varrho\,(x/e)^{1/2}$, which exceeds $1$ since $x/e\ge x^{w}$. The number
+of these $n$ is therefore
+\[
+  \ll\sum_{e}\varrho^{2}\,\frac xe\ll\varrho^{2}x\,\cL=\varrho\,y_1\cL\ll_A y_1\cL^{-A}.
+\]
+So the terms of \eqref{eq:d1} with $2|q'|>R$ vanish on $\cA$ and are negligible on $\cB$; they have an asymptotic
+formula trivially, and from now on $2|q'|\le R$, a cross-condition.
+
+\emph{Step 3: the remaining terms of \eqref{eq:d1}.} They are negative and must all be treated. On the intervals
+of (D2) where the six blocks lie in $\cG$ they have an asymptotic formula by (II); the restriction of $h$ is
+harmless there for the reasons given in the proof of Lemma~\ref{lem:product}: for six blocks only (II-9) is used,
+in which a group $M$ or $N$ needs only coefficients bounded by a divisor function, a group $L$ containing a second
+block is of prime type because that block is, and if $\tilde h$ alone is the group $L$ then
+$c<\Gamma(\theta)\le2w\le2\al_3$, so that $h$ is prime and the restriction is void. On the other intervals,
+since $x^{z'}\le q'$,
+\begin{equation}\label{eq:d2}
+  S(\cA_{eqq'},q')=S(\cA_{eqq'},x^{z'})-\sum_{z'\le|q''|<|q'|}S(\cA_{eqq'q''},q''),
+\end{equation}
+and the same with $\cB$, where the first term, a sum over the five blocks $\{\tilde h,p_2,p_3,q,q'\}$ at the fixed
+level $z'$, has an asymptotic formula by (I) and (P) for admissible groupings.
+
+\emph{Step 4: the terms of \eqref{eq:d2}.} They enter with a positive sign and count
+$n=\tilde h\,p_2p_3\,q\,q'q''k''$ with $q''<q'$ and $k''$ free of prime factors below $q''$, so that $k''=1$ or
+$k''\ge q''$. The case $k''=1$ is treated as in Step~2. Here $n/(eqq')=q''<q'$, while $x^{R'}\ge q'$ because
+$2|q'|\le R$. For $\cC=\cA$ this is impossible, since $n/(eqq')>x^{R'}(1-y/x)\ge q'(1-y/x)>q'-1$. For $\cC=\cB$ it
+gives $q'(1-\varrho)<q''<q'$ and $q'q''\in(x^{R}(1-\varrho),x^{R}]$; for given $e$ and $q$ both $q'$ and $q''$ lie
+in an interval of length $\ll\varrho\,x^{R/2}$, which exceeds $1$ since $R\ge\half w$, and the number of these $n$
+is $\ll\sum_{e,q}\varrho^{2}x/(eq)\ll\varrho\,y_1\cL^{2}$, which is negligible. In the remaining terms
+$k''\ge q''$, hence $2|q''|\le R'$, and $k''$ has size $R''+O(1/\cL)$. The part in which the seven blocks
+$(\tilde h,p_2,p_3,q,q',q'',k'')$ lie in $\cG$ has an asymptotic formula, as in Step~3. The rest is $\Sigma^{+}$;
+it is non-negative, and no negative term is left: by \eqref{eq:d0}--\eqref{eq:d2} the sum
+$\sum_\Omega S(\cA_{eq},q)$ equals a combination of sums with asymptotic formulae plus $\Sigma^{+}$, and the same
+identity holds for $\cB$.
+
+\emph{Step 5: the loss.} The conditions which define $\Sigma^{+}$ are $h\in S_1^{c}$, which involves the structure
+of $h$ and the sizes $(c,\al_2,\al_3,|q|)$, and conditions on the sizes $(c,\al_2,\al_3,|q|,|q'|,|q''|)$ alone. For
+fixed $(h,p_2,p_3,q,q',q'')$ the number of admissible $k''$ in $\cB$ is, by \Pone{}, (3.1),
+\[
+  (1+o(1))\,\frac{y_1}{hp_2p_3qq'q''\,\cL}\cdot\frac1{|q''|}\,\omega\Bigl(\frac{R''}{|q''|}\Bigr).
+\]
+Summation over $q''$ and $q'$ gives the double integral in \eqref{eq:dec}, a function of $(c,\al_2,\al_3,|q|)$,
+and the sum of $1/h$ over $h\in S_1^{c}$ of size in $dc$ is $\Fst(c,\al_3;\cG_h^{0})\,dc$, by \Pone{}, (3.3). For
+fixed $\al_2,\al_3$, $dc=d\al_1=\al_1\,d\al_1/\al_1$.
+\end{proof}
+
+\begin{remark}\label{rem:dec}
+(i) The hypotheses $z\le\inf_J|q|$ and $z'\le\inf|q'|$ make \eqref{eq:d1}, \eqref{eq:d2} identities at fixed
+levels. Without them the parts $|q|\le z$, $|q'|\le z'$ can be treated by Lemma~\ref{lem:V} at no cost; the
+computation does not use this (option \file{dec_fixed_level=1}; on the box where we compared the two versions the
+bound changed by a relative $8\times10^{-7}$). (ii) Hypotheses (D1) and (D2) ask for admissible groupings: a
+grouping in which $\tilde h$ lies in the group $N_1$ is used only if it satisfies $D_1$, $D_2$ or $D_3$, and not on
+the strength of $D_0$ alone. This is a choice. $D_0$ is the one case in which the proof of the sieve asymptotic
+formula uses more of the polynomial $N_1$ than a divisor bound and a pointwise bound (Section~\ref{ss:inputs}), so
+that a restricted block in that position would require an extension of \cite[Lemma~5]{BHP}; with the present
+hypothesis nothing beyond \Pone{} is needed. The program makes the same choice (option \file{dec_no_d0_n1=1}).
+(iii) The set $\cG_h^{0}$ must not depend on the structure of $k$, because Step~0 precedes the decomposition of
+$k$; this is why $k$ is one block in it, and why the factor of $h$ in \eqref{eq:dec} is the same as in
+\eqref{eq:prod}. (iv) If a $q'$-interval satisfies neither alternative of (D2), the theorem does not apply and
+\eqref{eq:prod} is used. (v) Dec changes the cost of reversed terms only. It does not make a box decomposable which
+was not: in the region $\al_2>\beta_0$ there is no grouping of $\{p_1,p_2\}$. (vi) The model of
+Theorem~\ref{thm:dec} is \cite{Che26}, Section~5.2.
+\end{remark}
+
+\section{The sum \texorpdfstring{$L_{2}(\theta)$}{L2(theta)} and the computation}\label{sec:comp}
+
+\subsection{Definition of the sum}
+As in \Pone{}, Section~4.1, two Buchstab steps reduce $S(\cA,x^{1/2})$ to terms with asymptotic formulae and the
+two-fold terms $T(p_1p_2,p_2)$ over the domain $\mathfrak D$ of $(\al_1,\al_2)$, weighted by the function
+$\mathsf w$ of \Pone{}, (4.2), which is $2$ on $A\cup E$, $0$ on $B\cup F$ and $1$ elsewhere. The domain is
+covered by boxes $Q=[\al_1^-,\al_1^+]\times[\al_2^-,\al_2^+]$, and $W(Q)$ denotes an upper bound for
+$\int_Q\mathsf w\,d\mu$. For each box:
+\begin{itemize}[leftmargin=2em]
+\item $\mathrm{stop}(Q)$ is an upper bound on $Q$ for $\Fst(1-\al_1-\al_2,\al_2;\cG^{0})$, as in \Pone{},
+Section~5.2;
+\item $\mathrm{dec}(Q)$ is the bound of \Pone{}, Proposition~5.4, for the loss density of the decomposition of
+the two-fold term on $Q$ (forward expansion to four-fold and six-fold terms, role reversal of the three-fold
+terms, cross-hyperplane rule), with two changes: in the forward expansion a four-fold cell may be treated by
+Theorem~\ref{thm:mid}, branch (c) being used on the $\al_5$-cells where (b) fails; and on each $q$-cell of a
+reversed three-fold term the smaller of \eqref{eq:prod} and \eqref{eq:dec} is taken, the latter under the
+hypotheses (D1), (D2) of Theorem~\ref{thm:dec}, with $z$ and $z'$ the smaller of the level of the grouping and of
+the lower end of the cell of $|q|$, respectively of $|q'|$. If no decomposition is available,
+$\mathrm{dec}(Q)=+\infty$.
+\end{itemize}
+All tests of admissibility (groupings, membership of $\cG$) are made uniformly on the cells concerned, with every
+inequality tightened by $4\eps_0$, as in \Pone{}, Section~4.5.
+
+\begin{definition}\label{def:L2}
+For a finite family $\mathcal Q$ of boxes which covers $\mathfrak D$ up to a set whose contribution is at most
+$\sigma$,
+\[
+  L_{2}(\theta)=L_{2}(\theta;\mathcal Q)=\sum_{Q\in\mathcal Q}W(Q)\,\min\bigl(\mathrm{stop}(Q),\mathrm{dec}(Q)\bigr)+\sigma .
+\]
+\end{definition}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+On each box the treatment with the smaller bound is chosen. By \Pone{}, Proposition~3.4, choices made
+independently on the boxes of a finite partition give a decomposition whose loss is the sum of the losses on the
+boxes: the faces of the boxes are cross-conditions, removed by (P), and terms on different boxes count disjoint
+sets of integers. Each treatment is admissible by \Pone{}, Sections~3--5, by Theorem~\ref{thm:mid} and by
+Theorem~\ref{thm:dec}. The conditions of (I), (II) and of Proposition~D contain $\eps$; since every test is
+tightened by $4\eps_0$, they hold for every $\eps\in(0,\eps_0]$ simultaneously (\Pone{}, Section~4.5), so that one
+and the same decomposition is valid for all these $\eps$, with the same loss. Hence the decomposition has loss at
+most $L_{2}(\theta)$, and the first assertion follows from \Pone{}, Lemma~2.1. For the second, let
+$\theta'>\theta$. If $\theta'\le\theta+\eps_0$ it is the first assertion with $\eps=\theta'-\theta$; otherwise
+divide $[x-x^{\theta'},x]$ into intervals $[x'-x'^{\,\theta+\eps_0},x']$, as in \Pone{}, Section~2.1.
+\end{proof}
+
+\subsection{The program}\label{ss:program}
+The floating-point program \file{bhp_gm_p3_v2_dumpf.cpp} is the floating-point program of \Pone{} with the two
+branches added (options \file{use_mid=1}, \file{use_dec=1}). The sum is evaluated by the directed program
+\file{bhp_gm_p3_v2_dr.cpp}, which is generated from it by the script \file{make_v2_dr_cpp.py}. The script first
+applies, unchanged, the list of replacements by which the certificate program of \Pone{} was generated from its
+floating-point program (\Pone{}, Section~6.4: the enclosure of $u\,\omega(u)$, the measures of cells rounded up and
+the certified measures rounded down, the main terms and deductions of the stopping operator, the ranges of the
+cofactors, the weights of the boxes), and then treats the two new branches in the same way: in Mid and in Dec the
+ranges of the cofactors $h$, $k$, $k''$ are rounded outwards, the upper ends of the ranges of $|q'|$, $|q''|$ are
+rounded up, the measures of the cells of $|q|$, $|q'|$, $|q''|$ which are not evaluated are rounded up, and a cell
+is omitted only if this measure is not positive. All operations are carried out in rounding to nearest and the
+result is moved outwards by one unit in the last place (\Pone{}, Section~6.1); the tests of admissibility are not
+rounded outwards but tightened by $4\eps_0$ (\Pone{}, Section~6.5). The final sum is accumulated with upward
+rounding. With both new branches switched off the directed program reproduces the certificate of \Pone{} box by
+box (Section~\ref{ss:num-verification}\,(v)). The partition is obtained from an
+initial grid by subdividing, at each of two levels, the boxes $Q$ with
+$W(Q)\min(\mathrm{stop}(Q),\mathrm{dec}(Q))>5\times10^{-6}$ and $\mathrm{dec}(Q)<1.5\,\mathrm{stop}(Q)$ into four
+(at most $5000$ boxes per level, those of largest contribution). Configurations of more than five blocks are
+tested for membership of $\cG$ by (II-9) only. The Dec bound uses $6$ cells of $q'$ and $8$ cells of $q''$ for each
+$q$-cell.
+
+\input{paper4_numerics_0518}
+
+\begin{thebibliography}{99}
+\raggedright
+
+\bibitem{BHP97} R. C. Baker, G. Harman and J. Pintz, \emph{The exceptional set for Goldbach's problem in short
+intervals}, in: Sieve Methods, Exponential Sums, and their Applications in Number Theory (Cardiff, 1995), London
+Math. Soc. Lecture Note Ser. \textbf{237}, Cambridge Univ. Press, 1997, 1--54.
+
+\bibitem{BHP} R. C. Baker, G. Harman and J. Pintz, \emph{The difference between consecutive primes, II}, Proc.
+London Math. Soc. (3) \textbf{83} (2001), 532--562.
+
+\bibitem{P1} R. Chen, \emph{Primes in short intervals: the exponent $13/25$}, preprint (2026), Zenodo,
+\url{https://doi.org/10.5281/zenodo.25251782}; code and certificate:
+\url{https://github.com/Ruqing1963/primes-in-short-intervals-13-25}.
+
+\bibitem{Che26} R. Chen, \emph{Primes represented by incomplete norm forms: the range $n\ge\frac{59}{19}k$},
+preprint (2026), Zenodo, \url{https://doi.org/10.5281/zenodo.25250621}.
+
+\bibitem{GM} L. Guth and J. Maynard, \emph{New large value estimates for Dirichlet polynomials}, Ann. of Math. (2)
+\textbf{203} (2026), no.~2, 623--675; arXiv:2405.20552v2.
+
+\bibitem{HarBook} G. Harman, \emph{Prime-detecting sieves}, London Math. Soc. Monographs Ser. \textbf{33},
+Princeton Univ. Press, Princeton, NJ, 2007.
+
+\bibitem{HB88} D. R. Heath-Brown, \emph{The number of primes in a short interval}, J. reine angew. Math.
+\textbf{389} (1988), 22--63.
+
+\bibitem{Li23} R. Li, \emph{The number of primes in short intervals and numerical calculations for Harman's
+sieve}, preprint, arXiv:2308.04458.
+
+\bibitem{Watt} N. Watt, \emph{Kloosterman sums and a mean value for Dirichlet polynomials}, J. Number Theory
+\textbf{53} (1995), 179--210.
+
+\end{thebibliography}
+
+\end{document}

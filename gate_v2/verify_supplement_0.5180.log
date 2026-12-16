@@ -1,0 +1,52 @@
+verify_supplement_0.5180.py  started 2026-12-12T07:44:00  (14 processes); command: python verify_supplement_0.5180.py 14
+(1) RUN-TO-RUN COMPARISON  (L2_0.5180_mid1_dec1_safe = run of 2026-12-10, L2_0.5180_mid1_dec1_safe_dumpf = run of 2026-12-11/12; same arguments, 14 threads)
+    both sets of files present: True.  NOTE: dump/dumpx hold the LEVEL-0 boxes only; the final partition exists for the second run only (.dumpf),
+    so the comparison box by box is possible at level 0 only; later levels are compared through the printed totals.
+    level 0: 4405 and 4405 boxes; index/edges/weight differ in 0 boxes, stop(Q) in 48, region label in 0;
+    dec(Q) differs in 467 boxes: largest absolute difference 3.801e-04 (box 877), largest relative difference 5.057e-03 (box 2104);
+    level-0 totals 1.209634671912 and 1.209634611220 (difference -6.069e-08); largest change of a box's loss W min(stop, dec): 1.902e-07
+    L2_0.5180_mid1_dec1_safe: level 0: 4405 boxes, total 1.20963; level 1: 12948 boxes, total 1.04816; level 2: 19975 boxes, total 0.99079; alpha_3 cells 25904062
+    L2_0.5180_mid1_dec1_safe_dumpf: level 0: 4405 boxes, total 1.20963; level 1: 12948 boxes, total 1.04817; level 2: 19975 boxes, total 0.99079; alpha_3 cells 25904040
+    stop(Q) differs in 48 boxes, largest relative difference 3.819e-16.
+    CONCLUSION: the two runs are NOT bit-identical.  The boxes, weights and region labels agree exactly; stop(Q) and dec(Q) differ in the boxes
+    counted above (sizes as printed); the level-0 totals differ by 6e-8, the level-1 totals in the fifth decimal, the final totals
+    and all printed tables agree to the five decimals printed.
+    CAUSE (experiments of 2026-12-12, files fpenv_test.cpp and the test described here): in this MinGW-w64 build the OpenMP worker threads run with x87
+    control word 0x027f (53-bit precision) and the main thread with 0x037f (64-bit); the library exp() and pow() then differ in the last bit for
+    17% and 32% of 200000 random arguments (log, sqrt: none).  The dynamic schedule decides which thread treats a box, and the adaptive bisections
+    (c > tol tests) amplify a last-bit difference into a different cell subdivision.  With one thread the program is deterministic (box 877: the
+    same dec in four single-thread runs); a copy of the source with the control word set to 0x037f at the start of the parallel region gives
+    identical results with 1, 3, 4 and 14 threads on boxes 870-877.  It is therefore not a data race.  Each run evaluates a valid upper bound
+    of the same kind; the published numbers should name ONE run (the second, which has the final partition).  The same effect can change
+    single cells of the Proposition D table from run to run (the table is built in a parallel loop); the table file used is fixed by its hash.
+
+(2) dec(Q): NOT RECOMPUTED.
+    A second implementation of dec(Q) would have to reproduce the whole decomposition (four-fold F*, six-fold branch with the Mid reversal,
+    role reversal with Dec, cross-hyperplane case) with its adaptive cell search; no such implementation exists for the v2 program, and it is
+    not something a short script can supply.  (For Paper 1 the inner cells of 24 boxes were compared with stop_independent.py through a
+    harness copy of the C++ source, crosscheck_inner.py; that harness covers the four-fold term and the reversal slots, NOT Mid and NOT Dec.)
+    For reference: 26488 boxes are carried by dec(Q), contribution 0.626072.  The 30 largest contribute 0.002077 (0.33%): regions {'A': 30, 'B': 0, 'C': 0, 'D': 0, '-': 0}; 30 of them have a Mid part.
+    The loss is spread thinly: no sample of 30 boxes covers a relevant share of it.  first five (W dec, region, level, box, four-fold, six-fold, reversal, cross, Mid part):
+      0.000071 A L2 [0.255766, 0.256969] x [0.251546, 0.252488]  0.000019 0.000018 0.000034 0.000000  0.000014
+      0.000071 A L2 [0.255766, 0.256969] x [0.252488, 0.253429]  0.000017 0.000018 0.000035 0.000000  0.000015
+      0.000070 A L2 [0.394125, 0.395328] x [0.204484, 0.205425]  0.000001 0.000001 0.000067 0.000000  0.000001
+      0.000070 A L2 [0.255766, 0.256969] x [0.250605, 0.251546]  0.000020 0.000018 0.000032 0.000000  0.000014
+      0.000070 A L2 [0.255766, 0.256969] x [0.249664, 0.250605]  0.000027 0.000018 0.000025 0.000000  0.000014
+    Rounding: the margin 4 eps0 = 4e-5 protects the legality TESTS (comparisons of affine forms of the box corners, errors ~1e-15); it does not
+    protect the accumulated VALUES.  For those the only protection is the distance 1 - 0.99079 = 0.0092; in Paper 1 (theta = 0.52) the directed-
+    rounding program gave 0.92737 against 0.92689 in plain doubles (+0.0005).  No directed-rounding build of the v2 program exists.
+
+(3) PROPOSITION D TABLE  D_0.5180.bin
+    header 'PROPD 202 0.0025 0.518 1'; 8242408 cells = 202^3 (three-dimensional, cell width 0.0025, symmetric in the last two indices); accepted 5785061 = 0.7019
+    symmetry T[iM][i1][i2] = T[iM][i2][i1] on every third layer: ok
+    test at a point p of a cell (theta = 0.518, exact rational LP of stop_independent.py with exact sizes at p, every g <= 12, margin EM = 4e-5):
+      for s = kappa j/40, j = 1..39 (at s = 0 both E vanish):  E_full(p, s) <= -delta  or  E_cl(p, s) + c s <= 0   (c = delta = 1.4e-4).  This must hold at EVERY point of an
+      accepted cell; it is a necessary condition, tested at the 8 corners and the centre (points with k <= 0 or k >= kappa are skipped).
+    30 random accepted cells (seed 20261212, cells with 0 < k somewhere and k < kappa): 268 points tested; largest value of min(E_full + delta, E_cl + c s) = -8.753e-04;
+      cells with a violation (> 1e-9): 0 ok
+    20 random rejected cells with an accepted neighbour: a rejected cell is on the SAFE side (the program then does not use Proposition D there),
+      so no agreement is required.  For information: in 15 of the 20 the condition fails at one of the 9 points (the rejection is forced); in the other 5 it holds at all 9 points (rejected by the cell bound, or failing elsewhere in the cell).
+    This is a sample of a necessary condition at points, in floating point with exact LP solutions; it is not a proof that the accepted cells are
+    correct (that needs the bound on the whole cell: Lemma 5.2 / crosscheck_inner.py (D) of Paper 1, not repeated here).
+
+RESULT: (1) runs not bit-identical, cause identified, totals agree to 5 decimals; (2) dec(Q) not recomputed; (3) Proposition D sample: no violation   [6 s]

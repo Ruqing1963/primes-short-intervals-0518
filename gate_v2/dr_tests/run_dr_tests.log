@@ -1,0 +1,15 @@
+﻿2026-12-12T09:20:49 start D_0.5180_dr : bhp_gm_p3_v2_dr.exe 0.51800 mt=6 tol=5e-6 threads=14 prune=0 propc=1 gm=1 propd=1 gmd=1 hd=0.0025 dref=2 eps0=1e-5 ceps=4 p12=1 p12up=0 maxlev=0 maxref=5000 use_mid=1 use_multiblock=0 onlyD=1 dumpD=D_0.5180_dr.bin.tmp
+2026-12-12T09:22:48 end   D_0.5180_dr (120s, exit 0)
+2026-12-12T09:22:48 start t2_dr_th1 : bhp_gm_p3_v2_dr.exe 0.51800 mt=6 tol=5e-6 threads=1 prune=0 propc=1 gm=1 propd=1 gmd=1 hd=0.0025 dref=2 eps0=1e-5 ceps=4 p12=1 p12up=0 maxlev=0 maxref=5000 use_mid=1 use_multiblock=0 loadD=D_0.5180_dr.bin boxidx=dr_tests\idx_t2_0.5180.txt use_dec=1 dec_no_d0_n1=1 dec_fixed_level=1 dump=dr_tests\t2_dr_th1.dump dumpx=dr_tests\t2_dr_th1.dumpx dumpf=dr_tests\t2_dr_th1.dumpf
+2026-12-12T09:22:48 start D_0.5200_dr : bhp_gm_p3_v2_dr.exe 0.52000 mt=6 tol=5e-6 threads=13 prune=0 propc=1 gm=1 propd=1 gmd=1 hd=0.0025 dref=2 eps0=1e-5 ceps=4 p12=1 p12up=0 maxlev=0 maxref=5000 onlyD=1 dumpD=dr_tests\D_0.5200_dr.bin
+2026-12-12T09:24:53 end   D_0.5200_dr (124s, exit 0)
+2026-12-12T09:24:53 start t1_dr_p1 : bhp_gm_p3_v2_dr.exe 0.52000 mt=6 tol=5e-6 threads=13 prune=0 propc=1 gm=1 propd=1 gmd=1 hd=0.0025 dref=2 eps0=1e-5 ceps=4 p12=1 p12up=0 maxlev=0 maxref=5000 use_mid=0 use_multiblock=0 use_dec=0 loadD=dr_tests\D_0.5200_dr.bin boxidx=dr_tests\idx_p1_0.5200.txt dumpx=dr_tests\t1_dr_p1.dumpx dumpf=dr_tests\t1_dr_p1.dumpf
+2026-12-12T09:28:31 end   t1_dr_p1 (218s, exit 0)
+2026-12-12T09:28:31 start t1_fl_p1 : bhp_gm_p3_v2_dumpf.exe 0.52000 mt=6 tol=5e-6 threads=13 prune=0 propc=1 gm=1 propd=1 gmd=1 hd=0.0025 dref=2 eps0=1e-5 ceps=4 p12=1 p12up=0 maxlev=0 maxref=5000 use_mid=0 use_multiblock=0 use_dec=0 loadD=dr_tests\D_0.5200_dr.bin boxidx=dr_tests\idx_p1_0.5200.txt dumpx=dr_tests\t1_fl_p1.dumpx dumpf=dr_tests\t1_fl_p1.dumpf
+2026-12-12T09:29:49 end   t1_fl_p1 (79s, exit 0)
+2026-12-12T09:29:49 start t3_fl : bhp_gm_p3_v2_dumpf.exe 0.51800 mt=6 tol=5e-6 threads=13 prune=0 propc=1 gm=1 propd=1 gmd=1 hd=0.0025 dref=2 eps0=1e-5 ceps=4 p12=1 p12up=0 maxlev=0 maxref=5000 use_mid=1 use_multiblock=0 loadD=D_0.5180_dr.bin boxidx=dr_tests\idx_t2_0.5180.txt use_dec=1 dec_no_d0_n1=1 dec_fixed_level=1 dump=dr_tests\t3_fl.dump dumpx=dr_tests\t3_fl.dumpx dumpf=dr_tests\t3_fl.dumpf
+2026-12-12T09:30:28 end   t3_fl (39s, exit 0)
+2026-12-12T09:30:28 end   t2_dr_th1 (460s, exit 0)
+2026-12-12T09:30:28 start t2_dr_th14 : bhp_gm_p3_v2_dr.exe 0.51800 mt=6 tol=5e-6 threads=14 prune=0 propc=1 gm=1 propd=1 gmd=1 hd=0.0025 dref=2 eps0=1e-5 ceps=4 p12=1 p12up=0 maxlev=0 maxref=5000 use_mid=1 use_multiblock=0 loadD=D_0.5180_dr.bin boxidx=dr_tests\idx_t2_0.5180.txt use_dec=1 dec_no_d0_n1=1 dec_fixed_level=1 dump=dr_tests\t2_dr_th14.dump dumpx=dr_tests\t2_dr_th14.dumpx dumpf=dr_tests\t2_dr_th14.dumpf
+2026-12-12T09:32:45 end   t2_dr_th14 (137s, exit 0)
+2026-12-12T09:32:45 all tests done in 716s

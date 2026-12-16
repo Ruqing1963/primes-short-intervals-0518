@@ -1,0 +1,5 @@
+checkpoint L2_0.5180_mid1_dec1_dr.ckpt: 0 boxes loaded
+Proposition D table: 202^3 cells of width 0.0025, accepted fraction 0.7019, 0s
+level 0: 4405 boxes, total 1.21104, 15391s
+level 1: 12956 boxes, total 1.04913, 55181s
+level 2: 19975 boxes, total 0.99166, 154052s

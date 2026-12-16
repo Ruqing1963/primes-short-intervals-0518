@@ -1,0 +1,53 @@
+"""make_release_hashes.py -- writes SHA256SUMS.txt for the theta = 0.518 package of paper4_short_intervals_plus
+(sources, Proposition D tables, run outputs, verification scripts and logs, paper, release metadata); this is the
+file list of the public repository / Zenodo record.
+Not included: executables (their digests are in the verify_*.log files), working notes, gate_v2/_archive_probe_05175,
+older gate experiments, and gate_v2/run_v2.log (still appended to).
+Usage:  python make_release_hashes.py
+"""
+import hashlib, os
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+T = "gate_v2/L2_0.5180_mid1_dec1_safe"
+DRT = "gate_v2/dr_tests/"
+FILES = [
+    "README.md", "CITATION.cff", "LICENSE", "LICENSE-CC-BY-4.0",
+    "bhp_gm_p3_v2.cpp", "bhp_gm_p3_v2_dumpf.cpp",
+    "gate_v2/D_0.5180.bin", "gate_v2/D_0.5180.err",
+    T + ".dump", T + ".dumpx", T + ".out", T + ".err",
+    T + "_dumpf.dump", T + "_dumpf.dumpx", T + "_dumpf.dumpf", T + "_dumpf.out", T + "_dumpf.err",
+    "gate_v2/run_v2_L2_0.5180.ps1", "gate_v2/run_v2_L2_0.5180_dumpf.ps1", "gate_v2/fpenv_test.cpp",
+    "gate_v2/verify_0.5180.py", "gate_v2/verify_0.5180.log", "gate_v2/verify_final_0.5180.py", "gate_v2/verify_final_0.5180.log",
+    "gate_v2/verify_supplement_0.5180.py", "gate_v2/verify_supplement_0.5180.log",
+    # directed-rounding build and run (2026-12-12/14)
+    "make_v2_dr_cpp.py", "bhp_gm_p3_v2_dr.cpp", "ia_core.h",
+    "gate_v2/D_0.5180_dr.bin", "gate_v2/run_v2_L2_0.5180_dr.ps1",
+    "gate_v2/L2_0.5180_mid1_dec1_dr.dump", "gate_v2/L2_0.5180_mid1_dec1_dr.dumpx", "gate_v2/L2_0.5180_mid1_dec1_dr.dumpf",
+    "gate_v2/L2_0.5180_mid1_dec1_dr.ckpt", "gate_v2/L2_0.5180_mid1_dec1_dr.out", "gate_v2/L2_0.5180_mid1_dec1_dr.err",
+    "gate_v2/verify_final_0.5180_dr.py", "gate_v2/verify_final_0.5180_dr.log",
+    "gate_v2/dr_tests/run_dr_tests.ps1", "gate_v2/dr_tests/select_p1_boxes.py", "gate_v2/dr_tests/compare_dr_tests.py", "gate_v2/dr_tests/pps_sample.py",
+    "gate_v2/dr_tests/DR_TESTS_REPORT.txt", "gate_v2/dr_tests/PPS_REPORT.txt", "gate_v2/dr_tests/run_dr_tests.log",
+    DRT + "idx_p1_0.5200.txt", DRT + "idx_pps_0.5180.txt", DRT + "idx_t2_0.5180.txt",
+    DRT + "D_0.5180_dr.out", DRT + "D_0.5180_dr.err", DRT + "D_0.5200_dr.out", DRT + "D_0.5200_dr.err",
+    DRT + "pps_dr.out", DRT + "pps_dr.err", DRT + "pps_dr.dumpx",
+    DRT + "t1_dr_p1.out", DRT + "t1_dr_p1.err", DRT + "t1_dr_p1.dumpf", DRT + "t1_dr_p1.dumpx",
+    DRT + "t1_fl_p1.out", DRT + "t1_fl_p1.err", DRT + "t1_fl_p1.dumpf", DRT + "t1_fl_p1.dumpx",
+    DRT + "t2_dr_th1.out", DRT + "t2_dr_th1.err", DRT + "t2_dr_th1.dump", DRT + "t2_dr_th1.dumpf", DRT + "t2_dr_th1.dumpx",
+    DRT + "t2_dr_th14.out", DRT + "t2_dr_th14.err", DRT + "t2_dr_th14.dump", DRT + "t2_dr_th14.dumpf", DRT + "t2_dr_th14.dumpx",
+    DRT + "t3_fl.out", DRT + "t3_fl.err", DRT + "t3_fl.dump", DRT + "t3_fl.dumpf", DRT + "t3_fl.dumpx",
+    # inner cells of dec(Q) against a second implementation; inventory of the comparisons of Mid and Dec (2026-12-14)
+    "gate_v2/crosscheck_inner_v2.py", "gate_v2/crosscheck_inner_v2.log", "gate_v2/xcheck_inner_v2_bhp_gm_p3_v2_dr.cpp",
+    "gate_v2/audit_mid_dec_budget.py", "gate_v2/audit_mid_dec_budget.txt",
+    "tex/paper4_short_intervals_0518.tex", "tex/paper4_short_intervals_0518.pdf",
+    "tex/paper4_numerics_0518.tex",
+    "make_release_hashes.py",
+]
+missing = [f for f in FILES if not os.path.exists(os.path.join(HERE, f))]
+with open(os.path.join(HERE, "SHA256SUMS.txt"), "w", encoding="utf8", newline="\n") as fp:
+    for f in FILES:
+        if f in missing: continue
+        h = hashlib.sha256()
+        with open(os.path.join(HERE, f), "rb") as g:
+            for blk in iter(lambda: g.read(1 << 20), b""): h.update(blk)
+        fp.write("%s  %s\n" % (h.hexdigest(), f))
+print("SHA256SUMS.txt: %d files%s" % (len(FILES) - len(missing), "; MISSING: " + ", ".join(missing) if missing else ""))

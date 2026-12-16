@@ -1,0 +1,21 @@
+verify_final_0.5180.py  started 2026-12-12T07:18:35  (14 processes); command: python verify_final_0.5180.py 14
+  sha256 799e21b195d602fcbd79fa6d8436417c8edbb81a5b9b497b46abe7645d98995e     115302  ../bhp_gm_p3_v2_dumpf.cpp
+  sha256 aa76e66b8105416975115b4c129ea7b19dd7b30e74679d8ce96895c97281634c     375055  ../bhp_gm_p3_v2_dumpf.exe
+  sha256 26f6b2b9e1eff4e7baabede980f574f5381ea46bf440e3b456a350b9ee8275e4    8242433  D_0.5180.bin
+  sha256 9fc5029b8ca404b3a1acb4e4c12c97b64beaf8e74653bbdfc7271c05256c0624    5350137  L2_0.5180_mid1_dec1_safe_dumpf.dumpf
+  sha256 d0397c73d3132dd0dcf7d3d498fe8715b8a6b9961d5fdbcbaf400d9672e51818     608320  L2_0.5180_mid1_dec1_safe_dumpf.dump
+  sha256 ffbb37158eae7dfa5cd40870bbc13fc7a98f733b9cd3b58649e2b1400caabf6f     786285  L2_0.5180_mid1_dec1_safe_dumpf.dumpx
+  sha256 af384eb8db749c5a6297a1aba51a64bc33a37cac6e7adb82f836a9009342f8ec       2578  L2_0.5180_mid1_dec1_safe_dumpf.out
+  sha256 1c776dc8deea318652638ac7330b0066b1aef8ed2d5f85cc45f232311e4e85e7        213  L2_0.5180_mid1_dec1_safe_dumpf.err
+final partition: 29061 boxes, levels [1138, 7948, 19975]
+(P) partition: grid 96 x 76 on [0.038, 0.5] x [0.03600000000000003, 0.33333333433333334], dyadic subdivision at double midpoints to level 2: 29061 of 29061 final boxes placed (each once, at its recorded level), 3036 absent cells all of weight 0 (exact rational test), 0 absent cells of positive weight: ok
+(S) domain outside the grid: contribution <= 1.27e-13
+(W) weights: W(Q) / independent upper bound (7 levels, exact rational regions, 40-digit logarithms): minimum 0.99999999999993182 over 29047 boxes of positive weight, 14 boxes of independent weight 0; ratios below 1 are double rounding of the program (tolerance 1e-12; not a rigorous inequality): ok
+(T) total: sum_Q W(Q) min(stop(Q), dec(Q)) over the 29061 final boxes = 0.9907942531546 (exact rational sum of the doubles of the file); with W replaced by max(W, independent bound): 0.990794253154606; plus the strip: 0.990794253154733; program prints 0.99079; 1 - total = 0.00920575: ok
+(Rg) region table recomputed from the file: - 247 0.63168 0.00573 76.9%  A 4419 0.34713 0.29181 72.3%  B 91 0.00291 0.00248 39.6%  C 12637 18.64180 0.22290 99.3%  D 11524 3.70491 0.33412 91.3%  E 107 0.13095 0.13095 0.0%  F 36 0.00282 0.00282 0.0%: agrees with the printout
+(Tm) terms recomputed from the file: 2-fold stop 0.36472, 4-fold F* 0.20401, six-fold branch 0.20402 (six-fold stops 0.11887, Mid 0.08516), role reversal 0.21779, cross-hyperplane 0.00026, sum 0.99079: agrees with the printout
+(G) 41 boxes with stop(Q) = 0; inside the asymptotic region by the independent test: 41 ok
+(St) 2532 boxes carried by stop(Q) (contribution 0.364722; with the second implementation 0.364710): second implementation / program - 1 in [-9.84e-04, 4.44e-16]: program never below the second implementation (tolerance 1e-6)
+     26488 boxes carried by dec(Q) (contribution 0.626072): NOT recomputed
+NOT CHECKED: dec(Q) (63.2% of the total); rounding errors of the program (plain double arithmetic); the Proposition D table; run-to-run reproducibility (see the comparison of the two runs).
+RESULT: all checks passed (partition, weights, exact total, stop-carried boxes); this is not a rigorous certificate   [72 s]

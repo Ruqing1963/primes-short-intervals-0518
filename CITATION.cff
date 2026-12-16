@@ -1,0 +1,39 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Primes in short intervals below the exponent 13/25: a role reversal after five sieving primes"
+type: software
+authors:
+  - family-names: Chen
+    given-names: Ruqing
+    orcid: "https://orcid.org/0009-0009-4622-6615"
+doi: 10.5281/zenodo.25266794
+repository-code: "https://github.com/Ruqing1963/primes-short-intervals-0518"
+date-released: 2026-12-15
+abstract: >-
+  Paper, directed-rounding computation and verification scripts showing that
+  the interval [x - x^theta', x] contains >> x^theta'/log x primes for every
+  theta' > 0.518, by a sieve decomposition in the framework of Baker, Harman
+  and Pintz with two new continuations (a role reversal after five sieving
+  primes, and two further Buchstab steps after a role reversal).
+keywords:
+  - primes in short intervals
+  - Harman's sieve
+  - role reversal
+  - computer-assisted proof
+  - directed rounding
+license: MIT
+references:
+  - type: article
+    title: "Primes in short intervals: the exponent 13/25"
+    authors:
+      - family-names: Chen
+        given-names: Ruqing
+    year: 2026
+    doi: 10.5281/zenodo.25251782
+  - type: article
+    title: "Primes represented by incomplete norm forms: the range n >= (59/19)k"
+    authors:
+      - family-names: Chen
+        given-names: Ruqing
+    year: 2026
+    doi: 10.5281/zenodo.25250621

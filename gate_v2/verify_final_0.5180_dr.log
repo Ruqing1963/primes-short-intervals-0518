@@ -1,0 +1,35 @@
+verify_final_0.5180_dr.py  started 2026-12-14T07:31:03  (14 processes); command: python verify_final_0.5180_dr.py 14
+  sha256 f5d7c88a280bb9265cd95f62dc2b4f1f0dd1070504bdc157d17bd78d2722297f      19351  ../make_v2_dr_cpp.py
+  sha256 0bacec3c5808b44db63b2ed2dddda42f22f3036adef9686ea2c494f915bffe9e     124991  ../bhp_gm_p3_v2_dr.cpp
+  sha256 c0cb6e2cdf4fe83e3ea818ac4fb8f5888407e632b7f4b53b6722e4f267f9bcb7       9769  ../ia_core.h
+  sha256 b3ae131d59bec37eb13dc6d2170e6bbf0c5d910341c6651023d7b931c935f9f1     405503  ../bhp_gm_p3_v2_dr.exe
+  sha256 799e21b195d602fcbd79fa6d8436417c8edbb81a5b9b497b46abe7645d98995e     115302  ../bhp_gm_p3_v2_dumpf.cpp
+  sha256 26f6b2b9e1eff4e7baabede980f574f5381ea46bf440e3b456a350b9ee8275e4    8242433  D_0.5180_dr.bin
+  sha256 f67a92d6d1e8550e02fe8950843607db7948ed7df5fedf2b908176c1bc527abd       2607  run_v2_L2_0.5180_dr.ps1
+  sha256 7a515739c3c688ca5728940944f62792fcb5f9fdd6aff56c66eac9c8767b05af    5381594  L2_0.5180_mid1_dec1_dr.dumpf
+  sha256 fffbced0d2bb067e15144946ebcf962273ff2262ad957ab47d72e6ed2e15d36b    9316039  L2_0.5180_mid1_dec1_dr.ckpt
+  sha256 ad047184b456ce3935fa52070d362b6401da31aebef80f9e43062d4bcca00927     609094  L2_0.5180_mid1_dec1_dr.dump
+  sha256 462f87a6d577f2821ff476c60925db0b5b86c60101d8799549aad4f54ad7f539     790504  L2_0.5180_mid1_dec1_dr.dumpx
+  sha256 1c3877de1bb17e141944b50d16af79b0f894158949adea5bf6095fb01508b758       3738  L2_0.5180_mid1_dec1_dr.out
+  sha256 d25e237ace166f208c5e646022ce7872f58ad95b5ee07f0717e3ae127487bcd4        271  L2_0.5180_mid1_dec1_dr.err
+(F) Proposition D table D_0.5180_dr.bin (built by the directed program) is byte-identical to the table D_0.5180.bin of the floating-point runs
+final partition: 29067 boxes, levels [1136, 7956, 19975]; exit line of the run: TOTAL loss <= 0.99167    (< 1: PASS)
+(C) checkpoint header: P 0.51800 mt=6 tol=5e-6 prune=0 propc=1 gm=1 propd=1 gmd=1 hd=0.0025 dref=2 eps0=1e-5 ceps=4 p12=1 p12up=0 maxlev=2 maxref=5000 use_mid=1 use_multiblock=0 loadD=D_0.5180_dr.bin use_dec=1 dec_no_d0_n1=1 dec_fixed_level=1 dump=L2_0.5180_mid1_dec1_dr.dump dumpx=L2_0.5180_mid1_dec1_dr.dumpx dumpf=L2_0.5180_mid1_dec1_dr.dumpf
+    level 0: 4405 records, running total 1.211036101692 (program printed 4405 boxes, 1.21104): ok
+    level 0 -> 1: refinement rule (W min(stop,dec) > 5e-06, dec < 1.5 stop, the 5000 largest) selects 3269 boxes; their 13076 children: 12956 are the records of level 1 in the same order (ok), 120 have no record, all of weight 0 by the exact test (ok)
+    level 1: 12956 records, running total 1.049126655591 (program printed 12956 boxes, 1.04913): ok
+    level 1 -> 2: refinement rule (W min(stop,dec) > 5e-06, dec < 1.5 stop, the 5000 largest) selects 5000 boxes; their 20000 children: 19975 are the records of level 2 in the same order (ok), 25 have no record, all of weight 0 by the exact test (ok)
+    level 2: 19975 records, running total 0.991662843783 (program printed 19975 boxes, 0.99166): ok
+    final partition rebuilt from the records: 29067 boxes; identical to the .dumpf (boxes, levels, W, stop, dec bit for bit; breakdown to the 9 digits written; same order): ok; alpha_3 cells 25908484 (printed 25908484): ok
+(P) partition: grid 96 x 76 on [0.038, 0.5] x [0.03600000000000003, 0.33333333433333334], dyadic subdivision at double midpoints to level 2: 29067 of 29067 final boxes placed (each once, at its recorded level), 3036 absent cells all of weight 0 (exact rational test), 0 absent cells of positive weight: ok
+(S) domain outside the grid: contribution <= 1.27e-13
+(W) weights: W(Q) / independent upper bound (7 levels, exact rational regions, 40-digit logarithms): minimum 1.0000000008413313, maximum 64.1586801166 over 29053 boxes of positive weight, 14 boxes of independent weight 0; required: W(Q) >= independent bound for every box (the directed program computes W on the box enlarged by 1e-12 with upward logarithms): ok
+(T) total: sum_Q W(Q) min(stop(Q), dec(Q)) over the 29067 final boxes = 0.991662843782882 (exact rational sum of the doubles of the file) <= upward-rounded sum of the program 0.991662843785254; times (1 + 1e-9) <= 0.991662844776917 (exact rational comparison); exact sum plus the strip 0.991662843783009 <= that value; program prints TOTAL loss <= 0.99167 (rounded up); 1 - 0.99167 = 0.00833: ok
+(Rg) region table recomputed from the file: - 247 0.63168 0.00573 76.9%  A 4404 0.34714 0.29192 72.5%  B 91 0.00291 0.00248 39.6%  C 12655 18.64024 0.22351 99.3%  D 11527 3.70438 0.33425 91.3%  E 107 0.13095 0.13095 0.0%  F 36 0.00282 0.00282 0.0%: agrees with the printout
+(Tm) terms recomputed from the file: 2-fold stop 0.36494, 4-fold F* 0.20408, six-fold branch 0.20473 (six-fold stops 0.11958, Mid 0.08514), role reversal 0.21766, cross-hyperplane 0.00026, sum 0.99166: agrees with the printout
+(G) 41 boxes with stop(Q) = 0; inside the asymptotic region by the independent test: 41 ok
+(St) 2521 boxes carried by stop(Q) (contribution 0.364935; with the second implementation 0.364935): second implementation / program - 1 in [-1.34e-08, 7.30e-10]: agreement within 1e-7 from above (Paper 1: [-1.4e-8, +1.8e-9]; the second implementation is not rounded outwards)
+     26505 boxes carried by dec(Q) (contribution 0.626728): NOT recomputed
+(X) against the floating-point run L2_0.5180_mid1_dec1_safe_dumpf: level 0, 4307 boxes with the same edges: totals 1.211036 (directed) / 1.209635 (float) = 1.001159; per-box ratio of W min(stop, dec) in [0.965548, 1.064631], below 1 in 544 boxes (not analysed box by box; known causes of a smaller directed value: the float program reads its table of F at the upper node of a 1e-3 grid and adds 1e-6, and the adaptive subdivision of the inner cells differs between the two programs); directed W < float W in 0 boxes; final totals 0.99166 / 0.99079 = 1.000877
+NOT CHECKED: dec(Q) (63.2% of the total) has no second implementation; the legality tests are protected by the margin 4 eps0 and the error budget, not by interval evaluation; the Proposition D table is not recomputed (see verify_supplement_0.5180.log for the point sample on the identical table).
+RESULT: all checks passed (checkpoint and refinement, partition, weights, exact total, stop-carried boxes)   [71 s]

@@ -1,0 +1,30 @@
+verify_0.5180.py  started 2026-12-11T15:56:05  (python 3.12.4, mpmath 1.3.0, 14 processes)
+command: python verify_0.5180.py 14      (in paper4_short_intervals_plus/gate_v2)
+SCOPE: floating-point run, no directed rounding; L2_0.5180_mid1_dec1_safe.dump/.dumpx contain the LEVEL-0 boxes only.
+       The 29061 final boxes (total 0.99079) are not on disk: the bound 0.99079 is NOT re-derived here.
+  sha256 76fa990c67c63bd3470b75a591d07efb0df22368f0ca63b940f59e9167f883ee     114192  ../bhp_gm_p3_v2.cpp
+  sha256 3743f3cf59cb09a1b72be14c526dcb254d4f49fca01dcf57d082d68af42b01bd     374008  ../bhp_gm_p3_v2.exe
+  sha256 26f6b2b9e1eff4e7baabede980f574f5381ea46bf440e3b456a350b9ee8275e4    8242433  D_0.5180.bin
+  sha256 51429bc9c96e7e6cbc5db34ab47ae5b131cea7018a18a042036e9636047f8747     608331  L2_0.5180_mid1_dec1_safe.dump
+  sha256 5bb4bf219dfb93aa3305fdac16a97246c33577e138451ed47ea57db7cc21c3c6     786279  L2_0.5180_mid1_dec1_safe.dumpx
+  sha256 9789ed45eb868a16cc5b1cb1231728b366c65e1c91d5ebe20bd371bdfa9dbb06       2578  L2_0.5180_mid1_dec1_safe.out
+  sha256 caedc2947987ec55383a60af2288c6d0823c8c17829da7e1cc85722bb53ec264        213  L2_0.5180_mid1_dec1_safe.err
+theta = 259/500, Gamma = 242/3375 = 0.071703704, beta0 = (3 theta - 1)/2 = 277/1000 (program: minus EM = 4e-5 -> 0.27696), w = 2 theta - 1 = 9/250, nu(0) = 259/6750
+(F) dump and dumpx: 4405 and 4405 lines, indices 0..4404 in order, the seven common fields identical as doubles: ok
+(P) level-0 partition: grid 96 x 76 cells on [0.038, 0.5] x [0.03600000000000003, 0.33333333433333334] rebuilt; 4405 of 4405 dumped boxes are grid cells, 2891 other cells all of weight 0 (outside the domain or inside B u F, exact rational test, 7 dyadic levels), 0 cells of positive weight missing: ok
+(S) domain outside the grid: alpha_2 in [w, 0.03600000000000003) only; contribution <= 1.27e-13 (weight 2, density <= 1/w)
+(W) weights: W(Q) / (independent upper bound for the integral of the weight over Q, 7 levels) has minimum 0.99999999999997626, maximum 64.1587 over 4391 boxes; 14 boxes with independent weight 0.  The program computes W in plain double arithmetic at 4 levels, so ratios below 1 by rounding (tolerance 1e-12) are accepted and are NOT a rigorous inequality: ok
+(T0) level-0 total: sum W min(stop, dec) over the 4405 dumped boxes = 1.20963467191 (exact rational sum of the doubles); program: level 0: 4405 boxes, total 1.20963: ok
+(R) refinement rule (W min > tol = 5e-6 and dec < 1.5 stop) applied to the dump: 1138 level-0 boxes are never refined; program: levels [1138, 7948, 19975], sum 29061 (= 29061 final boxes); 3267 refined boxes give at most 13068 children, program has 12948 at level 1: ok
+    these 1138 boxes contribute 0.252383 to the final total 0.99079; the other 0.738407 comes from 27923 boxes of levels 1, 2 that are not on disk
+(G) 24 level-0 boxes with stop(Q) = 0; inside the asymptotic region by the independent test: 24 ok
+(St) 360 final level-0 boxes carried by stop(Q) (regions A:49 B:20 C:1 D:106 E:107 F:36 -:41; contribution 0.251595): second implementation / program - 1 in [-8.62e-04, 4.44e-16]; sum with the second implementation 0.251594: program never below the second implementation (tolerance 1e-6)
+     754 final level-0 boxes carried by dec(Q) (contribution 0.000788): not recomputed
+(O) printed summary: region box counts add to 29061 (final boxes 29061); region losses add to 0.99081, terms add to 0.99080 (printed sum 0.99079), six-fold stops + Mid = 0.20403 (six-fold branch 0.20402), level-2 line 0.99079, TOTAL 0.99079: ok (rounded to 5 decimals; consistency of the printout only)
+(D) D_0.5180.bin: header 'PROPD 202 0.0025 0.518 1', 8242408 = 202^3 cells with values 0/1, accepted 5785061 = 0.7019 (program: 0.7019): ok
+    vs ../propd_p12_cells_0.518.bin (older program, header 'PROPD 202 0.0025 0.518 1'): 14612 cells accepted only here, 1283 only there -- the tables are NOT identical, so this is no confirmation
+    vs ../propd_ju_cells_0.5180.bin (older program, header 'PROPD 202 0.0025 0.518 1'): 14108 cells accepted only here, 3305 only there -- the tables are NOT identical, so this is no confirmation
+    no independent recomputation of the table was made (no cell was re-derived with the exact LP of stop_independent.propD_lp)
+NOT CHECKED: dec(Q) of any box; the 27923 final boxes of levels 1 and 2 (partition, weights, values); the final total 0.99079 itself;
+             rounding errors of the program (no directed rounding); the Proposition D table beyond the format check and byte comparison in (D).
+RESULT: all checks that could be made passed; the bound 0.99079 remains a floating-point result of one program, not independently verified   [12 s]

@@ -1,0 +1,16 @@
+theta = 0.51800   Gamma = 0.07170   beta0 = 0.27696   C++ (pointwise bounds, all reversal groupings); Proposition C ON, Guth-Maynard ON, mt = 6; TOL = 5e-06, maxlev = 0, maxref = 5000
+Proposition D ON (Guth-Maynard in D ON): 202^3 cells of width 0.0025 (in-cell refinement depth 2), accepted fraction 0.7019, table built in 0s
+v5: Guth-Maynard Proposition 12.1 ON (lower-corner test 5kap/6 <= g a- <= kap; g a > kap is covered by the mean value theorem)
+eps0 = 1e-05: every legality test tightened by 4 * eps0 = 4e-05 (beta0 above is the tightened value; c, delta of Propositions C, D = 0.00014)
+base grid 96 x 64+12; n3 = 12 (<= 7 bisections), n4 = 16 (<= 2), n5 = 10, n6 = 64, nq = 32, g-cells = 128; 10 final outer boxes (levels [10]), 3384 alpha_3 cells, 39s, 13 threads
+  history (level, boxes, total, s): (0, 10, 0.0015, 39)  
+  region (by box centre)    boxes  stop only  certified  decomposed
+  C                            10    0.01827    0.00152      100.0%
+  by term: 2-fold stop 0.00000, 4-fold F* 0.00033, six-fold branch 0.00115, role reversal 0.00004, cross-hyperplane 0.00000  (sum 0.00152)
+  v5s: sec = 1, impmax = 1, dex = 1, dsec = 1, qfix = 1
+  paper4 Mid ON (mid = 1, nqm = 16, gqm = 32): of the six-fold branch 0.00115, six-fold stops 0.00111, Mid (reversed five-fold terms) 0.00003
+  Mid calls (all levels, incl. capped/discarded cells): alpha_5 cells rescued by Mid 7068 (of which with zero cost 0), cells with neither grouping 5684, cells where Mid beat the forward bound (mid=2) 0
+  per region, Mid part:  C 0.00003
+  v2: use_dec = 1 (nd1 = 6, nd2 = 8): q-cells tried 6991, Dec available 1756, Dec smaller than the product bound 1756 (of which zero 1593); wmirror = 0; boxes processed 10 of 4405  (PARTIAL RUN: the total below is NOT a bound for the whole domain)
+  v2: dec_no_d0_n1 = 1: D0 groupings with block 0 in N1 refused 0 (of which accepted by D1-D3 0); dec_fixed_level = 1: z lowered to ql 0 times, z2 lowered to q1l 0 times
+  TOTAL loss <= 0.00152    (< 1: PASS)

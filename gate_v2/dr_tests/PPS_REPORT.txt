@@ -1,0 +1,10 @@
+PPS sample, theta = 0.5180, level 0: 100 draws (98 distinct boxes) proportional to the float contribution
+  ratio directed/float per draw: mean 1.001138, std 0.002289, min 0.999352, max 1.012873; standard error of the mean 0.000229
+  estimated level-0 inflation +0.1138% +- 0.0229% (1 s.e.);  draws with ratio < 1: 9
+  if the final inflation equals the level-0 inflation (Paper 1: +0.054% at level 0, +0.052% final): 0.99079 * 1.001138 = 0.99192; with +2 s.e.: 0.99237
+  term four  (distinct boxes, unweighted): directed 0.006108, float 0.006434, ratio 0.94928
+  term six   (distinct boxes, unweighted): directed 0.005638, float 0.005858, ratio 0.96257
+  term rev   (distinct boxes, unweighted): directed 0.006108, float 0.006633, ratio 0.92091
+  term cross (distinct boxes, unweighted): directed 0.000075, float 0.000075, ratio 0.99988
+  term mid   (distinct boxes, unweighted): directed 0.002936, float 0.003148, ratio 0.93272
+  term stop  (distinct boxes, unweighted): directed 0.049306, float 0.048201, ratio 1.02291

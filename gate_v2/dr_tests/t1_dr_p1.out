@@ -1,0 +1,29 @@
+theta = 0.52000   Gamma = 0.08000   beta0 = 0.27996   C++ (pointwise bounds, all reversal groupings); Proposition C ON, Guth-Maynard ON, mt = 6; TOL = 5e-06, maxlev = 0, maxref = 5000
+Proposition D ON (Guth-Maynard in D ON): 202^3 cells of width 0.0025 (in-cell refinement depth 2), accepted fraction 0.7209, table built in 0s
+v5: Guth-Maynard Proposition 12.1 ON (lower-corner test 5kap/6 <= g a- <= kap; g a > kap is covered by the mean value theorem)
+eps0 = 1e-05: every legality test tightened by 4 * eps0 = 4e-05 (beta0 above is the tightened value; c, delta of Propositions C, D = 0.00014)
+base grid 96 x 64+12; n3 = 12 (<= 7 bisections), n4 = 16 (<= 2), n5 = 10, n6 = 64, nq = 32, g-cells = 128; 145 final outer boxes (levels [145]), 50684 alpha_3 cells, 218s, 13 threads
+  history (level, boxes, total, s): (0, 145, 0.0275, 218)  
+  region (by box centre)    boxes  stop only  certified  decomposed
+  A                            10    0.01031    0.01029       10.0%
+  B                             1    0.00003    0.00003        0.0%
+  C                            76    0.52662    0.00623       98.7%
+  D                            49    0.10870    0.00825       75.5%
+  E                             2    0.00238    0.00238        0.0%
+  F                             2    0.00005    0.00005        0.0%
+  -                             5    0.00425    0.00027       40.0%
+  by term: 2-fold stop 0.01840, 4-fold F* 0.00599, six-fold branch 0.00197, role reversal 0.00114, cross-hyperplane 0.00000  (sum 0.02751)
+  v5s: sec = 1, impmax = 1, dex = 1, dsec = 1, qfix = 1
+  region A: 0.010294159096  (upward-rounded sum 0.010294159096 = 0x1.5151aa5435573p-7)
+  region B: 0.000028568533  (upward-rounded sum 0.000028568533 = 0x1.df4cea136e3a1p-16)
+  region C: 0.006232173879  (upward-rounded sum 0.006232173879 = 0x1.986e86fe2612fp-8)
+  region D: 0.008247247103  (upward-rounded sum 0.008247247103 = 0x1.0e3eec4bb15b2p-7)
+  region E: 0.002384493645  (upward-rounded sum 0.002384493645 = 0x1.388a54720fc11p-9)
+  region F: 0.000046937426  (upward-rounded sum 0.000046937426 = 0x1.89bd5ab5c688dp-15)
+  region -: 0.000274559448  (upward-rounded sum 0.000274559448 = 0x1.1fe57d92a2409p-12)
+  total: 0.027508139130;  upward-rounded sum 0.027508139130 = 0x1.c2b17f7be920fp-6
+  DR build (make_v2_dr_cpp.py): Paper 1 directed rounding (round-to-nearest + outward ulp steps) extended to Mid and Dec; x87 cw 0x037f / MXCSR 0x1f80 in every thread; TOTAL = upward-rounded sum * (1 + 1e-9), printed rounded UP
+  DR: TOTAL with 12 decimals 0.027508139157 = 0x1.c2b17f8378d7ap-6; checkpoint: 0 boxes loaded, 0 used
+  IA build (make_v5s_ia_cpp.py): rigorous F table, directed measures, stop terms and cofactor ranges; see DEEP_WATER_THEORY.md 12
+  v2: use_dec = 0 (nd1 = 6, nd2 = 8): q-cells tried 0, Dec available 0, Dec smaller than the product bound 0 (of which zero 0); wmirror = 0; boxes processed 145 of 4330  (PARTIAL RUN: the total below is NOT a bound for the whole domain)
+  TOTAL loss <= 0.02751    (< 1: PASS)

@@ -1,0 +1,21 @@
+theta = 0.51800   Gamma = 0.07170   beta0 = 0.27696   C++ (pointwise bounds, all reversal groupings); Proposition C ON, Guth-Maynard ON, mt = 6; TOL = 5e-06, maxlev = 0, maxref = 5000
+Proposition D ON (Guth-Maynard in D ON): 202^3 cells of width 0.0025 (in-cell refinement depth 2), accepted fraction 0.7019, table built in 0s
+v5: Guth-Maynard Proposition 12.1 ON (lower-corner test 5kap/6 <= g a- <= kap; g a > kap is covered by the mean value theorem)
+eps0 = 1e-05: every legality test tightened by 4 * eps0 = 4e-05 (beta0 above is the tightened value; c, delta of Propositions C, D = 0.00014)
+base grid 96 x 64+12; n3 = 12 (<= 7 bisections), n4 = 16 (<= 2), n5 = 10, n6 = 64, nq = 32, g-cells = 128; 10 final outer boxes (levels [10]), 3420 alpha_3 cells, 137s, 14 threads
+  history (level, boxes, total, s): (0, 10, 0.0015, 137)  
+  region (by box centre)    boxes  stop only  certified  decomposed
+  C                            10    0.01826    0.00153      100.0%
+  by term: 2-fold stop 0.00000, 4-fold F* 0.00033, six-fold branch 0.00116, role reversal 0.00004, cross-hyperplane 0.00000  (sum 0.00153)
+  v5s: sec = 1, impmax = 1, dex = 1, dsec = 1, qfix = 1
+  paper4 Mid ON (mid = 1, nqm = 16, gqm = 32): of the six-fold branch 0.00116, six-fold stops 0.00112, Mid (reversed five-fold terms) 0.00003
+  Mid calls (all levels, incl. capped/discarded cells): alpha_5 cells rescued by Mid 7148 (of which with zero cost 0), cells with neither grouping 5822, cells where Mid beat the forward bound (mid=2) 0
+  per region, Mid part:  C 0.00003
+  region C: 0.001528321103  (upward-rounded sum 0.001528321103 = 0x1.90a3e49eae358p-10)
+  total: 0.001528321103;  upward-rounded sum 0.001528321103 = 0x1.90a3e49eae358p-10
+  DR build (make_v2_dr_cpp.py): Paper 1 directed rounding (round-to-nearest + outward ulp steps) extended to Mid and Dec; x87 cw 0x037f / MXCSR 0x1f80 in every thread; TOTAL = upward-rounded sum * (1 + 1e-9), printed rounded UP
+  DR: TOTAL with 12 decimals 0.001528321104 = 0x1.90a3e4a566f23p-10; checkpoint: 0 boxes loaded, 0 used
+  IA build (make_v5s_ia_cpp.py): rigorous F table, directed measures, stop terms and cofactor ranges; see DEEP_WATER_THEORY.md 12
+  v2: use_dec = 1 (nd1 = 6, nd2 = 8): q-cells tried 12768, Dec available 4106, Dec smaller than the product bound 4106 (of which zero 3436); wmirror = 0; boxes processed 10 of 4405  (PARTIAL RUN: the total below is NOT a bound for the whole domain)
+  v2: dec_no_d0_n1 = 1: D0 groupings with block 0 in N1 refused 0 (of which accepted by D1-D3 0); dec_fixed_level = 1: z lowered to ql 0 times, z2 lowered to q1l 223 times
+  TOTAL loss <= 0.00153    (< 1: PASS)

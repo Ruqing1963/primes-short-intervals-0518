@@ -1,0 +1,17 @@
+theta = 0.52000   Gamma = 0.08000   beta0 = 0.27996   C++ (pointwise bounds, all reversal groupings); Proposition C ON, Guth-Maynard ON, mt = 6; TOL = 5e-06, maxlev = 0, maxref = 5000
+Proposition D ON (Guth-Maynard in D ON): 202^3 cells of width 0.0025 (in-cell refinement depth 2), accepted fraction 0.7209, table built in 0s
+v5: Guth-Maynard Proposition 12.1 ON (lower-corner test 5kap/6 <= g a- <= kap; g a > kap is covered by the mean value theorem)
+eps0 = 1e-05: every legality test tightened by 4 * eps0 = 4e-05 (beta0 above is the tightened value; c, delta of Propositions C, D = 0.00014)
+base grid 96 x 64+12; n3 = 12 (<= 7 bisections), n4 = 16 (<= 2), n5 = 10, n6 = 64, nq = 32, g-cells = 128; 145 final outer boxes (levels [145]), 52360 alpha_3 cells, 78s, 13 threads
+  history (level, boxes, total, s): (0, 145, 0.0274, 78)  
+  region (by box centre)    boxes  stop only  certified  decomposed
+  A                            10    0.01028    0.00926       20.0%
+  B                             1    0.00032    0.00032        0.0%
+  C                            75    0.51109    0.00678       98.7%
+  D                            50    0.10712    0.00847       76.0%
+  E                             2    0.00238    0.00238        0.0%
+  -                             7    0.01135    0.00023       57.1%
+  by term: 2-fold stop 0.01736, 4-fold F* 0.00667, six-fold branch 0.00194, role reversal 0.00137, cross-hyperplane 0.00009  (sum 0.02743)
+  v5s: sec = 1, impmax = 1, dex = 1, dsec = 1, qfix = 1
+  v2: use_dec = 0 (nd1 = 6, nd2 = 8): q-cells tried 0, Dec available 0, Dec smaller than the product bound 0 (of which zero 0); wmirror = 0; boxes processed 145 of 4329  (PARTIAL RUN: the total below is NOT a bound for the whole domain)
+  TOTAL loss <= 0.02743    (< 1: PASS)
