@@ -38,7 +38,7 @@ a role reversal after five sieving primes}
 \thanks{\raggedright Code, computation records and source files:
 \url{https://github.com/Ruqing1963/primes-short-intervals-0518}; archived at Zenodo,
 \url{https://doi.org/10.5281/zenodo.25266794}.}
-\subjclass[2020]{Primary 11N05; Secondary 11N35, 11N36, 11M06}
+\subjclass[2020]{Primary 11N05; Secondary 11N35, 11N36, 11M06, 65G30}
 \keywords{Primes in short intervals, Harman's sieve, role reversal, stopping operator, computer-assisted proof, directed rounding}
 \date{December 15, 2026}
 
@@ -55,7 +55,7 @@ use only the arithmetic information of the earlier paper. We prove that, for $\t
 lower bound holds for every exponent greater than $\theta$ as soon as a certain explicit finite sum, an upper bound
 for the proportion of primes lost, is less than~$1$. For $\theta=0.518$ an evaluation of this sum over $29\,067$
 boxes, with outward rounding as in the earlier paper, gives the bound $0.99167$; hence the interval
-$[x-x^{\theta'},x]$ contains $\gg x^{\theta'}/\log x$ primes for every $\theta'>0.518$. The proof is
+$[x-x^{\theta'},x]$ contains $\gg x^{\theta'}/\log x$ primes for every $\theta'\in(0.518,1)$. The proof is
 computer-assisted. The partition, the weights, the total and the bounds of the stopped boxes have been checked
 independently of the program which computes the sum, and its decomposition bounds, including the two new branches,
 have been recomputed cell by cell by a second implementation on a sample of $24$ boxes; we state exactly what has
@@ -69,7 +69,11 @@ and what has not been verified.
 \subsection{Results}
 Let $\pi(x)$ denote the number of primes up to $x$. Baker, Harman and Pintz \cite{BHP} proved that
 $\pi(x)-\pi(x-x^{\theta})\gg x^{\theta}/\log x$ for $\theta=0.525$. In \Pone{} the exponent $13/25$ was obtained
-within their framework; the same exponent is claimed in \cite{Li23} by a different organisation of the sieve. The
+within their framework (see also \cite{HarBook}), with the large value estimates of Guth and Maynard \cite{GM}; the
+same exponent is claimed in the preprint \cite{Li23} (version~8, October 2025) by a different organisation of the
+sieve. A later preprint \cite{Li26} (version~2, November 2026) states that $[x-x^{0.52-c},x]$ contains primes for
+some computable $c>0$ \cite[Theorem~3]{Li26}; no explicit value of $c$ and no lower bound for the number of primes
+are stated there. The
 method of \Pone{} attaches to every $\theta$ a number $L(\theta)$, the \emph{loss}: an upper bound, given by a
 finite sum over boxes of the plane of the two largest sieving primes, for the proportion of primes which the
 sieve discards. The lower bound for $\pi(x)-\pi(x-x^{\theta})$ follows when $L(\theta)<1$. For $\theta=13/25$ the
@@ -85,7 +89,7 @@ large $x$
 \[
   \pi(x)-\pi(x-x^{\theta+\eps})\ \ge\ \bigl(1-L_{2}(\theta)+o(1)\bigr)\,\frac{x^{\theta+\eps}}{\log x}.
 \]
-Consequently $\pi(x)-\pi(x-x^{\theta'})\gg x^{\theta'}/\log x$ for every $\theta'>\theta$.
+Consequently $\pi(x)-\pi(x-x^{\theta'})\gg x^{\theta'}/\log x$ for every $\theta'\in(\theta,1)$.
 \end{theorem}
 
 As in \Pone{}, the intervals have length $x^{\theta+\eps}$: the arithmetic inputs are mean value estimates on
@@ -97,7 +101,7 @@ For the partition and the parameters of Section~\ref{ss:num-params},
 \[
   L_{2}(0.518)\ \le\ 0.99167 .
 \]
-Consequently, for every $\theta'>0.518$ and all sufficiently large $x$,
+Consequently, for every $\theta'\in(0.518,1)$ and all sufficiently large $x$,
 \[
   \pi(x)-\pi(x-x^{\theta'})\ \gg\ \frac{x^{\theta'}}{\log x},
 \]
@@ -193,7 +197,7 @@ and Proposition~D (\Pone{}, Lemmas~2.2--2.7, Propositions~2.8 and~2.10), the pro
 removal of cross-conditions (\Pone{}, Lemma~2.18 and Proposition~2.19) contain $\theta$ only through $\kap$, $w$
 and $T=x^{\kap-\eps/2}$, and use no inequality for $\theta$. In particular Proposition~D holds for every
 $\theta\in(\half,1)$: its hypotheses (T) and (L) are conditions on the sizes $(a_0,a_1,a_2,k)$ in which $\kap$ is a
-parameter, and its proof combines the large value estimates for a block (\Pone{}, Lemma~2.7), Watt's theorem at
+parameter, and its proof combines the large value estimates for a block (\Pone{}, Lemma~2.7), Watt's theorem \cite{Watt} at
 well-spaced points (\Pone{}, Lemma~2.5) and the pointwise bound for a $\zeta$-factor of length $K>4U$. The proof of
 \Pone{}, Lemma~2.14 (levels depending on the variables), uses in addition $\Gamma(\theta)<\half(1-\theta)$, which
 holds for $\theta<\tfrac59$ because $\Gamma(\theta)\le2w$ (see (iii)). The two lemmas of \Pone{}, Section~2.9
@@ -695,7 +699,7 @@ Theorem~\ref{thm:dec}. The conditions of (I), (II) and of Proposition~D contain 
 tightened by $4\eps_0$, they hold for every $\eps\in(0,\eps_0]$ simultaneously (\Pone{}, Section~4.5), so that one
 and the same decomposition is valid for all these $\eps$, with the same loss. Hence the decomposition has loss at
 most $L_{2}(\theta)$, and the first assertion follows from \Pone{}, Lemma~2.1. For the second, let
-$\theta'>\theta$. If $\theta'\le\theta+\eps_0$ it is the first assertion with $\eps=\theta'-\theta$; otherwise
+$\theta'\in(\theta,1)$, so that $x^{\theta'}=o(x)$. If $\theta'\le\theta+\eps_0$ it is the first assertion with $\eps=\theta'-\theta$; otherwise
 divide $[x-x^{\theta'},x]$ into intervals $[x'-x'^{\,\theta+\eps_0},x']$, as in \Pone{}, Section~2.1.
 \end{proof}
 
@@ -725,10 +729,6 @@ $q$-cell.
 \begin{thebibliography}{99}
 \raggedright
 
-\bibitem{BHP97} R. C. Baker, G. Harman and J. Pintz, \emph{The exceptional set for Goldbach's problem in short
-intervals}, in: Sieve Methods, Exponential Sums, and their Applications in Number Theory (Cardiff, 1995), London
-Math. Soc. Lecture Note Ser. \textbf{237}, Cambridge Univ. Press, 1997, 1--54.
-
 \bibitem{BHP} R. C. Baker, G. Harman and J. Pintz, \emph{The difference between consecutive primes, II}, Proc.
 London Math. Soc. (3) \textbf{83} (2001), 532--562.
 
@@ -745,11 +745,11 @@ preprint (2026), Zenodo, \url{https://doi.org/10.5281/zenodo.25250621}.
 \bibitem{HarBook} G. Harman, \emph{Prime-detecting sieves}, London Math. Soc. Monographs Ser. \textbf{33},
 Princeton Univ. Press, Princeton, NJ, 2007.
 
-\bibitem{HB88} D. R. Heath-Brown, \emph{The number of primes in a short interval}, J. reine angew. Math.
-\textbf{389} (1988), 22--63.
-
 \bibitem{Li23} R. Li, \emph{The number of primes in short intervals and numerical calculations for Harman's
-sieve}, preprint, arXiv:2308.04458.
+sieve}, preprint, arXiv:2308.04458v8 (2025).
+
+\bibitem{Li26} R. Li, \emph{Large value estimates for Dirichlet polynomials and trilinear sums over short
+intervals}, preprint, arXiv:2610.18923v2 (2026).
 
 \bibitem{Watt} N. Watt, \emph{Kloosterman sums and a mean value for Dirichlet polynomials}, J. Number Theory
 \textbf{53} (1995), 179--210.
