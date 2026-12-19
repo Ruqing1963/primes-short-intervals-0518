@@ -1,4 +1,4 @@
-﻿"""verify_0.5180.py -- what can be checked independently of bhp_gm_p3_v2.exe about the run L2_0.5180_mid1_dec1_safe
+"""verify_0.5180.py -- what can be checked independently of bhp_gm_p3_v2.exe about the run L2_0.5180_mid1_dec1_safe
 from the files that exist.  It reuses, with theta = 259/500 substituted for 13/25, the definitions of
 bhp_audit/release_bhp_0.5200/check_certificate.py (domain, regions, weights: exact rational arithmetic) and
 stop_independent.py (second, pure-Python implementation of the stop bound).
@@ -17,7 +17,8 @@ from multiprocessing import Pool
 import mpmath as mp
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-REL = os.path.normpath(os.path.join(HERE, "..", "..", "bhp_audit", "release_bhp_0.5200"))
+REL = next(p for p in (os.environ.get("P1_RELEASE", ""), os.path.normpath(os.path.join(HERE, "..", "..", "bhp_audit", "release_bhp_0.5200")),   # Paper 1: see ../deps_p1/README.md
+                       os.path.normpath(os.path.join(HERE, "..", "deps_p1"))) if p and os.path.exists(os.path.join(p, "stop_independent.py")))
 TAG = "L2_0.5180_mid1_dec1_safe"
 TMP = os.path.join(tempfile.gettempdir(), "verify_05180_mod")
 THF = 0.518; TOL = 5e-6; NEAR = 1.5; EMF = 4e-5

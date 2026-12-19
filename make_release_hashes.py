@@ -38,6 +38,14 @@ FILES = [
     # inner cells of dec(Q) against a second implementation; inventory of the comparisons of Mid and Dec (2026-12-14)
     "gate_v2/crosscheck_inner_v2.py", "gate_v2/crosscheck_inner_v2.log", "gate_v2/xcheck_inner_v2_bhp_gm_p3_v2_dr.cpp",
     "gate_v2/audit_mid_dec_budget.py", "gate_v2/audit_mid_dec_budget.txt",
+    # levels rounded down: the program and the run on which the theorem rests (2026-12-16/19)
+    "make_v2_drl_cpp.py", "bhp_gm_p3_v2_drl.cpp", "gate_v2/run_v2_L2_0.5180_drl.ps1",
+    "gate_v2/L2_0.5180_mid1_dec1_drl.dump", "gate_v2/L2_0.5180_mid1_dec1_drl.dumpx", "gate_v2/L2_0.5180_mid1_dec1_drl.dumpf",
+    "gate_v2/L2_0.5180_mid1_dec1_drl.ckpt", "gate_v2/L2_0.5180_mid1_dec1_drl.out", "gate_v2/L2_0.5180_mid1_dec1_drl.err",
+    "gate_v2/verify_final_0.5180_drl.py", "gate_v2/verify_final_0.5180_drl.log",
+    "gate_v2/crosscheck_inner_v2_drl_top13.log", "gate_v2/crosscheck_inner_v2_drl_top13_v2.log", "gate_v2/crosscheck_inner_v2_drl_top13_v2_mid_live.txt",
+    "gate_v2/crosscheck_inner_v2_drl_top13_v3.log", "gate_v2/xcheck_inner_v2_bhp_gm_p3_v2_drl.cpp",
+    "gate_v2/audit_mid_dec_budget_drl.txt", "gate_v2/levels_check.py", "gate_v2/levels_check.log",
     "tex/paper4_short_intervals_0518.tex", "tex/paper4_short_intervals_0518.pdf",
     "tex/paper4_numerics_0518.tex",
     "make_figures_0518.py", "tex/fig1_decision_tree_mid_dec.pdf", "tex/fig2_partition_0518.pdf", "tex/fig3_mid_share_levels.pdf",

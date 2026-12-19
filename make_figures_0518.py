@@ -23,7 +23,7 @@ from matplotlib.colors import LogNorm, Normalize, LinearSegmentedColormap
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "tex")
 G2 = os.path.join(HERE, "gate_v2")
-TAG = "L2_0.5180_mid1_dec1_dr"
+TAG = "L2_0.5180_mid1_dec1_" + os.environ.get("FIG_RUN", "drl")   # 2026-12-16: the run with levels rounded down (FIG_RUN=dr: the earlier run)
 
 TH = 0.518; KAP = 1 - TH; W = 2 * TH - 1; B0 = 0.5 * (3 * TH - 1); GAM = 242 / 3375
 INK, INK2, HAIR = "#191919", "#666666", "#c2c2c2"

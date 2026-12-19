@@ -38,7 +38,8 @@ Usage: python make_v2_dr_cpp.py [--build]
 """
 import hashlib, os, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
-REL = os.path.join(HERE, '..', 'bhp_audit', 'release_bhp_0.5200')
+REL = next(p for p in (os.environ.get('P1_RELEASE', ''), os.path.join(HERE, '..', 'bhp_audit', 'release_bhp_0.5200'),   # Paper 1: deps_p1/README.md
+                       os.path.join(HERE, 'deps_p1')) if p and os.path.exists(os.path.join(p, 'make_v5s_ia_cpp.py')))
 P1_GEN_SHA = '71e0268ee57b0997b3b51069a595f1984f934c9de2a18f06e8d28d8a01851b05'
 IA_SHA = 'c0cb6e2cdf4fe83e3ea818ac4fb8f5888407e632b7f4b53b6722e4f267f9bcb7'
 SRC_SHA = '799e21b195d602fcbd79fa6d8436417c8edbb81a5b9b497b46abe7645d98995e'

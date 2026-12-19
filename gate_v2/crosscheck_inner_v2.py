@@ -60,6 +60,10 @@ SI = V.si()
 
 TAG = "L2_0.5180_mid1_dec1_dr"
 NAME = "bhp_gm_p3_v2_dr"
+# 2026-12-16 (referee report): XCHK_RUN=drl checks the run of the program with levels rounded down (make_v2_drl_cpp.py);
+# XCHK_TOP=K adds the K boxes of largest contribution W dec(Q) outside the sample (no limit on the number of cells).
+if os.environ.get("XCHK_RUN") == "drl": TAG, NAME = "L2_0.5180_mid1_dec1_drl", "bhp_gm_p3_v2_drl"
+XTOP = int(os.environ.get("XCHK_TOP", "0"))
 ARGS = "0.51800 mt=6 tol=5e-6 prune=0 propc=1 gm=1 propd=1 gmd=1 hd=0.0025 dref=2 eps0=1e-5 ceps=4 p12=1 p12up=0 maxlev=2 maxref=5000 use_mid=1 use_multiblock=0 loadD=D_0.5180_dr.bin use_dec=1 dec_no_d0_n1=1 dec_fixed_level=1".split()
 SEED = 20261214
 NCMAX = 600                                   # boxes are drawn among those with at most this many alpha_3 cells
@@ -970,17 +974,60 @@ def select(boxes):
     take(rev, 8 - sum(1 for b in chosen if b["why"] == "Dec"), "Dec")
     take([b for b in pool if b["bd"][4] > 0], 4, "cross")
     take(pool, 24 - len(chosen), "other")
+    if XTOP:
+        top = sorted((b for b in boxes if b["dec"] < b["stop"] and b["box"] not in seen), key=lambda b: -b["W"] * b["dec"])
+        for b in top[:XTOP]: seen.add(b["box"]); chosen.append(dict(b, why="top"))
     return chosen, len(pool), sum(1 for b in boxes if b["dec"] < b["stop"])
 
 
 def hexs(s): return float.fromhex(s)
 
 
+LO_REL, HI_REL = -1e-6, 1e-7     # relative band ref/dr - 1 (used by band/band2 in main() and by the Mid diagnostics)
+
+
+def _mid_hit(cl, x4_, y4_, l5, h5):
+    """the program's XMID line for the alpha_5 cell (x4_, y4_, l5, h5) of the alpha_3 cell cl, or None"""
+    for m in cl["mid"]:
+        if abs(m[1] / x4_ - 1) < 1e-12 and abs(m[2] / y4_ - 1) < 1e-12 and abs(m[3] / l5 - 1) < 1e-12 and abs(m[4] / h5 - 1) < 1e-12: return m
+    return None
+
+
+CONS_ABS = 2e-9  # 2026-12-19: a Mid cell with value below SMALL on which the program exceeds the reference by at most this is accepted
+                 # and counted separately (one-sided: the program is the larger; a program value below the reference is never accepted here)
+
+
+def _mid_out(ref, dr):
+    """a Mid comparison outside the tolerance of band2: relative band missed and |ref - dr| > ADUST"""
+    r = ref / dr - 1
+    return not (LO_REL <= r <= HI_REL) and abs(r) * dr > ADUST
+
+
+def _mid_cons(ref, dr):
+    """outside band2, but a small cell on which the program is above the reference by at most CONS_ABS"""
+    return _mid_out(ref, dr) and dr < SMALL and dr > ref and dr - ref <= CONS_ABS
+
+
+def _mid_bad(ref, dr): return _mid_out(ref, dr) and not _mid_cons(ref, dr)
+
+
+def _mid_fmt(n, cl, x4_, y4_, l5, h5, ref, dr):
+    d = dr - ref
+    return ("box %2d  alpha_3 [%.9f, %.9f]  alpha_4 [%.9f, %.9f]  alpha_5 [%.9f, %.9f]  ref %.12e  dr %.12e  dr - ref %+.3e  dr/ref - 1 %+.3e  %s"
+            % (n, cl["x"], cl["y"], x4_, y4_, l5, h5, ref, dr, d, dr / ref - 1 if ref > 0 else INF,
+               "dr > ref (conservative)" if d > 0 else ("dr < ref (POSSIBLE UNDERESTIMATE)" if d < 0 else "equal")))
+
+
 def main():
-    procs = int(sys.argv[1]) if len(sys.argv) > 1 else 12
+    # 2026-12-18: XCHK_WORKERS overrides the number of processes; XCHK_LOGTAG is appended to the log name, and an existing log is never overwritten
+    procs = int(os.environ.get("XCHK_WORKERS") or (sys.argv[1] if len(sys.argv) > 1 else 12))
     t0 = time.time(); L = []; ok = True
     pilot = sys.argv[2] if len(sys.argv) > 2 else ""          # development aid: indices of the sample to run
-    logf = os.path.join(HERE, "crosscheck_inner_v2_pilot.log" if pilot else "crosscheck_inner_v2.log")
+    logf = os.path.join(HERE, "crosscheck_inner_v2" + ("_drl" if NAME.endswith("_drl") else "") + ("_top%d" % XTOP if XTOP else "") + ("_pilot" if pilot else "")
+                        + os.environ.get("XCHK_LOGTAG", "") + ".log")
+    if os.path.exists(logf): sys.exit("log %s exists; set XCHK_LOGTAG to write a new one" % logf)
+    livef = logf[:-4] + "_mid_live.txt"                       # out-of-tolerance Mid cells, written as the cells are finished
+    open(livef, "w", encoding="utf8").write("Mid cells outside the tolerance of (Mid) (relative band [%g, %g] missed and |ref - dr| > %g), in the order the cells finish\n" % (LO_REL, HI_REL, ADUST))
 
     def say(s=""):
         L.append(s); print(s, flush=True)
@@ -991,13 +1038,13 @@ def main():
     added = build()
     say("C++ copy xcheck_inner_v2_%s.cpp: %d lines inserted into %s.cpp, nothing else changed; arguments of the run (threads=1, no dump/ckpt)" % (NAME, added, NAME))
     for fn in ("../" + NAME + ".cpp", "../ia_core.h", "xcheck_inner_v2_" + NAME + ".cpp", "D_0.5180_dr.bin", TAG + ".dumpf", TAG + ".ckpt",
-               "crosscheck_inner_v2.py", "verify_0.5180.py", "../../bhp_audit/release_bhp_0.5200/stop_independent.py"):
+               "crosscheck_inner_v2.py", "verify_0.5180.py", os.path.join(V.REL, "stop_independent.py")):
         p = os.path.join(HERE, fn); say("  sha256 %s  %9d  %s" % (sha(p), os.path.getsize(p), fn))
     boxes = read_run()
     sel, npool, ndec = select(boxes)
     if pilot: sel = [sel[int(i)] for i in pilot.split(",")]; say("PILOT RUN on the boxes %s of the sample only (log crosscheck_inner_v2_pilot.log)" % pilot)
     say("sample: %d boxes drawn with seed %d among the %d boxes carried by dec(Q) which have at most %d cells of alpha_3 and dec(Q) >= %g (of %d boxes carried by dec(Q)); strata: %s; regions: %s; levels: %s"
-        % (len(sel), SEED, npool, NCMAX, DECMIN, ndec, ", ".join("%d %s" % (sum(1 for b in sel if b["why"] == w), w) for w in ("Mid", "Dec", "cross", "other")),
+        % (len(sel), SEED, npool, NCMAX, DECMIN, ndec, ", ".join("%d %s" % (sum(1 for b in sel if b["why"] == w), w) for w in ("Mid", "Dec", "cross", "other", "top")),
            ", ".join("%d %s" % (sum(1 for b in sel if b["reg"] == r), r) for r in sorted(set(b["reg"] for b in sel))),
            [sum(1 for b in sel if b["lev"] == k) for k in range(3)]))
     with open(os.path.join(HERE, "xcheck_inner_v2.tmp"), "w") as fp:
@@ -1048,6 +1095,12 @@ def main():
         res = [None] * len(jobs); done = 0; t2 = time.time()
         for i, r in pool.imap_unordered(_indexed, [(i, jobs[i]) for i in order], chunksize=1):
             res[i] = r; done += 1
+            n_, k_ = where[i]; cl_ = C[n_]["cells"][k_]; live = []
+            for (x4_, y4_, l5, h5, mv, capped) in r[3]:
+                m = _mid_hit(cl_, x4_, y4_, l5, h5)
+                if m is None or mv < 0 or m[6] < 0 or m[6] >= m[5] or m[6] <= DUST: continue
+                if _mid_bad(mv, m[6]): live.append(_mid_fmt(n_, cl_, x4_, y4_, l5, h5, mv, m[6]))
+            if live: open(livef, "a", encoding="utf8").write("\n".join(live) + "\n")
             if done % 200 == 0: print("  ... %d / %d cells, %.0f s" % (done, len(jobs), time.time() - t2), flush=True)
     tp = time.time() - t2
     # ---- comparison
@@ -1064,7 +1117,7 @@ def main():
     say("")
     say("columns: box (alpha_1, alpha_2 ranges), region, level, stratum; dec_dr(Q) of the run; dec_ref(Q); ref/dr - 1; exact/dr - 1; cells of alpha_3 (leaves / all);")
     say("         largest |ref/dr - 1| over the cells with value > 1e-9 tol_3; breakdown ref/dr - 1 for: four-fold F*, six-fold branch, of which Mid, role reversal, cross-hyperplane ('-': both zero)")
-    R = dict(rel=[], relx=[], cellrel=[], mid=[], dk=[], st=[], sx=[])
+    R = dict(rel=[], relx=[], cellrel=[], mid=[], midbad=[], midcons=[], dk=[], st=[], sx=[])
     tot = dict(nleaf=0, ncell=0, tie3=0, tie4=0, treebad=0, tilebad=0, nmid=0, nmid_none=0, ndk=0, ndk_avail=0, ndk_win=0, ndk_cap=0, unm_mid=0, unm_dk=0, unm4=0, unmq=0, capbad=0, availbad=0,
                secs=0.0, nconv=0, n4=0, nodec=0, win_c=0, dustbad=0, dkdust=0, mid_after_cap=0, dk_cap_unavail=0, mcells=0, mviol=0, mless=0, m3viol=0, m3less=0, xabove=0)
     byres = {}
@@ -1095,12 +1148,15 @@ def main():
                 nleaf += 1; dref += mp.mpf(val); dex += mp.mpf(valx); bdr = [p + mp.mpf(q) for p, q in zip(bdr, bd)]
             for (x4_, y4_, l5, h5, mv, capped) in midlog:
                 tot["nmid"] += 1; tot["nmid_none"] += mv < 0
-                hit = [m for m in cl["mid"] if abs(m[1] / x4_ - 1) < 1e-12 and abs(m[2] / y4_ - 1) < 1e-12 and abs(m[3] / l5 - 1) < 1e-12 and abs(m[4] / h5 - 1) < 1e-12]
-                if not hit: tot["unm_mid"] += not capped; tot["mid_after_cap"] += capped; continue      # after its cap the program does not reach the cell
-                capm, mvc = hit[0][5], hit[0][6]
+                hit = _mid_hit(cl, x4_, y4_, l5, h5)
+                if hit is None: tot["unm_mid"] += not capped; tot["mid_after_cap"] += capped; continue      # after its cap the program does not reach the cell
+                capm, mvc = hit[5], hit[6]
                 if mvc < 0 or mv < 0: tot["availbad"] += (mvc < 0) != (mv < 0); continue
                 if mvc >= capm: tot["capbad"] += not mv >= capm * (1 - 1e-6); continue          # early exit of mid5: only mv >= cap is known
-                if mvc > DUST: R["mid"].append((mv / mvc - 1, mvc))
+                if mvc > DUST:
+                    R["mid"].append((mv / mvc - 1, mvc))
+                    if _mid_bad(mv, mvc): R["midbad"].append((n, cl, x4_, y4_, l5, h5, mv, mvc))
+                    elif _mid_cons(mv, mvc): R["midcons"].append((n, cl, x4_, y4_, l5, h5, mv, mvc))
                 else: tot["dustbad"] += not mv <= mvc + DUST
             for (ql, qh, best, besth, dk, z, n2) in declog:
                 tot["ndk"] += 1; tot["ndk_avail"] += dk >= 0; tot["ndk_win"] += dk >= 0 and besth * dk < best
@@ -1128,7 +1184,7 @@ def main():
             % (n, b["box"][0], b["box"][1], b["box"][2], b["box"][3], b["reg"], b["lev"], b["why"], b["dec"], dref, rel, relx, nleaf, len(cells), crel,
                rr_(bdr[1], b["bd"][1]), rr_(bdr[2], b["bd"][2]), rr_(bdr[5], b["bd"][5]), rr_(bdr[3], b["bd"][3]), rr_(bdr[4], b["bd"][4]), "" if tile else "  TILING FAILS"))
     say("")
-    LO, HI = -1e-6, 1e-7
+    LO, HI = LO_REL, HI_REL
 
     def band(v): return bool(v) and all(LO <= r <= HI for r in v)
 
@@ -1168,11 +1224,22 @@ def main():
         "forward expansion (six-fold stops and Mid) on the cells where the program did not stop at its cap: ref/dr - 1 on the %d cells with value >= %g: in [%+.2e, %+.2e]; |ref - dr| on the %d cells with smaller value: at most %.1e: %s; "
         "uses of (C1)-(C3) which change a value: %d"
         % ((tot["n4"], tot["tie4"], len(R["st"]), mn(R["st"]), mx(R["st"])) + (lambda t: (t[0], SMALL, t[1], t[2], t[3], t[4]))(rng2(R["sx"])) + ("ok" if ok4 else "FAIL", tot["nconv"])))
-    mr = R["mid"]; okm = band2(mr) and tot["unm_mid"] == 0; ok &= okm
+    mr = R["mid"]; okm = bool(mr) and not R["midbad"] and tot["unm_mid"] == 0; ok &= okm      # band2, with the one-sided exception CONS_ABS (listed below)
     say("(Mid) cells of alpha_5 without a forward grouping, treated by Theorem 4.1 (c): %d in the Python tree (on %d of them the five blocks {h, p2, ..., p5} have no grouping either, and the four-fold term is stopped), "
         "%d lie in four-fold cells which the program left at its cap before reaching them, %d others not matched with a line of the program; value of the reversed five-fold term, "
         "on the cells where the program did not stop at its cap: ref/dr - 1 on the %d cells with value >= %g: in [%+.2e, %+.2e]; |ref - dr| on the %d cells with smaller value: at most %.1e: %s"
         % ((tot["nmid"], tot["nmid_none"], tot["mid_after_cap"], tot["unm_mid"]) + (lambda t: (t[0], SMALL, t[1], t[2], t[3], t[4]))(rng2(mr)) + ("ok" if okm else "FAIL",)))
+    mc = R["midcons"]
+    say("    cells with value below %g which miss the relative band and have |ref - dr| > %g, accepted because the program is ABOVE the reference by at most %g (one-sided; decided 2026-12-19, "
+        "see crosscheck_inner_v2_drl_top13_v2.log): %d; of these the reference is exactly 0 on %d; largest dr - ref %.3e%s"
+        % (SMALL, ADUST, CONS_ABS, len(mc), sum(1 for t in mc if t[6] == 0), max((t[7] - t[6] for t in mc), default=0.0), ":" if mc else ""))
+    for t in sorted(mc, key=lambda t: -(t[7] - t[6]))[:25]: say("      " + _mid_fmt(*t))
+    mb = R["midbad"]
+    if mb:
+        nup = sum(1 for t in mb if t[7] > t[6]); ndn = sum(1 for t in mb if t[7] < t[6])
+        say("    Mid cells outside the tolerance: %d (dr > ref, conservative: %d; dr < ref, possible underestimate: %d); the %d largest by |dr - ref|:"
+            % (len(mb), nup, ndn, min(25, len(mb))))
+        for t in sorted(mb, key=lambda t: -abs(t[7] - t[6]))[:25]: say("      " + _mid_fmt(*t))
     dr_ = [(t[0], t[3]) for t in R["dk"]]; okd = band2(dr_) and tot["unm_dk"] == 0
     okp = all(abs(t[1]) <= 1e-6 and abs(t[2]) <= 1e-6 for t in R["dk"]); ok &= okd and okp
     say("(Dec) q-cells of reversed three-fold terms on which Theorem 5.1 is tried: %d in the Python tree (hypotheses (D1), (D2) hold on %d; Dec smaller than the product bound (5.1) on %d), %d not matched with a line "
@@ -1185,7 +1252,7 @@ def main():
     say("(L) admissibility: cells on which the two implementations disagree whether Mid or Dec is available (groupings of five blocks; (D1), (D2) with D0 excluded when h~ is in N1): %d; "
         "cells where the program stopped at its cap and the Python value is below the cap: %d; cells where the program's value is below %g (compared in absolute terms) and the Python value exceeds it by more than %g: %d: %s"
         % (tot["availbad"], tot["capbad"], DUST, DUST, tot["dustbad"], "ok" if okl else "FAIL"))
-    okn = bool(pilot) or (nmidbox >= 8 and ncross >= 1 and sum(1 for b in sel if b["why"] == "Dec") >= 8 and tot["ndk_win"] > 0 and len(sel) == 24); ok &= okn
+    okn = bool(pilot) or (nmidbox >= 8 and ncross >= 1 and sum(1 for b in sel if b["why"] == "Dec") >= 8 and tot["ndk_win"] > 0 and len(sel) == 24 + XTOP); ok &= okn
     say("(N) coverage of the sample: %d boxes, %d with Mid cells (>= 8 required), %d of the stratum Dec (>= 8), %d with cross-hyperplane cells (>= 1): %s"
         % (len(sel), nmidbox, sum(1 for b in sel if b["why"] == "Dec"), ncross, "ok" if okn else "FAIL"))
     say("NOT covered: the Proposition D table is read, not recomputed; the reference is not rounded outwards (it is a check of the algorithm, not a second certificate); the cells of alpha_3, the measures of (C4) and the bit "

@@ -1,0 +1,36 @@
+(b) TH_DN = 0.5179999999999999 (259/500 - TH_DN = 9.504e-17), W_DN = 0.0359999999999998 (w - W_DN = 1.970e-16), GAM_DN = 0.07170370370370342 (242/3375 - GAM_DN = 2.812e-16)
+    20065 intervals (incl. end points at and next to the jump points of h): nu_inf_dn above the exact inf: 0; old nu_inf above it: 16632 (largest excess 2.400e-02); smallest slack of nu_inf_dn 1.681e-17
+(a) box 29066: alpha_1 in [0.49759374999999995, 0.498796875], Y = 8985525681534271/18014398509481984
+    bhp_gm_p3_v2_dr: v1 = 0.038406250000000086 = 0x1.3a9fbe76c8b50p-5;  v1 - 2(259/500 - Y) = 9/281474976710656000  (3.197e-17)
+    bhp_gm_p3_v2_drl: v1 = 0.03840624999999984 = 0x1.3a9fbe76c8b2dp-5;  v1 - 2(259/500 - Y) = -3799/18014398509481984000  (-2.109e-16)
+    the old v1 exceeds the exact level: True; the new v1 exceeds it: False
+(c) 26 final boxes (29066, 882 and 24 random boxes carried by dec(Q)); old program against the record, new against old
+    box 29066: stop =, dec old 3.0849321441024471 new 3.0849321441024773 (rel. +9.79e-15), cells 936 / 936
+    box   882: stop =, dec old 0.00097042857536042788 new 0.0009704284531662612 (rel. -1.26e-07), cells 12 / 12
+    box 10876: stop =, dec old 1.350504087594149 new 1.3504909220314476 (rel. -9.75e-06), cells 1144 / 1144
+    box 20750: stop =, dec old 2.0104898912118001 new 2.0104937542668244 (rel. +1.92e-06), cells 1180 / 1180
+    box 21217: stop =, dec old 1.8774130121185566 new 1.8774127649662453 (rel. -1.32e-07), cells 1148 / 1148
+    box  7567: stop =, dec old 0.61281149760099751 new 0.61281149760100284 (rel. +8.70e-15), cells 390 / 390
+    box 22894: stop =, dec old 0.86499461052345517 new 0.86499461052345916 (rel. +4.62e-15), cells 534 / 534
+    box  6850: stop =, dec old 0.18564136420052493 new 0.18563646044687687 (rel. -2.64e-05), cells 154 / 154
+    box  9790: stop =, dec old 0.11127858513580538 new 0.11127858513580613 (rel. +6.73e-15), cells 442 / 442
+    box  6769: stop =, dec old 0.25268798863091663 new 0.25271830926881361 (rel. +1.20e-04), cells 202 / 202
+    box 24037: stop =, dec old 1.2658873359221938 new 1.2658870004442859 (rel. -2.65e-07), cells 692 / 692
+    box 18104: stop =, dec old 2.2220775813627305 new 2.2220793660883702 (rel. +8.03e-07), cells 1096 / 1096
+    box  2251: stop =, dec old 0.054530880812159351 new 0.054530880812159725 (rel. +6.87e-15), cells 186 / 186
+    box 18508: stop =, dec old 2.1166215270094693 new 2.1166214238940051 (rel. -4.87e-08), cells 1034 / 1034
+    box 19008: stop =, dec old 1.7354386309986307 new 1.7354386953044896 (rel. +3.71e-08), cells 1220 / 1220
+    box 22119: stop =, dec old 0.53605402450953776 new 0.53605434741168856 (rel. +6.02e-07), cells 368 / 368
+    box 10298: stop =, dec old 0.35058070872948477 new 0.35050205133527035 (rel. -2.24e-04), cells 412 / 412
+    box 21932: stop =, dec old 2.2943262811909197 new 2.2943262811909308 (rel. +4.84e-15), cells 992 / 992
+    box  4633: stop =, dec old 0.022330439642313401 new 0.022323716840672983 (rel. -3.01e-04), cells 38 / 38
+    box 28409: stop =, dec old 1.0203976161962656 new 1.0203976161962747 (rel. +8.92e-15), cells 430 / 430
+    box 25430: stop =, dec old 1.3791015753110814 new 1.3791015751795794 (rel. -9.54e-11), cells 1004 / 1004
+    box 20288: stop =, dec old 2.1554357971598472 new 2.1554357971598543 (rel. +3.30e-15), cells 1202 / 1202
+    box 21311: stop =, dec old 2.5153177702527509 new 2.5153177702527612 (rel. +4.06e-15), cells 1392 / 1392
+    box 28358: stop =, dec old 1.4605867872810461 new 1.4605867872810594 (rel. +9.12e-15), cells 560 / 560
+    box 17597: stop =, dec old 1.2401804936211909 new 1.240186938892778 (rel. +5.20e-06), cells 852 / 852
+    box  8362: stop =, dec old 0.076888408431072905 new 0.076888408431073696 (rel. +1.03e-14), cells 82 / 82
+    old program reproduces the recorded stop and dec bit for bit on 26 of 26 boxes
+    new against old: largest relative change of dec 3.01e-04; new larger on 17 boxes; sum W min(stop,dec): old 0.000707973648330472, new 0.000707972124975531
+time 252 s

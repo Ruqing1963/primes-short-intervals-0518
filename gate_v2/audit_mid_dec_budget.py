@@ -24,8 +24,11 @@ Usage:  python audit_mid_dec_budget.py     -> audit_mid_dec_budget.txt
 """
 import hashlib, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
-SRC = os.path.join(HERE, "..", "bhp_gm_p3_v2_dr.cpp")
-P1 = os.path.join(HERE, "..", "..", "bhp_audit", "release_bhp_0.5200", "bhp_gm_fast_v5s_ia.cpp")
+NAME = sys.argv[1] if len(sys.argv) > 1 else "bhp_gm_p3_v2_drl"   # 2026-12-16: the program with levels rounded down (make_v2_drl_cpp.py)
+SRC = os.path.join(HERE, "..", NAME + ".cpp")
+P1 = next(p for p in (os.path.join(os.environ.get("P1_RELEASE", "-"), "bhp_gm_fast_v5s_ia.cpp"),   # Paper 1: ../deps_p1/README.md
+                       os.path.join(HERE, "..", "..", "bhp_audit", "release_bhp_0.5200", "bhp_gm_fast_v5s_ia.cpp"),
+                       os.path.join(HERE, "..", "deps_p1", "bhp_gm_fast_v5s_ia.cpp")) if os.path.exists(p))
 lines = open(SRC, encoding="utf8").read().split("\n")
 lines1 = open(P1, encoding="utf8").read().split("\n")
 
@@ -37,7 +40,7 @@ OLD = ["hof", "nu_inf", "astar_sup", "nu_sup", "chk18", "psi_gm2", "psi_br", "su
        "cover_lb", "dgcap", "dE", "dslope", "propD_cell", "propD_query", "lemma9_box", "chk18_box", "lemma18_box",
        "cut_gt", "lemma9_iv", "half18", "lemma18_iv", "asym_iv", "dtest", "adm", "rev_adm",
        "net_env_p", "net_env", "uw_over_r", "fstar_fwd", "slot_cells", "six", "four2", "rev2", "cell3", "outer"]
-NEW = ["mid_adm", "slot_cells_tv", "mid5", "gadm", "dec_k"]
+NEW = ["mid_adm", "slot_cells_tv", "mid5", "gadm", "dec_k"] + (["nu_inf_dn", "hof_lv"] if "nu_inf_dn" in open(SRC, encoding="utf8").read() else [])
 # (function, regex on the line, class, what it is)
 RULES = [
     # ---- Mid: groupings of the five blocks {h, p2, ..., p5} (same tests as rev_adm of Paper 1)
@@ -85,6 +88,13 @@ RULES = [
     ("dec_k", r"Rh < q2l - 1e-12\) continue", "S", "cell dropped only if it has no configuration (k'' >= q''; tolerance towards keeping)"),
     ("dec_k", r"Rh < Rl\) Rh = Rl", "X", "never drop a cell by rounding"),
     ("dec_k", r"tot >= cap\) return tot", "C", "early stop at the cap: the caller then keeps the product bound"),
+    # ---- levels rounded down (make_v2_drl_cpp.py)
+    ("nu_inf_dn", r"hi > 0\.5\) hi = 0\.5", "X", "clip (groupings require alpha <= 1/2)"),
+    ("nu_inf_dn", r"lo > hi\) lo = hi", "X", "clip"),
+    ("nu_inf_dn", r"hof_lv\(lo\) != H \|\| hi >= 0\.5 - 1e-12\) return W_DN", "S", "h may change on the cell: the lower bound W_DN <= w <= nu"),
+    ("hof_lv", r"h < 1 \? 1 : h", "X", "h >= 1"),
+    ("adm", r"double v = nu_inf_dn\(ml, mh, P\.th, P\.Gam\); if \(v > best\)", "C", "best level among the admissible groupings (level: nu_inf_dn)"),
+    ("rev_adm", r"double v = nu_inf_dn\(ml, mh, P\.th, P\.Gam\); if \(v > best\)", "C", "best level among the admissible groupings (level: nu_inf_dn)"),
     # ---- new lines in functions of Paper 1
     ("six", r"if \(v5 < 0\) \{", "X", "no forward grouping on the alpha_5 cell: Mid is tried"),
     ("six", r"if \(mv < 0\) \{", "X", "neither (b) nor (c): the four-fold term is stopped"),
@@ -166,7 +176,7 @@ BUDGET = [
 ]
 rows = [(fam, desc, coef * ((n + 1) * u * mag * 1.0001 + extra)) for fam, desc, n, mag, extra, coef in BUDGET]
 worst = max(r[2] for r in rows)
-txt = ["audit_mid_dec_budget.py", "  source  bhp_gm_p3_v2_dr.cpp      SHA-256 %s" % sha(SRC), "  Paper 1 bhp_gm_fast_v5s_ia.cpp   SHA-256 %s" % sha(P1), "",
+txt = ["audit_mid_dec_budget.py", "  source  %s.cpp      SHA-256 %s" % (NAME, sha(SRC)), "  Paper 1 bhp_gm_fast_v5s_ia.cpp   SHA-256 %s" % sha(P1), "",
        "Part 1: floating-point comparisons in the %d functions of Paper 1's inventory and the %d new functions (%s)" % (len(OLD), len(NEW), ", ".join(NEW)),
        "  lines with a comparison which occur in the same function of Paper 1 (covered by its inventory): %d" % nold,
        "  new lines:"] + out
@@ -180,6 +190,6 @@ txt += ["  largest: %.2e (it is the allowance for the supremum of alpha*, as in 
         "  The tests of the new functions are of the two forms above; (D3) is a look-up in the table of Proposition D with the range widened by 1e-6."]
 ok = not uncovered and not unused
 txt += ["", "RESULT: " + ("inventory of the new comparisons complete, every rule used" if ok else "INCOMPLETE")]
-open(os.path.join(HERE, "audit_mid_dec_budget.txt"), "w", encoding="utf8").write("\n".join(txt) + "\n")
+open(os.path.join(HERE, "audit_mid_dec_budget.txt" if NAME == "bhp_gm_p3_v2_dr" else "audit_mid_dec_budget_drl.txt"), "w", encoding="utf8").write("\n".join(txt) + "\n")
 print("\n".join(txt[-(len(rows) * 2 + 9 + len(uncovered) + len(unused)):]))
 sys.exit(0 if ok else 1)
