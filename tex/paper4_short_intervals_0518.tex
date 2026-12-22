@@ -987,7 +987,52 @@ rounded up, the measures of the cells of $|q|$, $|q'|$, $|q''|$ which are not ev
 is omitted only if this measure is not positive. All operations are carried out in rounding to nearest and the
 result is moved outwards by one unit in the last place (\Pone{}, Section~6.1); the tests of admissibility are not
 rounded outwards but tightened by $4\eps_0$ (\Pone{}, Section~6.5). The final sum is accumulated with upward
-rounding. With both new branches switched off, the directed program \file{bhp_gm_p3_v2_dr.cpp} (before the levels
+rounding.
+
+\emph{Operations which are not directed.} Inside $\mathrm{dec}(Q)$ not every operation on values is directed. The
+factors of a term (measures of cells, bounds for the stopping operator and for its deductions, the factor
+$\al_1^{+}$ of a reversal) are computed with directed operations, and so is the product of the measures of the
+cells of $\al_3$ and of $\al_4$ (or $|q|$). The remaining products of these factors and the accumulations over
+cells are ordinary operations in rounding to nearest. They involve non-negative numbers only, so each of them
+returns at least $(1-u)$ times the exact result of its operands, $u=2^{-53}$ (\Pone{}, Lemma~6.4; an underflow
+would add an absolute error below $2^{-1074}$ per operation, less than $10^{-300}$ in all). Minima and maxima are exact. Table~\ref{tab:path} lists
+these operations along the paths from an innermost term to $\mathrm{dec}(Q)$, with the numbers of terms for the
+parameters of the run (Table~\ref{tab:num-params}: $12$ cells of $\al_3$ with at most $7$ bisections, $16$ of $\al_4$
+with at most $2$, $10$ of $\al_5$, $64$ of $\al_6$, $32$ of $|q|$, $16$ of $|q|$ in Mid, $6\times8$ of
+$(|q'|,|q''|)$ in Dec, and $4$ slices of $\al_1$).
+
+\begin{table}[ht]
+\caption{Operations on values performed in rounding to nearest, by function of \file{bhp_gm_p3_v2_drm.cpp}
+(products of non-negative upper bounds and sums of non-negative terms).}\label{tab:path}
+\centering\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.40\textwidth}r@{}}
+\toprule
+function, quantity & operations & at most\\
+\midrule
+\texttt{mid5}: Mid bound of a cell of $\al_5$ & product of $3$ factors, times the measure; sum of $16$ terms & $3+16$\\
+\texttt{six}: branch (c) of a cell of $\al_4$ & product of $3$ factors, or measure times the Mid bound; sum of at most $10\cdot64$ terms & $20+640$\\
+\texttt{four2}: forward bound of a cell of $\al_3$ & one product; sum of $4\cdot16$ terms & $1+64$\\
+\texttt{dec\_k}: Dec density of a cell of $|q|$ & product of $3$ factors; sum of $48$ terms & $2+48$\\
+\texttt{rev2}: reversed bound of a cell of $\al_3$ & products of at most $4$ factors (one of them the Dec density); sum of $32$ terms & $54+32$\\
+\texttt{cell3}: minimum, or maximum across the hyperplane & none & $0$\\
+\texttt{outer}: $\mathrm{dec}(Q)$ & sum of at most $2^{7}\cdot12$ terms & $1536$\\
+\midrule
+longest path (forward, through Mid) & & $2261$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent Hence the computed $\mathrm{dec}(Q)$ is at least $(1-u)^{2261}>1-2.6\times10^{-13}$ times the sum of the
+exact products of the directed factors, which are upper bounds. The sum over the boxes is formed with directed
+operations ($W(Q)\min(\mathrm{stop},\mathrm{dec})$ rounded up, accumulated upwards) and is then multiplied by
+$1+10^{-9}$, rounded up; this factor covers the loss just described with a factor of more than $3000$ to spare. Two
+quotients are formed without directed rounding, $(\text{cap}-\text{partial sum})/\text{measure}$ in \texttt{six} and
+the quotient of two bounds in \texttt{rev2}; they serve only as thresholds for leaving a loop early when a bound
+already exceeds the alternative with which it is to be compared, and for the choice between two valid bounds, and
+no value is derived from them. (The variant of the program which subtracts a forward bound in order to replace it by
+a Mid bound, option \texttt{use\_mid=2}, was not used: the run has \texttt{mid = 1}.)
+
+With both new branches switched off, the directed program \file{bhp_gm_p3_v2_dr.cpp} (before the levels
 were changed) reproduced the certificate of \Pone{} on the $145$ boxes of level~$0$ on which the two were compared
 (Section~\ref{ss:num-verification}\,(v)); the comparison has not been repeated with the later programs. The partition is obtained from an
 initial grid by subdividing, at each of two levels, the boxes $Q$ with

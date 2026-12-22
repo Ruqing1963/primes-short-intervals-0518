@@ -17,6 +17,11 @@
 > `lvreplay=<file> lvtrace=<file>` evaluates listed boxes again (lines `level idx a1l a1h a2l a2h W`, the fields of a
 > checkpoint record) and writes every level; `python levels_ledger_check.py trace <trace> <levels file> 0.518 <replay
 > stdout> <ckpt>` and `python levels_ledger_check.py ledger <levels file> <ckpt> 0.518` check them.
+>
+> Added on 2026-12-22 (text only, 30 pages): Section 6.2 now lists, function by function, the operations on values
+> inside dec(Q) which are performed in rounding to nearest (products of non-negative upper bounds and sums of
+> non-negative terms; at most 2261 on the longest path, a relative loss below 2.6·10⁻¹³, covered by the factor
+> 1 + 10⁻⁹; the sum over the boxes itself is formed with directed operations).
 
 Paper, computation records and programs for
 
