@@ -63,6 +63,10 @@ NAME = "bhp_gm_p3_v2_dr"
 # 2026-12-16 (referee report): XCHK_RUN=drl checks the run of the program with levels rounded down (make_v2_drl_cpp.py);
 # XCHK_TOP=K adds the K boxes of largest contribution W dec(Q) outside the sample (no limit on the number of cells).
 if os.environ.get("XCHK_RUN") == "drl": TAG, NAME = "L2_0.5180_mid1_dec1_drl", "bhp_gm_p3_v2_drl"
+# 2026-12-21 (second referee report): XCHK_RUN=drm checks the run of the program of make_v2_drm_cpp.py (range of |M| enlarged before
+# the level is computed).  The reference below still computes its levels in ordinary floating point (nu_inf): this script is no
+# test of the levels, which are verified in exact arithmetic by levels_pad_check.py and levels_ledger_check.py.
+if os.environ.get("XCHK_RUN") == "drm": TAG, NAME = "L2_0.5180_mid1_dec1_drm", "bhp_gm_p3_v2_drm"
 XTOP = int(os.environ.get("XCHK_TOP", "0"))
 ARGS = "0.51800 mt=6 tol=5e-6 prune=0 propc=1 gm=1 propd=1 gmd=1 hd=0.0025 dref=2 eps0=1e-5 ceps=4 p12=1 p12up=0 maxlev=2 maxref=5000 use_mid=1 use_multiblock=0 loadD=D_0.5180_dr.bin use_dec=1 dec_no_d0_n1=1 dec_fixed_level=1".split()
 SEED = 20261214
@@ -1023,7 +1027,7 @@ def main():
     procs = int(os.environ.get("XCHK_WORKERS") or (sys.argv[1] if len(sys.argv) > 1 else 12))
     t0 = time.time(); L = []; ok = True
     pilot = sys.argv[2] if len(sys.argv) > 2 else ""          # development aid: indices of the sample to run
-    logf = os.path.join(HERE, "crosscheck_inner_v2" + ("_drl" if NAME.endswith("_drl") else "") + ("_top%d" % XTOP if XTOP else "") + ("_pilot" if pilot else "")
+    logf = os.path.join(HERE, "crosscheck_inner_v2" + ("_drl" if NAME.endswith("_drl") else "_drm" if NAME.endswith("_drm") else "") + ("_top%d" % XTOP if XTOP else "") + ("_pilot" if pilot else "")
                         + os.environ.get("XCHK_LOGTAG", "") + ".log")
     if os.path.exists(logf): sys.exit("log %s exists; set XCHK_LOGTAG to write a new one" % logf)
     livef = logf[:-4] + "_mid_live.txt"                       # out-of-tolerance Mid cells, written as the cells are finished
@@ -1127,7 +1131,15 @@ def main():
         if su is None: ok = False; say("box %d: the Python code finds no grouping of {p1, p2} (FAIL)" % n); continue
         v1, top3, cert3 = su; cells = c["cells"]; rr = byres[n]
         leaves = sorted((cl for cl in cells if not cl["split"]), key=lambda q: q["x"])
-        tile = abs(leaves[0]["x"] / v1 - 1) < 1e-13 and abs(leaves[-1]["y"] / top3 - 1) < 1e-13 and all(p["y"] == q["x"] for p, q in zip(leaves, leaves[1:]))
+        # 2026-12-22: for the run drm the program's level may be LOWER than the level of this reference (which is computed in
+        # ordinary floating point from the double nearest to theta, for the computed range) by up to 2 * LV_PAD + 2 (theta^ - theta_-) + rounding < 9e-15: the range of |M| is
+        # enlarged by LV_PAD = 4e-15 at each end before the level is computed (make_v2_drm_cpp.py).  One-sided allowance.
+        lvshift = 9e-15 if NAME.endswith("_drm") else 0.0
+        tile = (leaves[0]["x"] <= v1 * (1 + 1e-13) and leaves[0]["x"] >= v1 * (1 - 1e-13) - lvshift
+                and abs(leaves[-1]["y"] / top3 - 1) < 1e-13 and all(p["y"] == q["x"] for p, q in zip(leaves, leaves[1:])))
+        if abs(leaves[0]["x"] / v1 - 1) >= 1e-13:
+            say("box %d: first cell of alpha_3 starts at %r, level of the reference %r: program - reference = %.3e (relative %.2e)%s"
+                % (n, leaves[0]["x"], v1, leaves[0]["x"] - v1, leaves[0]["x"] / v1 - 1, "; within the allowance %.1e for the enlarged range of |M|" % lvshift if tile else ""))
         tot["tilebad"] += not tile
         dref = mp.mpf(0); dex = mp.mpf(0); bdr = [mp.mpf(0)] * 6; crel = 0.0; nleaf = 0
         for k, cl in enumerate(cells):

@@ -1,12 +1,13 @@
 % paper4_numerics_0518.tex -- numerical data and verification statement for theta = 0.518.
 % \input by paper4_short_intervals_0518.tex (needs amsmath, booktabs).  Every number is taken from
-%   gate_v2/L2_0.5180_mid1_dec1_drl.out / .err         (directed run with the levels rounded down, 2026-12-16 08:12 -- 2026-12-18 03:09)
-%   gate_v2/verify_final_0.5180_drl.log                (checks on its final partition and checkpoint)
+%   gate_v2/L2_0.5180_mid1_dec1_drm.out / .err         (directed run, levels rounded down for the enlarged range of |M|, 2026-12-20 01:06 -- 2026-12-21 19:41)
+%   gate_v2/verify_final_0.5180_drm.log                (checks on its final partition and checkpoint)
 %   gate_v2/dr_tests/DR_TESTS_REPORT.txt, PPS_REPORT.txt (tests of bhp_gm_p3_v2_dr.cpp before its run)
 %   gate_v2/L2_0.5180_mid1_dec1_safe_dumpf.out, verify_supplement_0.5180.log (floating-point run, for comparison)
-%   gate_v2/crosscheck_inner_v2_drl_top13_v3.log       (inner cells of dec(Q) on 37 boxes against a second implementation;
-%                                                        _top13.log and _top13_v2.log are the two earlier runs, which report failures)
-%   gate_v2/audit_mid_dec_budget_drl.txt               (inventory of the comparisons of Mid, Dec and the levels)
+%   gate_v2/crosscheck_inner_v2_drm_top13.log          (inner cells of dec(Q) on 37 boxes against a second implementation; one tiling check fails)
+%   gate_v2/crosscheck_inner_v2_drm_top13_pilot_box5.log (the box concerned, with the allowance for the enlarged range of |M|)
+%   gate_v2/crosscheck_inner_v2_drl_top13*.log         (the three runs on the previous computation)
+%   gate_v2/audit_mid_dec_budget_drm.txt               (inventory of the comparisons of Mid, Dec and the levels)
 % Wording: outward rounding at the leaves of the loss + error budget for the tests (as in Paper 1, Section 6);
 % NOT "interval arithmetic throughout".  dec(Q) is recomputed on a SAMPLE of 37 boxes, not on all boxes.
 
@@ -18,9 +19,10 @@ directed program described in Section~\ref{ss:program}. It yields
   \sum_{Q} W(Q)\,\min\bigl(\mathrm{stop}(Q),\mathrm{dec}(Q)\bigr)\;\le\;0.99168\;<\;1 ,
 \end{equation}
 the sum being over the $29\,064$ boxes $Q$ of the final partition. More precisely, the sum of the recorded values,
-accumulated with upward rounding, is $0.991672386358\ldots$; the program multiplies it by $1+10^{-9}$ (the allowance
-for the chains of non-negative operations, \Pone{}, Lemma~6.4) and prints the result, $0.991672387350\ldots$, rounded
-up to five decimals. The exact rational sum of the recorded double-precision values is $0.991672386356262\ldots$;
+accumulated with upward rounding, is $0.991670819442\ldots$; the program multiplies it by $1+10^{-9}$ (the allowance
+for the chains of non-negative operations, \Pone{}, Lemma~6.4) and prints the result, $0.991670820434\ldots$, rounded
+up to five decimals. In the tables below, $0.99167$ is this sum rounded to the nearest number with five decimals
+(as the program prints its running totals), and $0.99168$ is the bound, rounded up. The exact rational sum of the recorded double-precision values is $0.991670819439853\ldots$;
 the part of the domain outside the grid contributes at most $1.27\times10^{-13}$. The distance to $1$ is $0.0083$.
 
 \begin{table}[ht]
@@ -45,8 +47,8 @@ initial grid & \multicolumn{2}{l}{$96\times76$ cells ($96\times(64+12)$)} \\
 boxes treated at levels $0,1,2$ & $4405$, $12\,952$, $19\,975$ & $4405$, $12\,948$, $19\,975$ \\
 running total after levels $0,1,2$ & $1.21105$, $1.04914$, $0.99167$ & $1.20963$, $1.04817$, $0.99079$ \\
 final boxes (of levels $0,1,2$) & $29\,064$ \ ($1137$, $7952$, $19\,975$) & $29\,061$ \ ($1138$, $7948$, $19\,975$) \\
-cells of the variable $\alpha_3$ & $25\,908\,530$ & $25\,904\,040$ \\
-running time ($14$ threads) & $154\,590$ s & $47\,153$ s \\
+cells of the variable $\alpha_3$ & $25\,908\,550$ & $25\,904\,040$ \\
+running time ($14$ threads) & $153\,284$ s & $47\,153$ s \\
 \midrule
 bound for the sum & $0.99168$ & ($0.99079$) \\
 \bottomrule
@@ -102,7 +104,7 @@ it. The boxes carried by $\mathrm{stop}(Q)$ lie in $E$, in the upper part of $A$
 elsewhere the decomposition is used. In the lower part of $C$ the bound is carried mostly by the stopped six-fold
 terms of the forward expansion, and in $D$ and $A$ mostly by the role reversal. The reversed five-fold terms of Mid
 carry the bound of $1787$ boxes, in $D$ and on bands of $C$, and make up at least a quarter of $\mathrm{dec}(Q)$ on
-$5900$ boxes
+$5898$ boxes
 (Figure~\ref{fig:mid-levels}\,(a)). Figure~\ref{fig:mid-levels}\,(b) shows how the refinement lowers the sum: the
 stopped two-fold terms fall from $0.597$ to $0.365$ as boxes pass from stopping to the decomposition, while the
 part of the role reversal, with Dec, rises from $0.158$ to $0.218$.
@@ -181,68 +183,98 @@ and for the stopping operator (the routine for Proposition~C on fixed groups and
 deduction are transcribed for a compiler and tested against the originals), works in ordinary floating point, and
 is not rounded outwards: it is a check of the algorithm, not a second certificate.
 
-The sample consists of $37$ boxes. Of these, $24$ were drawn with a fixed seed among the $13\,332$ boxes carried by
+The sample consists of $37$ boxes. Of these, $24$ were drawn with a fixed seed among the $13\,331$ boxes carried by
 $\mathrm{dec}(Q)$ which have at most $600$ cells of $\al_3$ and $\mathrm{dec}(Q)\ge10^{-3}$ (larger boxes take one
 to two hours of processor time each in Python): $8$ in which the reversed five-fold terms
 carry at least a tenth of $\mathrm{dec}(Q)$, $8$ carried mainly by the role reversal, $4$ with cross-hyperplane
 cells and $4$ others. The other $13$ are the boxes of largest contribution $W(Q)\,\mathrm{dec}(Q)$ outside this
 sample, taken without a limit on the number of cells; they were added at the request of the referee, all lie in
 the region $A$, and have up to $826$ final cells of $\al_3$. In all, $19$ boxes lie in the region $A$, $8$ in $C$
-and $10$ in $D$; $10$ are of level~$1$ and $27$ of level~$2$. They contain $25\,560$ cells of $\al_3$
-($13\,002$ final cells and the $12\,558$ cells which the program bisected), $653\,995$ cells of $\al_5$ treated by
-Theorem~\ref{thm:mid}\,(c), and $547\,444$ cells of $|q|$ on which Theorem~\ref{thm:dec} is tried, its hypotheses
-holding on $205\,040$ of them. The tolerances were fixed before the comparison: a relative difference (reference
+and $10$ in $D$; $10$ are of level~$1$ and $27$ of level~$2$. They contain $25\,566$ cells of $\al_3$
+($13\,005$ final cells and the $12\,561$ cells which the program bisected), $653\,270$ cells of $\al_5$ treated by
+Theorem~\ref{thm:mid}\,(c), and $547\,110$ cells of $|q|$ on which Theorem~\ref{thm:dec} is tried, its hypotheses
+holding on $205\,020$ of them. The tolerances were fixed before the comparison: a relative difference (reference
 minus program) between $-10^{-6}$ and $+10^{-7}$, or, for small values, an absolute difference of at most
 $10^{-11}$. The outcome is as follows.
 \begin{itemize}[leftmargin=2em]
 \item \emph{Boxes.} The reference value of $\mathrm{dec}(Q)$ and the value of the directed program differ, in
 relative terms, by between $-3.0\times10^{-9}$ and $-1.4\times10^{-11}$ (reference minus program): the program is
-never below the reference. For the cells of $\al_3$ the differences lie in $[-6.4\times10^{-8},2.7\times10^{-9}]$,
-and the program's rule of bisection, applied to the reference values, reproduces its subdivision.
-\item \emph{Mid.} On the $624\,433$ cells of $\al_5$ of value at least $10^{-4}$ on which the program computed the
-reversed five-fold term completely, the two values differ, in relative terms, by between $-5.0\times10^{-7}$ and
+never below the reference. For the cells of $\al_3$ the differences lie in $[-6.5\times10^{-8},2.7\times10^{-9}]$,
+and the program's rule of bisection, applied to the reference values, reproduces its subdivision. \emph{One
+check of the run on the whole sample fails:} the script requires the first cell of $\al_3$ of a box to begin at the
+level computed by the reference, within a relative $10^{-13}$, and in the box
+$[0.312312,0.314719]\times[0.165893,0.167775]$ the program's level is lower than that of the reference by
+$8.4\times10^{-15}$, a relative $1.2\times10^{-13}$. This is the effect of the enlargement of the range of $|M|$
+(Section~\ref{ss:levels}), which the reference, computing its levels in ordinary floating point, does not make; the
+level is $2(\theta-\al^{+})$ here, so that the shift is $2\eta_0$. After the run the check was given a one-sided
+allowance of $9\times10^{-15}$ for this shift, and the comparison was repeated for this box, without failure (both
+logs are kept, Table~\ref{tab:num-hashes}). The other $36$ boxes meet the original requirement.
+\item \emph{Mid.} On the $623\,616$ cells of $\al_5$ of value at least $10^{-4}$ on which the program computed the
+reversed five-fold term completely, the two values differ, in relative terms, by between $-8.3\times10^{-7}$ and
 $+5.6\times10^{-9}$; the two implementations agree on every cell as to
-whether the five blocks $\{h,p_2,\dots,p_5\}$ have a grouping (they have none on $911$ cells, where the four-fold
+whether the five blocks $\{h,p_2,\dots,p_5\}$ have a grouping (they have none on $962$ cells, where the four-fold
 term is stopped). \emph{There are $20$ cells of smaller value which do not meet the tolerances.} All lie in one box of
 the sample, $[0.392922,0.394125]\times[0.203543,0.204484]$, with $\al_3\in[0.106,0.110]$, $\al_4\in[0.063,0.070]$,
 $\al_5\in[0.036,0.043]$. On $19$ of them the reference value is exactly $0$ and the program's value lies between
 $1.17\times10^{-9}$ and $1.19\times10^{-9}$; on the remaining one the values are $5.04740\times10^{-5}$ (reference) and
 $5.04744\times10^{-5}$ (program). In all $20$ the program is \emph{above} the reference. The script as first written
-reported a failure for these cells, and its first two runs on this sample end with a failure (the logs are kept,
+reported a failure for these cells: its first two runs, made on the previous computation
+(Section~\ref{ss:levels}), end with a failure (the logs are kept,
 Table~\ref{tab:num-hashes}; the first of them also fails a count of the sample which had not been adapted to the
 $13$ added boxes). After these runs we added one rule: a cell of value below $10^{-4}$ on which the program exceeds
 the reference by at most $2\times10^{-9}$ is accepted and listed; a program value below the reference is not
-covered by this rule. The third run, with this rule, reports no failure. We have not determined why the program's
-value on the $19$ cells is of size $10^{-9}$ and not of the size $10^{-15}$ which the convention (C1) below would
-explain; the difference is in the safe direction.
-\item \emph{Dec.} On the $129\,379$ cells of $|q|$ of value at least $10^{-4}$ on which the program computed the double
-integral of \eqref{eq:dec} completely, the two values differ by at most $1.5\times10^{-7}$ (on $434$ cells of smaller
+covered by this rule. With this rule the same $20$ cells are accepted in the run on the present computation. When
+the rule was added we had not determined why the program's value on the $19$ cells is of size $10^{-9}$ and not of
+the size $10^{-15}$ which the convention (C1) below would explain.
+\emph{The cause has since been found by the referee of this version, and we have checked the two mechanisms in the
+source.} (a) On each of the $19$ cells every one of the $16$ subcells of $|q|$ is covered entirely by one certified
+interval. The program computes the uncertified measure of a subcell $[q_l,q_h]$ as an upper bound for
+$\ln(q_h/q_l)$ minus a lower bound for the covered part; both are partial sums of the series of $\ln(1+t)$,
+$t=(q_h-q_l)/q_l$, the upper one ending with $+t^{9}/9$ and the lower one with $-t^{10}/10$ (functions
+\file{logr_up}, \file{logr_dn} of \file{ia_core.h}),
+so that their difference is $t^{10}/10$ even without any rounding. According to the referee's recomputation this
+residual is $6.318\times10^{-12}$ per subcell (which corresponds to $t=0.096$); multiplied by the weights of the
+subcells and summed it gives between $1.170\times10^{-9}$ and $1.186\times10^{-9}$, the values observed, and with
+the logarithmic measure evaluated to $60$ digits all $19$ values become $0$. This is the truncation error of the
+enclosure of the logarithm, not the rounding in the last place of the convention (C1) below. (b) On the remaining
+cell the difference, $4.59\times10^{-10}$, is the sum of the same effect and of $1.94\times10^{-10}$ which comes
+from a second convention of the program: the end points of a certified interval are moved inwards by $10^{-12}$,
+which the reference does not do; what is left, $1.3\times10^{-13}$, is below the absolute tolerance. Both effects
+increase the program's value. The rule added after the second run remains a rule introduced after the fact: with
+the tolerances fixed in advance, the comparison fails on these $20$ cells, and the explanation above is what
+justifies accepting them.
+\item \emph{Dec.} On the $129\,304$ cells of $|q|$ of value at least $10^{-4}$ on which the program computed the double
+integral of \eqref{eq:dec} completely, the two values differ by at most $1.5\times10^{-7}$ (on $435$ cells of smaller
 value by at most $2.9\times10^{-11}$ in absolute terms); the product bound \eqref{eq:prod} and the factor of $h$
 agree to $1.5\times10^{-8}$. The two implementations never disagree on the hypotheses (D1), (D2). (The program
 leaves the integration as soon as its partial sum exceeds the product bound; these cells, where Dec is not used,
 are compared only as to that inequality.)
-\item \emph{Other terms.} The four-fold stopping bound agrees to $1.4\times10^{-8}$ on $422\,742$ cells of $\al_4$,
-the forward expansion to $5.4\times10^{-7}$ on $205\,749$ cells of value at least $10^{-4}$ (on $524$ cells of
+\item \emph{Other terms.} The four-fold stopping bound agrees to $1.4\times10^{-8}$ on $422\,822$ cells of $\al_4$,
+the forward expansion to $5.4\times10^{-7}$ on $205\,715$ cells of value at least $10^{-4}$ (on $525$ cells of
 smaller value to $1.4\times10^{-11}$ in absolute terms).
 \end{itemize}
 This agreement is obtained when the reference follows four conventions of the directed program, each of which can
 only increase the program's bound. (C1), (C2): a cell of $\al_5$, or of $|q'|$ in Dec, which lies in $\cG$ entirely
-needs no grouping; the program rounds its uncertified measure up, to a number of size $10^{-15}$, and still
-requires one. (C3): in the forward expansion the deduction for a seventh block is prepared for bands of $16$ cells
+needs no grouping; the program's upper bound for its uncertified measure is a small positive number (of size
+$t^{10}/10$ for a cell of relative width $t$, see the discussion of the $20$ cells above, and of the size of a unit
+in the last place only for very narrow cells), and the program still requires one. (C3): in the forward expansion the deduction for a seventh block is prepared for bands of $16$ cells
 of $\al_6$, and in the last cell of a band the upper end of the range of $g$ equals $R^{-}/2$ exactly; after
 outward rounding the program's test $g\le R^{-}/2$ usually fails there by one unit in the last place, and no
 deduction is made in that cell. (C4): for four and five blocks the program tries (II-18) only for the assignments
 and alternatives which hold at one of six sample points, whereas the reference takes all of them; the reference
-uses the program's uncertified measures, and its own measure is smaller in $259$ cells of $\al_3$ and in $34\,698$
-of $1\,230\,006$ cells of $\al_4$ and $|q|$, and never larger. With its own measures and without (C1)--(C3) the
+uses the program's uncertified measures, and its own measure is smaller in $259$ cells of $\al_3$ and in $34\,650$
+of $1\,229\,622$ cells of $\al_4$ and $|q|$, and never larger. With its own measures and without (C1)--(C3) the
 reference is smaller than the program on every box, by between $1.5\times10^{-9}$ and $1.5\%$. The directed
 program thus loses a little at these points, in the safe direction. The code concerned in (C1), (C3) and (C4) is
 that of the certificate program of \Pone{}.
 
 What this comparison does not cover: the table of Proposition~D is read by the reference, not recomputed; the
 cells of $\al_3$ are those of the program (it is checked that they tile the range); and the sample is $37$ of the
-$26\,502$ boxes carried by $\mathrm{dec}(Q)$, which together contribute $1.27\times10^{-3}$ of the $0.62673$. For the
-other boxes $\mathrm{dec}(Q)$ is the output of the directed program alone.
+$26\,502$ boxes carried by $\mathrm{dec}(Q)$, which together contribute $1.2745\times10^{-3}$ of the $0.6267357$
+(the $24$ boxes drawn at random $3.671\times10^{-4}$, the $13$ boxes of largest contribution $9.074\times10^{-4}$);
+since the $13$ were chosen by their size, the proportion says nothing about the other boxes. For these
+$\mathrm{dec}(Q)$ is the output of the directed program alone. The reference computes the levels in ordinary
+floating point, so that this comparison is no test of the rounding of the levels (Section~\ref{ss:levels}).
 
 \smallskip\noindent\textbf{(iv) The tests of admissibility in the new branches.}
 The tests are evaluated in rounding to nearest and tightened by $4\varepsilon_0=4\times10^{-5}$; they are covered
@@ -251,11 +283,11 @@ the certificate program has been extended to the directed program of this paper 
 \file{audit_mid_dec_budget.py}: in the $37$ functions of that inventory and the seven functions which are new
 (the groupings of five blocks for Mid, the admissible groupings for Dec, the three functions which assemble
 the two bounds, and the two functions which compute the levels of Section~\ref{ss:levels}), $227$ lines with a
-comparison occur unchanged in the program of \Pone{}, and $70$ comparisons are
+comparison occur unchanged in the program of \Pone{}, and $72$ comparisons are
 new. Of these, $6$ are tests of the conditions $D_0$, $D_1$, $D_2$ on the corners of a cell and carry the margin;
-$6$ are tolerances or restrictions in the safe direction (among them the refusal of $D_0$ when $\tilde h$ lies in
-$N_1$, the lowering of the levels to $z$, $z'$, and the use of the level $w^{\rm fp}_-$ when $h$ may change on a
-cell); $40$ are exact or structural; and $18$ are choices between
+$7$ are tolerances or restrictions in the safe direction (among them the refusal of $D_0$ when $\tilde h$ lies in
+$N_1$, the lowering of the levels to $z$, $z'$, the use of the level $w^{\rm fp}_-$ when $h$ may change on a
+cell, and the lower level returned when the enlarged range of $|M|$ exceeds $\half$); $41$ are exact or structural; and $18$ are choices between
 valid bounds or pre-filters. The new tests are of two forms which occur in \Pone{}, Table~3: ranges of affine
 forms in at most seven variables for (II-9) with seven and eight blocks, with rounding error at most
 $5.6\times10^{-14}$, and the conditions $D_0$--$D_2$ for sums of at most six end points, with rounding error at
@@ -270,9 +302,11 @@ each classification is right. The table of Proposition~D as a whole has been com
 
 \smallskip\noindent\textbf{(v) Regression and determinism.}
 The tests of this paragraph were made with the program \file{bhp_gm_p3_v2_dr.cpp}, before the levels were
-changed; the program \file{bhp_gm_p3_v2_drl.cpp} differs from it only in the two functions which compute the levels
-(Section~\ref{ss:levels}, where the two programs are compared on $26$ boxes), and the tests were not repeated with
-it. With the two new branches switched off and $\theta=13/25$, the program \file{bhp_gm_p3_v2_dr.cpp} reproduces bit
+changed; the programs \file{bhp_gm_p3_v2_drl.cpp} and \file{bhp_gm_p3_v2_drm.cpp} differ from it only in the
+functions which compute the levels and in the ledger of the levels (Section~\ref{ss:levels}, where the first two
+programs are compared on $26$ boxes), and the tests were not repeated with them. The run reported here used $14$
+threads; for three boxes of the initial grid a replay of \file{bhp_gm_p3_v2_drm.cpp} on one thread reproduced the
+records and the digests of the levels of a run with three threads (Section~\ref{ss:levels}). With the two new branches switched off and $\theta=13/25$, the program \file{bhp_gm_p3_v2_dr.cpp} reproduces bit
 for bit the table
 of Proposition~D and the values $W$, $\mathrm{stop}$, $\mathrm{dec}$ of the certificate of \Pone{} on the $145$
 boxes of level~$0$ on which we compared them. The program sets the same floating-point environment (x87 control
@@ -307,40 +341,60 @@ list is the file \texttt{SHA256SUMS.txt} of the archive (\url{https://doi.org/10
 \nopagebreak\hspace*{1em}0bacec3c5808b44db63b2ed2dddda42f22f3036adef9686ea2c494f915bffe9e\par
 \noindent make\_v2\_drl\_cpp.py {\normalfont\scriptsize(replaces the computation of the levels)}\par
 \nopagebreak\hspace*{1em}743821705d2824556c28ed41e9176f26a7377b757f67412502747544719ea475\par
-\noindent bhp\_gm\_p3\_v2\_drl.cpp {\normalfont\scriptsize(the program of the computation)}\par
+\noindent bhp\_gm\_p3\_v2\_drl.cpp {\normalfont\scriptsize(the program of the previous computation)}\par
 \nopagebreak\hspace*{1em}2b448611fdd1edb09fe036346550ece45eb679b17b7ef5823f04ce8b36abc234\par
+\noindent make\_v2\_drm\_cpp.py {\normalfont\scriptsize(enlarges the range of $|M|$; ledger of the levels)}\par
+\nopagebreak\hspace*{1em}e47b7b2e9d54bd0e16b73044a918bd5efe033c24e622a99d98c4a28c4ed3a284\par
+\noindent bhp\_gm\_p3\_v2\_drm.cpp {\normalfont\scriptsize(the program of the computation)}\par
+\nopagebreak\hspace*{1em}f4badb4dbac3556dbbdebbb6f633f10cce964bde82e1eab4c5699bc881e32a6c\par
 \noindent ia\_core.h {\normalfont\scriptsize(the file of \cite{P1})}\par
 \nopagebreak\hspace*{1em}c0cb6e2cdf4fe83e3ea818ac4fb8f5888407e632b7f4b53b6722e4f267f9bcb7\par
 \noindent bhp\_gm\_p3\_v2\_dumpf.cpp {\normalfont\scriptsize(floating-point program, input of the generator)}\par
 \nopagebreak\hspace*{1em}799e21b195d602fcbd79fa6d8436417c8edbb81a5b9b497b46abe7645d98995e\par
 \noindent D\_0.5180\_dr.bin\par
 \nopagebreak\hspace*{1em}26f6b2b9e1eff4e7baabede980f574f5381ea46bf440e3b456a350b9ee8275e4\par
-\noindent L2\_0.5180\_mid1\_dec1\_drl.dumpf {\normalfont\scriptsize(final partition)}\par
-\nopagebreak\hspace*{1em}1b6eb7e694ab45cd1b8516a42d93b5910f6a9b96c9d70c71ce4887c1185a61e3\par
-\noindent L2\_0.5180\_mid1\_dec1\_drl.ckpt {\normalfont\scriptsize(records of all boxes)}\par
-\nopagebreak\hspace*{1em}e5114de52f0e8af0ad85c3ee5a93742cc7cc9d2d82691fb3099c2840d8473a21\par
-\noindent L2\_0.5180\_mid1\_dec1\_drl.out\par
-\nopagebreak\hspace*{1em}974ff8b0b93e805f849695ceabff49b2e1dcf1e1b26bb54c9e3ce0cc95a8d5e9\par
-\noindent verify\_final\_0.5180\_drl.py {\normalfont\scriptsize(script of the checks of the final partition)}\par
-\nopagebreak\hspace*{1em}24b3cd2ed319434f5537d4bed8faf686b24ee4ce99ffa134de0b3baa6d6457e8\par
-\noindent verify\_final\_0.5180\_drl.log\par
-\nopagebreak\hspace*{1em}2f29c5f7664eeadb85262c01ac10a8c5f130f1e889b980c8a8e2d3cf0eac522e\par
+\noindent L2\_0.5180\_mid1\_dec1\_drm.dumpf {\normalfont\scriptsize(final partition)}\par
+\nopagebreak\hspace*{1em}435b6afb6ff6825cadedc8565a01b82e3fb5a4be48d885b4cd2d73450d97871b\par
+\noindent L2\_0.5180\_mid1\_dec1\_drm.ckpt {\normalfont\scriptsize(records of all boxes)}\par
+\nopagebreak\hspace*{1em}ee3e4a233a3eab912f9388cd48f13ffff9a03d8f03d1047311b3fba9235fbaaf\par
+\noindent L2\_0.5180\_mid1\_dec1\_drm.levels {\normalfont\scriptsize(ledger of the levels)}\par
+\nopagebreak\hspace*{1em}d8006eaaa0011483a5559d2fe2e13242bfe162c9f73b81bc68e1d52864afbe97\par
+\noindent L2\_0.5180\_mid1\_dec1\_drm.out\par
+\nopagebreak\hspace*{1em}073fa316a7f23c6dd31f16b4d5e585d95139a5a76d197901e3333b9a70abff2c\par
+\noindent verify\_final\_0.5180\_drm.py {\normalfont\scriptsize(script of the checks of the final partition)}\par
+\nopagebreak\hspace*{1em}2bbbb4f40fdc47296c488cc7570ea4c04ed62011388b57d567119df6d5afa017\par
+\noindent verify\_final\_0.5180\_drm.log\par
+\nopagebreak\hspace*{1em}d9ca348b342a158f28896c6287476faa6bdc799a42ea405258550eee730d0c5a\par
 \noindent crosscheck\_inner\_v2.py {\normalfont\scriptsize(second implementation of the inner cells of $\mathrm{dec}(Q)$)}\par
-\nopagebreak\hspace*{1em}ca54e051666855499c7c951f54373bfaad0d21ac07f6f5a9fa33fd6893d482a5\par
-\noindent crosscheck\_inner\_v2\_drl\_top13\_v3.log {\normalfont\scriptsize(third run, no failure)}\par
+\nopagebreak\hspace*{1em}89660858859f95521aa46112b57116e3397a6b278ee382a77f1808bb874c69b5\par
+\noindent crosscheck\_inner\_v2\_drm\_top13.log {\normalfont\scriptsize(run on the computation: one tiling check fails)}\par
+\nopagebreak\hspace*{1em}ac54a40ad2561ccbd434a22034d7742f511b7d2e0df1faf648b9b96280c2bd81\par
+\noindent crosscheck\_inner\_v2\_drm\_top13\_pilot\_box5.log {\normalfont\scriptsize(the box concerned, with the allowance)}\par
+\nopagebreak\hspace*{1em}bcfa58e0232ec2491c208aef6befa7f819a5404124269d0d832c4b30a6444674\par
+\noindent crosscheck\_inner\_v2\_drl\_top13\_v3.log {\normalfont\scriptsize(previous computation: third run, no failure)}\par
 \nopagebreak\hspace*{1em}7f10f09c4385142e50517820f7535f610bd9f99d2ae0472913e5a48f095ff191\par
-\noindent crosscheck\_inner\_v2\_drl\_top13\_v2.log {\normalfont\scriptsize(second run, failure on $20$ cells of Mid)}\par
+\noindent crosscheck\_inner\_v2\_drl\_top13\_v2.log {\normalfont\scriptsize(previous computation: second run, failure on $20$ cells of Mid)}\par
 \nopagebreak\hspace*{1em}094dccfca0959016f8a2f61c0f719fade9e74e3ff7f01d13db5fb299d9a71bc5\par
-\noindent crosscheck\_inner\_v2\_drl\_top13.log {\normalfont\scriptsize(first run, the same failure and a count)}\par
+\noindent crosscheck\_inner\_v2\_drl\_top13.log {\normalfont\scriptsize(previous computation: first run, the same failure and a count)}\par
 \nopagebreak\hspace*{1em}f4d570907fc101146a2387ae2adf10b3ccd73a59ddf5b5e5f14899ad2c128eac\par
 \noindent audit\_mid\_dec\_budget.py {\normalfont\scriptsize(inventory script for the comparisons of Mid, Dec and the levels)}\par
-\nopagebreak\hspace*{1em}48b2aafc0c2f06ca9180225147bd2716d7f443a3975bfbdbdd42586ce26111fb\par
-\noindent audit\_mid\_dec\_budget\_drl.txt\par
-\nopagebreak\hspace*{1em}8643aa1c412ef94b6f4f1829cfb90344982db0d40af85a9e1dcab851dbe42fbd\par
-\noindent levels\_check.py {\normalfont\scriptsize(the levels against the exact infimum, Section~\ref{ss:levels})}\par
+\nopagebreak\hspace*{1em}2e1122b32c91269e64e388e58ee7ff903a3bbb58d696300f41930ede4b384be7\par
+\noindent audit\_mid\_dec\_budget\_drm.txt\par
+\nopagebreak\hspace*{1em}21c081eab9d63e711b64156f4c696b718f0e5284beb48f57d9f385000a78d335\par
+\noindent levels\_check.py {\normalfont\scriptsize(the levels for given intervals, Section~\ref{ss:levels})}\par
 \nopagebreak\hspace*{1em}a08078827faa77d1badd0297a14e33a7cf67ce2007d57942a747589aef494729\par
 \noindent levels\_check.log\par
 \nopagebreak\hspace*{1em}c94cd4896c0c572269831f194e8e715b5ac4d8f1bc6bdc17ba5f53b87171048e\par
+\noindent levels\_pad\_check.py {\normalfont\scriptsize(the levels for the exact range of $|M|$)}\par
+\nopagebreak\hspace*{1em}260228b4a39ee74a66ad46eee17ef73cb52526a9b455b025aa32d7e2c3912fdc\par
+\noindent levels\_pad\_check\_0.518.log\par
+\nopagebreak\hspace*{1em}a5a7d441a951d4f6ce881bb51d318459e33d220e5783976215174cb40346fcd4\par
+\noindent levels\_ledger\_check.py {\normalfont\scriptsize(exact check of the ledger and of traces)}\par
+\nopagebreak\hspace*{1em}bc16122be81024e34f36bf0d19463b9fc060d6749f5929c78882bfbf89c26e2f\par
+\noindent levels\_replay\_sample.py {\normalfont\scriptsize(replay of $16$ boxes)}\par
+\nopagebreak\hspace*{1em}3791c471ce822ba6d9637c7cbef0430c5803454411b2854bab32560d9b03b837\par
+\noindent levels\_replay\_sample.log\par
+\nopagebreak\hspace*{1em}e7f56be31b9c485f221b2412183aaa50c4ec07314dc8daaeebd22866ec0cf703\par
 \nopagebreak\vspace{1pt}\noindent\rule{0.78\linewidth}{0.8pt}\par
 \endgroup
 \medskip

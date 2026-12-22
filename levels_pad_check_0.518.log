@@ -1,0 +1,16 @@
+==============================================================================================================
+theta = 0.518 = 259/500; w = 9/250; Gamma = 242/3375; theta^ - theta = 1.599e-17; w - W_DN = 1.970e-16; Gamma - GAM_DN = 2.812e-16; LV_PAD = 4e-15; W_FB = w - 8.302e-15
+(1) witnesses
+  report on the 0.518 paper, final table row 5289: reversal, M = h = 1 - a1 - a2 - a3
+    range of |M|: computed [0.481436518137034, 0.4884242092686464], exact upper end - computed = 1.388e-16; exact inf nu = 0.05915158146270696
+    old: 0x1.e491db7c72c00p-5  level - inf nu = +3.095302e-16  ABOVE
+    lv : 0x1.e491db7c72bddp-5  level - inf nu = +6.666889e-17  ABOVE
+    pad: 0x1.e491db7c7274dp-5  level - inf nu = -8.037959e-15  ok
+    the level reported by the referee (0x1.e491db7c72bddp-5) is reproduced by 'lv': True
+(2) 60000 cells (adm 18987, dec 11421, mid 15470, rev 14122); exact range crosses a jump of h in 22023, exceeds 1/2 in 129; 9 s
+    largest |computed end - exact end| of the range of |M|: 1.665e-16   (bound used: 1.8e-15; LV_PAD = 4e-15)
+    old: level above the exact infimum on  48584 cells, largest excess 2.951e-02
+    lv : level above the exact infimum on      8 cells, largest excess 6.667e-17
+    pad: level above the exact infimum on      0 cells, largest excess 0.000e+00
+    pad: smallest slack inf nu - level = 1.970e-16; fall-back W_FB used on 637 cells
+RESULT theta = 0.518: all checks passed

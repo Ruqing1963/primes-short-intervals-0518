@@ -48,6 +48,16 @@ FILES = [
     "gate_v2/audit_mid_dec_budget_drl.txt", "gate_v2/levels_check.py", "gate_v2/levels_check.log",
     "tex/paper4_short_intervals_0518.tex", "tex/paper4_short_intervals_0518.pdf",
     "tex/paper4_numerics_0518.tex",
+    # the range of |M| enlarged before the level is computed (second referee report, 2026-12-20); the run is pending
+    "make_v2_drm_cpp.py", "bhp_gm_p3_v2_drm.cpp", "levels_pad_check.py", "levels_pad_check_0.518.log", "levels_ledger_check.py",
+    "gate_v2/run_v2_L2_0.5180_drm.ps1",
+    "gate_v2/L2_0.5180_mid1_dec1_drm.dump", "gate_v2/L2_0.5180_mid1_dec1_drm.dumpx", "gate_v2/L2_0.5180_mid1_dec1_drm.dumpf",
+    "gate_v2/L2_0.5180_mid1_dec1_drm.ckpt", "gate_v2/L2_0.5180_mid1_dec1_drm.levels", "gate_v2/L2_0.5180_mid1_dec1_drm.out", "gate_v2/L2_0.5180_mid1_dec1_drm.err",
+    "gate_v2/verify_final_0.5180_drm.py", "gate_v2/verify_final_0.5180_drm.log",
+    "gate_v2/crosscheck_inner_v2_drm_top13.log", "gate_v2/crosscheck_inner_v2_drm_top13_pilot_box5.log", "gate_v2/audit_mid_dec_budget_drm.txt",
+    "gate_v2/levels_replay_sample.py", "gate_v2/levels_replay_sample.log",
+    # the files of Paper 1 which the scripts use (pinned copies)
+    "deps_p1/LICENSE", "deps_p1/README.md", "deps_p1/bhp_gm_fast_v5s_ia.cpp", "deps_p1/check_certificate.py", "deps_p1/ia_core.h", "deps_p1/make_v5s_ia_cpp.py", "deps_p1/stop_independent.py",
     "make_figures_0518.py", "tex/fig1_decision_tree_mid_dec.pdf", "tex/fig2_partition_0518.pdf", "tex/fig3_mid_share_levels.pdf",
     "make_release_hashes.py",
 ]

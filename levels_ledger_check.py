@@ -1,0 +1,153 @@
+"""levels_ledger_check.py -- exact verification of the levels recorded by bhp_gm_p3_v2_drm (options levels=, lvreplay=,
+lvtrace= of make_v2_drm_cpp.py).  Pure Python, exact rational arithmetic, one thread.
+
+  python levels_ledger_check.py ledger <levels file> <ckpt file> [theta]
+      every box of the checkpoint has a ledger line with the same end points; repeated lines of a box agree;
+      the smallest level of every box is at least w - 1e-12.
+  python levels_ledger_check.py trace <trace file> <levels file> [theta] [replay stdout] [ckpt file]
+      for every box of the trace (written by lvreplay= with lvtrace=):
+        - the digest and the number of levels recomputed from the trace equal those of the END line, of the ledger
+          of the run and (if given) of the replay output, whose stop, dec, ncell are compared with the checkpoint;
+        - for every level entered: the range of |M| recorded equals the range obtained by repeating the program's
+          floating-point operations on the recorded end points for the recorded grouping; the level equals the
+          level function of the program (the mirror tested by levels_pad_check.py); and the level does not exceed
+          the EXACT infimum of nu over the EXACT range of |M| (theta = the decimal fraction, rational arithmetic).
+Sites: 1 adm (M = sum of the sizes with digit 0), 2 rev_adm, 3 mid_adm, 4 gadm with the blocks of Dec (h = 1 - a1 - a2 -
+a3 ...), 5, 6 the cross-hyperplane rule (upper end 1/2: the level must not exceed w).
+Exit code 1 on any failure.
+"""
+import math, os, struct, sys, time
+from fractions import Fraction as Fr
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from levels_pad_check import Levels, T_REV, T_MID, T_DEC, HALF
+
+M64 = (1 << 64) - 1
+
+
+def mix(h, x):
+    return (h ^ ((x + 0x9e3779b97f4a7c15 + ((h << 6) & M64) + (h >> 2)) & M64)) & M64
+
+
+def bits(x):
+    return struct.unpack("<Q", struct.pack("<d", x))[0]
+
+
+def read_ledger(fn):
+    led = {}; conflicts = 0
+    for ln in open(fn):
+        t = ln.split()
+        if len(t) != 11 or t[0] != "V" or t[10] != "E": continue                 # a torn last line is ignored
+        key = (int(t[1]), int(t[2])); val = (tuple(float.fromhex(x) for x in t[3:7]), int(t[7]), int(t[8], 16), float.fromhex(t[9]))
+        if key in led and led[key] != val: conflicts += 1
+        led[key] = val
+    return led, conflicts
+
+
+def read_ckpt(fn):
+    ck = {}
+    for ln in open(fn):
+        t = ln.split()
+        if len(t) != 18 or t[0] != "B" or t[17] != "E": continue
+        ck[(int(t[1]), int(t[2]))] = dict(box=tuple(float.fromhex(x) for x in t[3:7]), W=float.fromhex(t[7]), stop=float.fromhex(t[8]),
+                                           dec=float.fromhex(t[9]), ncell=int(t[10]))
+    return ck
+
+
+def cmd_ledger(a):
+    led, conflicts = read_ledger(a[0]); ck = read_ckpt(a[1]); L = Levels(a[2] if len(a) > 2 else "0.518")
+    wmin = L.W - Fr(1, 10 ** 12)
+    missing = [k for k in ck if k not in led]
+    diff = [k for k in ck if k in led and led[k][0] != ck[k]["box"]]
+    low = [k for k in led if led[k][1] > 0 and Fr(led[k][3]) < wmin]
+    n = sum(v[1] for k, v in led.items() if k in ck)
+    gmin = min((v[3] for v in led.values() if v[1] > 0), default=None)
+    print(f"ledger {os.path.basename(a[0])}: {len(led)} boxes; checkpoint {os.path.basename(a[1])}: {len(ck)} boxes")
+    print(f"  boxes of the checkpoint without a ledger line: {len(missing)}; with other end points: {len(diff)}; conflicting repeated lines: {conflicts}")
+    print(f"  levels entered (boxes of the checkpoint): {n}; smallest level {gmin!r} = w - {float(L.W - Fr(gmin)):.3e}; boxes with a level below w - 1e-12: {len(low)}")
+    ok = not missing and not diff and not conflicts and not low
+    print("RESULT:", "all checks passed" if ok else "FAILURES")
+    return ok
+
+
+def exact_check(L, site, code, nblk, n, lo, hi, ml, mh, v, cache):
+    """returns '' or a description of the failure"""
+    if site == 7: return ""
+    if site in (5, 6):
+        if mh != 0.5: return "cross-hyperplane level with an upper end other than 1/2"
+        if v != L.nu_pad(ml, mh): return "level differs from the level function"
+        return "" if Fr(v) <= L.W else "level above w"
+    if site == 1:
+        idx = [i for i in range(n) if (code // 3 ** i) % 3 == 0]
+        cml = cmh = 0.0; ML = MH = Fr(0)
+        for i in idx: cml += lo[i]; cmh += hi[i]; ML += Fr(lo[i]); MH += Fr(hi[i])
+    else:
+        T = {2: T_REV, 3: T_MID, 4: T_DEC}[site]
+        rows = [j for j in range(nblk) if (code // 3 ** j) % 3 == 0]
+        f = [sum(T[j][i] for j in rows) for i in range(6)]
+        cml = cmh = float(f[5]); ML = MH = Fr(f[5])
+        for i in range(n):
+            c = float(f[i])
+            if c > 0: cml += c * lo[i]; cmh += c * hi[i]; ML += f[i] * Fr(lo[i]); MH += f[i] * Fr(hi[i])
+            elif c < 0: cml += c * hi[i]; cmh += c * lo[i]; ML += f[i] * Fr(hi[i]); MH += f[i] * Fr(lo[i])
+        if cml < 0.0: cml = 0.0
+    if cml != ml or cmh != mh: return "recorded range of |M| differs from the recomputed one (%r, %r)" % (cml, cmh)
+    if v != L.nu_pad(ml, mh): return "level differs from the level function (%s)" % L.nu_pad(ml, mh).hex()
+    ML = max(ML, Fr(0))
+    if MH < 0 or ML > MH: return "empty exact range"
+    ex = L.inf_nu(ML, MH)
+    cache["slack"] = min(cache.get("slack", Fr(1)), ex - Fr(v))
+    cache["err"] = max(cache.get("err", Fr(0)), abs(Fr(mh) - MH))
+    return "" if Fr(v) <= ex else "LEVEL ABOVE THE EXACT INFIMUM by %.3e" % float(Fr(v) - ex)
+
+
+def cmd_trace(a):
+    L = Levels(a[2] if len(a) > 2 else "0.518")
+    led, _ = read_ledger(a[1]) if a[1] != "-" else ({}, 0)
+    rep = {}
+    if len(a) > 3 and a[3] != "-":
+        for ln in open(a[3]):
+            t = ln.split()
+            if t and t[0] == "R": rep[(int(t[1]), int(t[2]))] = (float.fromhex(t[3]), float.fromhex(t[4]), int(t[5]), int(t[6]), int(t[7], 16))
+    ck = read_ckpt(a[4]) if len(a) > 4 else {}
+    ok = True; t0 = time.time(); cur = None; h = 0; n = 0; seen = {}; stats = {}; nbox = 0; nlev = 0; nfail = 0; bysite = {}
+    for ln in open(a[0]):
+        if ln.startswith("L "):
+            t = ln.split(); site, code, nblk, nv = int(t[1]), int(t[2]), int(t[3]), int(t[4])
+            vals = [float.fromhex(x) for x in t[5:5 + 2 * nv]]; ml, mh, v = (float.fromhex(x) for x in t[6 + 2 * nv:9 + 2 * nv])
+            h = mix(h, (site * 1000003 + code * 101 + nblk) & M64)
+            for x in vals: h = mix(h, bits(x))
+            for x in (ml, mh, v): h = mix(h, bits(x))
+            n += 1; bysite[site] = bysite.get(site, 0) + 1
+            key = ln
+            if key not in seen:
+                seen[key] = exact_check(L, site, code, nblk, nv, vals[0::2], vals[1::2], ml, mh, v, stats)
+                if len(seen) > 2000000: seen.clear()
+            if seen.get(key):
+                nfail += 1; ok = False
+                if nfail <= 10: print("  FAIL box %s: %s\n      %s" % (cur, seen[key], ln.strip()[:300]))
+        elif ln.startswith("BOX "):
+            t = ln.split(); cur = (int(t[1]), int(t[2])); h = 0; n = 0
+        elif ln.startswith("END "):
+            t = ln.split(); key = (int(t[1]), int(t[2])); nbox += 1; nlev += n
+            msg = []
+            if key != cur or int(t[3]) != n or int(t[4], 16) != h: msg.append("digest of the trace differs from its END line")
+            if led:
+                if key not in led: msg.append("no ledger line")
+                elif led[key][1] != n or led[key][2] != h: msg.append("ledger of the run differs (run %d levels %016x, trace %d %016x)" % (led[key][1], led[key][2], n, h))
+            if rep and key in rep:
+                if rep[key][3] != n or rep[key][4] != h: msg.append("replay output differs")
+                if ck and key in ck and (rep[key][0] != ck[key]["stop"] or rep[key][1] != ck[key]["dec"] or rep[key][2] != ck[key]["ncell"]):
+                    msg.append("replay does not reproduce stop/dec/ncell of the checkpoint")
+            print(f"  box {key}: {n} levels, digest {h:016x}: " + ("ok" if not msg else "; ".join(msg).upper()))
+            ok = ok and not msg
+    print(f"trace {os.path.basename(a[0])}: {nbox} boxes, {nlev} levels ({', '.join('site %d: %d' % kv for kv in sorted(bysite.items()))}), "
+          f"levels above the exact infimum or otherwise wrong: {nfail}; {time.time() - t0:.0f} s")
+    if "slack" in stats:
+        print(f"  smallest slack inf nu - level: {float(stats['slack']):.3e}; largest |computed - exact| upper end of |M|: {float(stats['err']):.3e}")
+    print("RESULT:", "all checks passed" if ok and nbox > 0 else "FAILURES")
+    return ok and nbox > 0
+
+
+if __name__ == "__main__":
+    if len(sys.argv) < 4 or sys.argv[1] not in ("ledger", "trace"): sys.exit(__doc__)
+    sys.exit(0 if (cmd_ledger if sys.argv[1] == "ledger" else cmd_trace)(sys.argv[2:]) else 1)

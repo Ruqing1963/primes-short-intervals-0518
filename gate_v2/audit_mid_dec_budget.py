@@ -93,8 +93,13 @@ RULES = [
     ("nu_inf_dn", r"lo > hi\) lo = hi", "X", "clip"),
     ("nu_inf_dn", r"hof_lv\(lo\) != H \|\| hi >= 0\.5 - 1e-12\) return W_DN", "S", "h may change on the cell: the lower bound W_DN <= w <= nu"),
     ("hof_lv", r"h < 1 \? 1 : h", "X", "h >= 1"),
-    ("adm", r"double v = nu_inf_dn\(ml, mh, P\.th, P\.Gam\); if \(v > best\)", "C", "best level among the admissible groupings (level: nu_inf_dn)"),
-    ("rev_adm", r"double v = nu_inf_dn\(ml, mh, P\.th, P\.Gam\); if \(v > best\)", "C", "best level among the admissible groupings (level: nu_inf_dn)"),
+    ("adm", r"double v = nu_inf_dn\(ml, mh, P\.th, P\.Gam\); (lv_note\([^;]*\); )?if \(v > best\)", "C", "best level among the admissible groupings (level: nu_inf_dn)"),
+    ("rev_adm", r"double v = nu_inf_dn\(ml, mh, P\.th, P\.Gam\); (lv_note\([^;]*\); )?if \(v > best\)", "C", "best level among the admissible groupings (level: nu_inf_dn)"),
+] + ([
+    # ---- range of |M| enlarged before the level is computed (make_v2_drm_cpp.py, 2026-12-20)
+    ("nu_inf_dn", r"lo < 0\.0\) lo = 0\.0", "X", "clip of the enlarged range (sizes are non-negative)"),
+    ("nu_inf_dn", r"hi > 0\.5\) return sub_dn\(W_DN, 8\.1e-15\)", "S", "enlarged upper end above 1/2: the level W_DN - 8.1e-15 <= 2 (theta - 1/2 - LV_PAD) <= nu on [1/2 - w, 1/2 + LV_PAD]"),
+] if "LV_PAD" in open(SRC, encoding="utf8").read() else []) + [
     # ---- new lines in functions of Paper 1
     ("six", r"if \(v5 < 0\) \{", "X", "no forward grouping on the alpha_5 cell: Mid is tried"),
     ("six", r"if \(mv < 0\) \{", "X", "neither (b) nor (c): the four-fold term is stopped"),
@@ -190,6 +195,6 @@ txt += ["  largest: %.2e (it is the allowance for the supremum of alpha*, as in 
         "  The tests of the new functions are of the two forms above; (D3) is a look-up in the table of Proposition D with the range widened by 1e-6."]
 ok = not uncovered and not unused
 txt += ["", "RESULT: " + ("inventory of the new comparisons complete, every rule used" if ok else "INCOMPLETE")]
-open(os.path.join(HERE, "audit_mid_dec_budget.txt" if NAME == "bhp_gm_p3_v2_dr" else "audit_mid_dec_budget_drl.txt"), "w", encoding="utf8").write("\n".join(txt) + "\n")
+open(os.path.join(HERE, "audit_mid_dec_budget.txt" if NAME == "bhp_gm_p3_v2_dr" else "audit_mid_dec_budget_%s.txt" % NAME.rsplit("_", 1)[1]), "w", encoding="utf8").write("\n".join(txt) + "\n")
 print("\n".join(txt[-(len(rows) * 2 + 9 + len(uncovered) + len(unused)):]))
 sys.exit(0 if ok else 1)

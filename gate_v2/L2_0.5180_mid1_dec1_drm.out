@@ -1,0 +1,36 @@
+theta = 0.51800   Gamma = 0.07170   beta0 = 0.27696   C++ (pointwise bounds, all reversal groupings); Proposition C ON, Guth-Maynard ON, mt = 6; TOL = 5e-06, maxlev = 2, maxref = 5000
+Proposition D ON (Guth-Maynard in D ON): 202^3 cells of width 0.0025 (in-cell refinement depth 2), accepted fraction 0.7019, table built in 0s
+v5: Guth-Maynard Proposition 12.1 ON (lower-corner test 5kap/6 <= g a- <= kap; g a > kap is covered by the mean value theorem)
+eps0 = 1e-05: every legality test tightened by 4 * eps0 = 4e-05 (beta0 above is the tightened value; c, delta of Propositions C, D = 0.00014)
+base grid 96 x 64+12; n3 = 12 (<= 7 bisections), n4 = 16 (<= 2), n5 = 10, n6 = 64, nq = 32, g-cells = 128; 29064 final outer boxes (levels [1137, 7952, 19975]), 25908550 alpha_3 cells, 153284s, 14 threads
+  history (level, boxes, total, s): (0, 4405, 1.2111, 14546)  (1, 12952, 1.0491, 53650)  (2, 19975, 0.9917, 153284)  
+  region (by box centre)    boxes  stop only  certified  decomposed
+  A                          4404    0.34714    0.29192       72.5%
+  B                            91    0.00291    0.00248       39.6%
+  C                         12652   18.64038    0.22352       99.3%
+  D                         11527    3.70438    0.33425       91.3%
+  E                           107    0.13095    0.13095        0.0%
+  F                            36    0.00282    0.00282        0.0%
+  -                           247    0.63168    0.00573       76.9%
+  by term: 2-fold stop 0.36494, 4-fold F* 0.20408, six-fold branch 0.20474, role reversal 0.21766, cross-hyperplane 0.00026  (sum 0.99167)
+  v5s: sec = 1, impmax = 1, dex = 1, dsec = 1, qfix = 1
+  paper4 Mid ON (mid = 1, nqm = 16, gqm = 32): of the six-fold branch 0.20474, six-fold stops 0.11959, Mid (reversed five-fold terms) 0.08515
+  Mid calls (all levels, incl. capped/discarded cells): alpha_5 cells rescued by Mid 713086136 (of which with zero cost 0), cells with neither grouping 3955022, cells where Mid beat the forward bound (mid=2) 0
+  per region, Mid part:  A 0.01680  B 0.00001  C 0.03489  D 0.03336  E 0.00000  F 0.00000  - 0.00007
+  region A: 0.291917213229  (upward-rounded sum 0.291917213229 = 0x1.2aec588fd658p-2)
+  region B: 0.002478495892  (upward-rounded sum 0.002478495892 = 0x1.44dc85989cbfep-9)
+  region C: 0.223521537425  (upward-rounded sum 0.223521537426 = 0x1.c9c5a8e98e6fbp-3)
+  region D: 0.334252662499  (upward-rounded sum 0.334252662500 = 0x1.564654782698ep-2)
+  region E: 0.130949048915  (upward-rounded sum 0.130949048915 = 0x1.0c2f03d441438p-3)
+  region F: 0.002821678443  (upward-rounded sum 0.002821678443 = 0x1.71d7d142e5d3ap-9)
+  region -: 0.005730183037  (upward-rounded sum 0.005730183037 = 0x1.778884be1151p-8)
+  total: 0.991670819440;  upward-rounded sum 0.991670819442 = 0x1.fbbc4713cdc2bp-1
+  DRM ledger: 113402477368 levels entered in this session (boxes taken from the checkpoint are not counted), the smallest 0x1.26e978d4fda8fp-5 = w - 8.334e-15
+  DRM build (make_v2_drm_cpp.py): the range of M is enlarged by LV_PAD = 4e-15 at each end before the level is computed
+  DRL build (make_v2_drl_cpp.py): levels rounded down for the exact theta: TH_DN = 0x1.09374bc6a7ef9p-1, W_DN = 0x1.26e978d4fdf1fp-5, GAM_DN = 0x1.25b2c8668d3b3p-4
+  DR build (make_v2_dr_cpp.py): Paper 1 directed rounding (round-to-nearest + outward ulp steps) extended to Mid and Dec; x87 cw 0x037f / MXCSR 0x1f80 in every thread; TOTAL = upward-rounded sum * (1 + 1e-9), printed rounded UP
+  DR: TOTAL with 12 decimals 0.991670820434 = 0x1.fbbc471c5277dp-1; checkpoint: 0 boxes loaded, 0 used
+  IA build (make_v5s_ia_cpp.py): rigorous F table, directed measures, stop terms and cofactor ranges; see DEEP_WATER_THEORY.md 12
+  v2: use_dec = 1 (nd1 = 6, nd2 = 8): q-cells tried 676658656, Dec available 281263683, Dec smaller than the product bound 278469432 (of which zero 8001402); wmirror = 0; boxes processed 29064 of 4405
+  v2: dec_no_d0_n1 = 1: D0 groupings with block 0 in N1 refused 1176128811 (of which accepted by D1-D3 659983821); dec_fixed_level = 1: z lowered to ql 45905935 times, z2 lowered to q1l 606066560 times
+  TOTAL loss <= 0.99168    (< 1: PASS)
