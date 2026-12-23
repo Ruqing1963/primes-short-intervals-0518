@@ -1,5 +1,26 @@
 # Primes in short intervals below the exponent 13/25
 
+> **Revision in progress, 2026-12-22 (third referee report, `Primes-0518-review-v3.zip`).** Text (32 pages; copies
+> before this step: `tex/*.before_round3_20261222.tex`): (1) the statement (P) on cross-conditions now requires
+> explicitly that the free block has size at least a fixed positive number, with the lower bound given at each place
+> where (P) is applied, and (I) is formulated on the bounding box of the polyhedron (the referee's example with a
+> cofactor identically 1 is quoted); (2) the first Buchstab step is written with the level min(α₁, ν(α₁)) and with
+> fixed levels on short intervals of α₁, the strips in between being discarded at a loss which tends to 0, so that
+> Theorem 1.1 holds for every θ in its range (at θ = 0.518 one has ν(a) ≤ a throughout, checked in exact arithmetic);
+> (3) the condition |M| ≤ 1/2 of a grouping, which the programs so far tested on a sum formed in rounding to nearest,
+> is decided exactly by the new program `bhp_gm_p3_v2_drx.cpp` (`make_v2_drx_cpp.py`; integer arithmetic with the unit
+> 2⁻⁷²). **The computation has to be repeated with it** (`gate_v2/run_v2_L2_0.5180_drx.ps1`, about 43 hours; **not started**: it waits until the
+> certificate of the 13/25 paper, on which this paper rests, has been recomputed). Text of 2026-12-23: the description
+> of the removal of cross-conditions and Lemma 2.1 (twisted sums) follow the rewritten proof of Proposition 2.19 of the
+> 13/25 paper (complete dyadic ranges, no restriction of a variable to a subinterval); terms with cofactor 1 refer to
+> its Lemma 2.23. If the new run rejects no grouping, its records are identical to those of the
+> run described below; until it has ended, the bound 0.99168 rests on the assumption that no grouping with |M| > 1/2
+> was used. Tests made so far: `gate_v2/drx_replay_test.py` (8 final boxes, three of them with α₁⁺ = 1/2: no
+> rejection, records reproduced bit for bit; log `gate_v2/drx_replay_test.log`); the box of the failed tiling check
+> (row 6411) was added to the fixed cases of `gate_v2/levels_replay_sample.py` and passes the exact test of its levels.
+> Not done: the export, asked for by the referee, of the inputs at the first point where his replay of row 5642
+> diverges from the record (his replay used another compiler).
+
 > **Revision of 2026-12-22 (second referee report, `tex/Astra 6.3审核意见/第二轮审查报告.md`).** The report found that
 > the previous run (`bhp_gm_p3_v2_drl`, 2026-12-16/18) could use a sieving level above the admissible one: the level
 > function was a lower bound for the interval it was given, but that interval, the range of the size of the group M,

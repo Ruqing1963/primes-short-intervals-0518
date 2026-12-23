@@ -245,8 +245,14 @@ statements (I), (II), (P) below, and Proposition~D, hold for every $\half<\theta
 \smallskip\noindent\textbf{(I) Groupings.} Finitely many blocks $b_1,\dots,b_r$ \emph{have a grouping} on a
 polyhedron $\Omega$ of sizes if they can be distributed into three groups $(M\mid N_1\mid N_2)$ whose sizes
 $(\al,\beta,\gamma)$ satisfy, at every point of $\Omega$, $0\le\al\le\half$ and one of the conditions $D_0$,
-$D_1$, $D_2$ of \Pone{}, Lemma~2.12, or $D_3$ of \Pone{}, Lemma~2.13 (with the same condition at every point). Then
-for every $\nu'\le\nu:=\inf_\Omega\nu(\al)$
+$D_1$, $D_2$ of \Pone{}, Lemma~2.12, or $D_3$ of \Pone{}, Lemma~2.13 (with the same condition at every point).
+\emph{Here and below ``at every point of $\Omega$'' is meant in the following strong sense: the conditions hold at
+every point of the bounding box of $\Omega$ in the coordinates of the block sizes, that is, when the size of each
+block ranges independently over its range on $\Omega$.} This is how a grouping is certified in the computation
+(the range of the size of each group on a cell is formed, and every inequality is tested at its worst corner,
+Section~\ref{sec:comp}), and it is what the removal of cross-conditions needs, see (P) below. In particular the
+condition $\al\le\half$ is required of the supremum of the size of $M$ over the box. Then
+for every $\nu'\le\nu:=\inf\nu(\al)$, the infimum over the box,
 \begin{equation}\label{eq:asy}
   \sum_{\Omega}S(\cA_{b_1\cdots b_r},x^{\nu'})=\frac{y}{y_1}\sum_{\Omega}S(\cB_{b_1\cdots b_r},x^{\nu'})
   +O_A\bigl(y\cL^{-A}\bigr).
@@ -288,6 +294,54 @@ variables and of conditions and on the set of coefficients; a threshold enters o
 modulus~$1$ in the truncated Perron integral and through the position of the thin layer $|\ell-\gamma|<\Delta$,
 which is estimated uniformly.
 
+\emph{The free variable must be present.} Transversality is a condition on the variables which actually occur: a
+variable which is equal to $1$ on the whole range of summation is removed before the coefficients are compared. In
+\Pone{}, Proposition~2.19, every variable, the one with coefficient $0$ included, ranges over an interval
+$[N_i,N_i')$ with $N_i\ge x^{\eps_1}$ for a fixed $\eps_1>0$, and the proof uses this for the free variable $n_f$:
+in the count of the thin layer on $\cB$ the number of admissible $n_f$ is bounded by $2y_1/\prod_{i\ne f}n_i$,
+because $\prod_{i\ne f}n_i\le x^{1-\eps_1}\le y_1$. We therefore state the hypothesis explicitly:
+\begin{equation}\label{eq:free}
+  \text{the free block has size }R=1-\sum_i|b_i|\ \ge\ \lambda_{*}\text{ on the polyhedron, for a fixed }\lambda_{*}>0,
+\end{equation}
+the sum being over the named variables; the terms in which the free block is $1$ are separated beforehand and
+treated directly. Without \eqref{eq:free} the statement is false, as the following example of a referee shows: for
+three primes of sizes near $(0.042,0.479,0.479)$, grouped as $(M\mid N_1\mid N_2)$ and sifted at the level $x^{w}$,
+the cofactor is at most $x^{0.0003}$ and hence equal to $1$; the condition that the product of the three primes is
+at most $x-\half y_1$ has the formal coefficients $(1,1,1,0)$, which are not all equal, but it is a condition on the
+total product: no element of $\cA$ satisfies it, while $\gg y_1\cL^{-3}$ elements of $\cB$ do. In this paper
+\eqref{eq:free} holds at every place where (P) is applied; the lower bounds are as follows.
+\begin{itemize}[leftmargin=2em]
+\item \emph{Terms of the forward expansion.} In $T(p_1\cdots p_n,p_n)$, and in the first term
+$T(p_1\cdots p_n,x^{\nu'})$ of a Buchstab identity, the range of the last prime is $2\al_n\le1-s_{n-1}$, so that
+$R=1-s_n\ge\al_n\ge w_{-}$. The integers with cofactor $1$ are those excluded by this range; they are treated in
+\Pone{}, Section~4.1 (two primes), in the proof of Theorem~\ref{thm:mid} (five primes), and for three and more
+primes in general by \Pone{}, Lemma~2.23, whose proof uses of $\theta$ only $2-2\theta-2\eps>\theta+\eps$.
+\item \emph{Lemma~\ref{lem:V}.} By \eqref{eq:Vhyp}, $R\ge\lambda+\lambda_0\ge2\lambda_0$.
+\item \emph{Role reversals} (Lemma~\ref{lem:rev}, and through it Theorems~\ref{thm:mid} and~\ref{thm:dec}). After
+the reversal the free block is the sifted variable $m$, of size $\al_1>\al_r\ge w_{-}$; after the step
+\eqref{eq:rev2} it is $k$, of size $\al_1-|q|>\half\al_1\ge\half w_{-}$. Before the reversal the cofactor $h$ is
+larger than $1$ and $|h|\ge\al_r\ge w_{-}$ (proof of Lemma~\ref{lem:rev}).
+\item \emph{Dec} (Theorem~\ref{thm:dec}). With $R=\al_1-|q|>\half\al_1$: in Step~1 the free block is $k$, of size
+$R\ge\half w_{-}$; in Step~3 it is $k'$, of size $R-|q'|\ge|q'|\ge w_{-}$, after the terms with $k'=1$ have been
+removed in Step~2; in Step~4 it is $k''$, of size $R-|q'|-|q''|\ge|q''|\ge w_{-}$, after the terms with $k''=1$ have
+been removed at the beginning of that step. These two removals are made \emph{before} (P) is applied to the
+conditions $2|q'|\le R$ and $2|q''|\le R-|q'|$.
+\end{itemize}
+
+\emph{Groupings and the removal of conditions.} When a cross-condition is removed by the Perron integral, the sums
+which appear are sums without that condition, and the hypotheses of (I) and (II) must hold for them. In the proof of
+\Pone{}, Proposition~2.19, in its present form, this is arranged as follows. The range of every variable is first
+divided into dyadic intervals $[N,2N)$; an end of a range which is not an end of a dyadic interval becomes one more
+cross-condition, with a single non-zero coefficient, which is transversal. A product of dyadic intervals which
+contains no point satisfying all the conditions is omitted. For the others, all sizes lie within $O(1/\cL)$ of
+$\Omega$, the set cut out by the ranges and the conditions. Hence the hypotheses with a margin $4\eps_0$ hold on these
+products for large $x$, and the two without a margin, $\al\le\half$ and the bound for the level, hold up to
+$O(1/\cL)$, which is how they enter the proofs of \cite[Lemmas~10--12]{BHP} (\Pone{}, proof of Proposition~2.19 and
+\S B.4). The induction then runs over complete dyadic ranges only: the thin layer of a condition is majorised by a
+weight which is an integral of twists, so that no variable is restricted to a part of a dyadic range at any step,
+and the estimates are uniform in the twists by Lemma~\ref{lem:twist}. The formulation of (I) on the bounding box
+of $\Omega$ is therefore more than is needed; we keep it, because it is what the computation verifies.
+
 The cross-conditions introduced in this paper are transversal for the same reason as those listed in \Pone{},
 Table~1: every one of them is a condition on the sizes of named variables (the sieving primes, the prime factors
 of $h$, and $q$, $q'$, $q''$), in which the free block, that is the cofactor or, after a role reversal, the block
@@ -321,13 +375,14 @@ separately what the first one needs.
 
 \begin{lemma}[Twisted sums]\label{lem:twist}
 Let the blocks $b_1,\dots,b_r$ have a grouping on a polyhedron $\Omega$, with level $\nu$, and if one of them is a
-restricted block let the grouping be admissible. Let $\lambda_0>0$ and $C\ge1$ be fixed. Restrict each prime
-variable $n_i$ (after splitting, each prime factor of a block) to an arbitrary subinterval of its range and twist it by
+restricted block let the grouping be admissible. Let $\lambda_0>0$ and $C\ge1$ be fixed. Let each prime
+variable $n_i$ (after splitting, each prime factor of a block) run over a complete dyadic range $[N_i,2N_i)$, as in
+the proof of \Pone{}, Proposition~2.19, and twist it by
 $n_i^{i\tau_i}$, where $\tau_i$ is a real number with $|\tau_i|\le CT_0^{1/2}$ which is fixed on the range of summation
 (one number for each variable; it does not depend on the value of the variable). Then for every $\nu'\in[\lambda_0,\nu]$ the twisted sums satisfy
 \eqref{eq:asy}, with an error term $O(y\cL^{-A})$ whose implied constant depends on $A$, $\lambda_0$, $C$, $\eps$,
 the exponent of the divisor bounds, the bounds for the numbers of variables and of cross-conditions and the finite
-set of coefficients of the cross-conditions, and not on the end points of the subintervals, on the thresholds of the
+set of coefficients of the cross-conditions, and not on the dyadic ranges, on the thresholds of the
 cross-conditions, on $\nu'$ or on the $\tau_i$.
 \end{lemma}
 
@@ -336,15 +391,19 @@ cross-conditions, on $\nu'$ or on the $\tau_i$.
 twisting a variable replaces its generating polynomial $F(s)$ by $F(s-i\tau)$ and leaves the moduli of its
 coefficients unchanged. The proofs of \Pone{}, Lemmas~2.12 and~2.13, use the polynomials in four ways. (i) Bounds
 for the moduli of the coefficients by a divisor function, which are unchanged. (ii) For the factor of size greater
-than $\tfrac1{13}$, the bound \Pone{}, (2.2), on $t\in[T_0,T]$; for a prime polynomial twisted by $p^{i\tau}$ and
-restricted to an interval this is \Pone{}, Lemma~2.18, uniformly in the interval and in $|\tau|\le CT_0^{1/2}$, and
+than $\tfrac1{13}$, the bound \Pone{}, (2.2), on $t\in[T_0,T]$; for a prime polynomial over a complete dyadic range
+twisted by $p^{i\tau}$ this is the same bound at the translated point $t-\tau\in[T_0/3,3T]$ (\Pone{}, \S2.8: the bound
+proved there before the proof of Lemma~2.2 holds for $T_0/3\le|t|\le3x$), uniformly in $|\tau|\le CT_0^{1/2}$, and
 for a block split into prime variables it follows by fixing all but the largest (\Pone{}, proof of Lemma~2.14).
 (iii) Mean value and large value estimates over $t\in[T_0,T]$, which depend on the coefficients only through their
 moduli and are invariant under translation of $t$ by $|\tau|\le CT_0^{1/2}$, the range changing to a subset of
-$[T_0/3,3T]$. (iv) In the case $D_0$, Heath-Brown's identity for the large factor of $N_1$, a prime variable $p$: the
+$[T_0/3,3T]$. (iv) In the case $D_0$, Heath-Brown's identity for the large factor of $N_1$, a prime variable $p$ over a complete
+dyadic range, to which \cite[Lemma~1]{BHP} applies as it is stated: the
 identity for $\Lambda(n)$ multiplied by $n^{i\tau}$ is again an identity of the same shape, because the twist
 distributes over Dirichlet convolution, and its smooth factors become partial sums of $\zeta(s-i\tau)$, for which the
-bounds used in \cite[Lemma~5]{BHP} at height $t$ hold at height $t-\tau$, $|t-\tau|\asymp|t|$. Other prime variables
+bounds used in \cite[Lemma~5]{BHP} at height $t$ hold at height $t-\tau$, $|t-\tau|\asymp|t|$. (This is the reason for
+working with complete dyadic ranges: for a prime variable restricted to a part of a dyadic range the lemma is not
+available in this form.) Other prime variables
 of $N_1$, with other twists, are not decomposed; they are part of a polynomial used through (i)--(iii). A restricted
 block never occupies this position, by admissibility. So the arguments of \Pone{} apply to the twisted sums.
 
@@ -358,7 +417,8 @@ coefficients bounded by a divisor function.
 
 \emph{Uniformity.} The thresholds of cross-conditions enter only through a factor of modulus $1$ in the Perron
 integral and through the position of a thin layer, which is estimated uniformly (\Pone{}, proof of
-Proposition~2.19); the end points of the subintervals enter only through (ii) and the layers, uniformly. The level
+Proposition~2.19: the weight which majorises the layer is an integral of twists bounded by a power of $\cL$, and the
+count on $\cB$ uses transversality only); the ranges are complete dyadic ranges, and the bounds do not depend on them. The level
 $z=x^{\nu'}$ occurs in the proof of \Pone{}, Lemma~2.13, in three places. First, in the conditions $(\mathrm C_j)$
 of Step~1, as the upper end of the range $w_0\le p_j<\dots<p_1<z$ of the sieving primes produced by Buchstab's
 identity; in Step~2a these conditions are absorbed into the coefficients $a'_e$, whose bound $\tau(e)^{B+1}$ does
@@ -374,7 +434,8 @@ of Proposition~D in the last. None of the implied constants depends on the quant
 \end{proof}
 
 \subsection{The stopping operator}
-For a non-negative term whose last sieving prime has size $a$ and whose cofactor has size $R$, and a measurable set
+For a non-negative term whose last sieving prime has size $a$ and whose cofactor has size $R\ge a$, and a finite
+union of intervals
 $\cG^{0}$ of values $g\in[a,R/2]$ for which the configuration with the cofactor split as $g$, $R-g$ lies in $\cG$,
 \[
   \Fst(R,a;\cG^{0})=\frac1a\,\omega\Bigl(\frac Ra\Bigr)-\int_{\cG^{0}}\omega\Bigl(\frac{R-g}{g}\Bigr)\frac{dg}{g^{2}}
@@ -917,8 +978,50 @@ Theorem~\ref{thm:dec} is \cite{Che26}, Section~5.2.
 
 \subsection{Definition of the sum}
 As in \Pone{}, Section~4.1, two Buchstab steps reduce $S(\cA,x^{1/2})$ to terms with asymptotic formulae and the
-two-fold terms $T(p_1p_2,p_2)$ over the domain $\mathfrak D$ of $(\al_1,\al_2)$, weighted by the function
-$\mathsf w$ of \Pone{}, (4.2), which is $2$ on $A\cup E$, $0$ on $B\cup F$ and $1$ elsewhere. The domain is
+two-fold terms $T(p_1p_2,p_2)$ over the domain
+\[
+  \mathfrak D=\bigl\{(\al_1,\al_2):\ \nu(0)\le\al_1<\half,\ \ \nu(\al_1)\le\al_2<\min\bigl(\al_1,\half(1-\al_1)\bigr)\bigr\},
+\]
+weighted by the function
+$\mathsf w$ of \Pone{}, (4.2), which is $2$ on $A\cup E$, $0$ on $B\cup F$ and $1$ elsewhere. For a general
+$\theta$ the first of these steps needs a word, because the level $\nu(\al_1)$ which \Pone{}, (4.1), gives to the
+term of $p_1$ need not be at most $\al_1$, and because it varies with $\al_1$, whereas (I) is a statement for a
+fixed level.
+
+\emph{The first step.} We have $S(\cA,x^{1/2})=T(1,x^{\nu(0)})-\sum_{\nu(0)\le\al_1<1/2}T(p_1,p_1)$, and the first term
+has an asymptotic formula by (I). Put
+\[
+  \lambda(a)=\min\bigl(a,\nu(a)\bigr)\qquad(\nu(0)\le a<\half).
+\]
+For $\theta=0.518$ one has $\lambda=\nu$: on each interval on which $h$ is constant $\nu(a)-a$ is decreasing, so it
+suffices to look at $a=\nu(0)$ and at the points $\half-jw$, and in exact arithmetic the largest value of
+$\nu(a)-a$ on $[\nu(0),\half)$ is $0$, attained only at $a=\nu(0)=\tfrac{259}{6750}$. This is not so for every
+$\theta$: for $\theta=0.5192$ and $a=0.040$ we have $h=12$ and $\nu(a)=\tfrac{599}{14375}=0.04167>a$. (Where
+$\nu(a)>a$ the identity of \Pone{}, (4.1), with the level $x^{\nu(\al_1)}$ would omit the integers whose cofactor has
+its least prime factor between $p_1$ and $x^{\nu(\al_1)}$; we owe this remark to a referee.) Let $\delta>0$ and
+divide $[\nu(0),\half)$ into finitely many intervals $I$ of length at most $\delta$ on each of which $\lambda$ is
+affine (the break points are the points $\half-jw$, the point where the cap $\Gamma(\theta)$ is reached, and the
+points with $\nu(a)=a$); put $\lambda_I=\inf_I\lambda$, so that $w\le\lambda_I\le\inf_I\nu$ and $\lambda_I\le\al_1$ on
+$I$. By Buchstab's identity, for $\al_1\in I$,
+\[
+  T(p_1,p_1)=T\bigl(p_1,x^{\lambda_I}\bigr)-\sum_{\lambda_I\le\al_2<\lambda(\al_1)}T(p_1p_2,p_2)
+  -\sum_{\lambda(\al_1)\le\al_2<\al_1}T(p_1p_2,p_2).
+\]
+The sum over $\al_1\in I$ of the first term has an asymptotic formula by (I), for the single block $p_1$ and the
+fixed level $\lambda_I$ (the free block has size $1-\al_1\ge\half$). The terms of the last sum with a cofactor
+other than $1$ have $2\al_2\le1-\al_1$, and $\nu(\al_1)\le\al_2<\al_1$ is the same as $\lambda(\al_1)\le\al_2<\al_1$
+(both are empty where $\nu(\al_1)>\al_1$); so the last sums are the two-fold terms over $\mathfrak D$, up to the
+integers $n=p_1p_2$, which are treated in \Pone{}, Section~4.1. The middle sums enter $S(\cA,x^{1/2})$ with a
+positive sign. They are two-fold terms over the strips $\{\al_1\in I,\ \lambda_I\le\al_2<\lambda(\al_1)\}$, of width
+at most $2\delta$ in $\al_2$ because the slope of $\lambda$ is at most $2$ in absolute value; they are discarded,
+before the weights $\mathsf w$ are introduced, and since the density of a two-fold term is at most
+$\al_2^{-1}\le w^{-1}$ with respect to $d\al_1\,d\al_2/(\al_1\al_2)$, their loss is at most
+\begin{equation}\label{eq:strip}
+  \varsigma(\delta)=\frac{2\delta}{w^{2}}\,\log\frac{1/2}{\nu(0)} .
+\end{equation}
+The number of strips depends on $\delta$ only, and $\delta$ is fixed before $x$ tends to infinity.
+
+The domain is
 covered by boxes $Q=[\al_1^-,\al_1^+]\times[\al_2^-,\al_2^+]$, and $W(Q)$ denotes an upper bound for
 $\int_Q\mathsf w\,d\mu$. For each box:
 \begin{itemize}[leftmargin=2em]
@@ -952,7 +1055,8 @@ a set whose contribution is at most $\sigma$,
 \end{definition}
 
 \begin{proof}[Proof of Theorem~\ref{thm:main}]
-On each box the treatment with the smaller bound is chosen. By \Pone{}, Proposition~3.4, choices made
+Fix $\delta>0$ and carry out the first step as described above; this leaves the two-fold terms over $\mathfrak D$
+and the discarded strips, of loss at most $\varsigma(\delta)$. On each box the treatment with the smaller bound is chosen. By \Pone{}, Proposition~3.4, choices made
 independently on the boxes of a finite partition give a decomposition whose loss is the sum of the losses on the
 boxes: the faces of the boxes are cross-conditions, removed by (P), and the terms on different boxes count
 disjoint sets of \emph{representations} $n=p_1p_2m$ with $(\al_1,\al_2)$ in the box, since the boxes are
@@ -965,7 +1069,12 @@ boxes, into disjoint half-open pieces; each piece inherits the bounds of its box
 Theorem~\ref{thm:dec}. The conditions of (I), (II) and of Proposition~D contain $\eps$; since every test is
 tightened by $4\eps_0$, they hold for every $\eps\in(0,\eps_0]$ simultaneously (\Pone{}, Section~4.5), so that one
 and the same decomposition is valid for all these $\eps$, with the same loss. Hence the decomposition has loss at
-most $L_{2}(\theta)$, and the first assertion follows from \Pone{}, Lemma~2.1. For the second, let
+most $L_{2}(\theta)+\varsigma(\delta)$, and \Pone{}, Lemma~2.1, gives
+\[
+  \liminf_{x\to\infty}\ \bigl(\pi(x)-\pi(x-y)\bigr)\frac{\cL}{y}\ \ge\ 1-L_{2}(\theta)-\varsigma(\delta)
+\]
+for every $\delta>0$. Since $\varsigma(\delta)\to0$ as $\delta\to0$ by \eqref{eq:strip}, the left side is at least
+$1-L_2(\theta)$, which is the first assertion. For the second, let
 $\theta'\in(\theta,1)$, so that $x^{\theta'}=o(x)$. If $\theta'\le\theta+\eps_0$ it is the first assertion with $\eps=\theta'-\theta$; otherwise
 divide $[x-x^{\theta'},x]$ into intervals $[x'-x'^{\,\theta+\eps_0},x']$, as in \Pone{}, Section~2.1.
 \end{proof}
@@ -1097,11 +1206,10 @@ then proceeds as above. Every interval passed to it is formed from end points of
 $[0,1]$, by at most $8$ additions and subtractions with coefficients $0,\pm1$ and the constants $0,1$, all partial
 sums being less than $4$ in absolute value; each operation has an error of at most $2^{-52}$, so each end differs
 from the exact one by less than $8\cdot2^{-52}<1.8\times10^{-15}<\eta_0$, and the enlarged interval contains the
-exact range. A grouping is accepted by the program if the \emph{computed} upper end of $|M|$ is at most $\half$, so
-that the exact one may exceed $\half$ by the same error; the sieve asymptotic formulae hold for
-$|M|\le\half+\eta$ with $h=1$ (\Pone{}, Section~6.5), and $\nu(\al)=2(\theta-\al)$ there. If the enlarged upper end
-exceeds $\half$, the level returned is therefore $w^{\rm fp}_--8.1\times10^{-15}$ rounded down, which does not
-exceed $2(\theta-\half-\eta_0)$. All levels are still at least $w_{-}$: the smallest is
+exact range. If the enlarged upper end
+exceeds $\half$, the level returned is $w^{\rm fp}_--8.1\times10^{-15}$ rounded down, which does not
+exceed $2(\theta-\half-\eta_0)$ and therefore not the infimum of $\nu$ over the exact range (whose upper end is at
+most $\half$, see the next paragraph). All levels are still at least $w_{-}$: the smallest is
 $w-8.3\times10^{-15}$. The tests of admissibility are not concerned: errors of this size are covered by their
 margin (Section~\ref{ss:num-verification}\,(iv)). The script \file{levels_pad_check.py} compares, in exact rational
 arithmetic, the three versions of the level with the infimum of $\nu$ over the exact range, on the cell above and
@@ -1111,6 +1219,39 @@ in the last place of a point where $h$ changes or of $\half$: the level of \file
 infimum on $8$ of them (by up to $6.7\times10^{-17}$), that of the program before it on $48\,584$, and the new one
 on none; the computed ends differ from the exact ones by at most $1.7\times10^{-16}$. On $20\,006$ intervals the
 compiled function agrees bit for bit with the function tested.
+
+\emph{The condition $|M|\le\half$.} The size of the group $M$ of a grouping must be at most $\half$ on the cell;
+this is a hypothesis of (I), and it is a different matter from the size of the level. The programs up to
+\file{bhp_gm_p3_v2_drm.cpp} test it on the upper end of the range of $|M|$ as computed in rounding to nearest, so
+that a grouping could be accepted whose exact upper end exceeds $\half$ by the rounding error of that sum, less
+than $1.8\times10^{-15}$. Enlarging the range for the level does not repair this, and an excess of fixed size
+cannot be absorbed by the $\eps$ of the statements, which has no positive lower bound (the remark in \Pone{},
+Section~6.5, that the lemmas of \cite{BHP} extend to $|M|\le\half+\eta$ is not made uniform in $\eps$ there, and we
+do not use it). This was pointed out by the referee of the present version. The program
+\file{bhp_gm_p3_v2_drx.cpp}, generated from \file{bhp_gm_p3_v2_drm.cpp} by the script \file{make_v2_drx_cpp.py}, which
+changes nothing else, decides the condition exactly. Every end point of a cell is a double which is an integer
+multiple of $2^{-72}$ (this holds for every double of absolute value at least $2^{-19}$, and the sizes are at least
+$w_{-}$), so the upper end of the range of $|M|$, a sum of at most $8$ such numbers with integer coefficients and of
+the constant $1$, is formed without error in integer arithmetic with the unit $2^{-72}$ and compared with $\half$.
+A grouping is kept only if the exact upper end is at most $\half$; an end point which is not on the grid would
+reject it. The test follows the test of the previous program and can only reject groupings which that program
+accepts; no floating-point operation is added or changed. Hence, if no grouping is rejected, every record of a run
+of \file{bhp_gm_p3_v2_drx.cpp} is identical, bit for bit, to that of \file{bhp_gm_p3_v2_drm.cpp}. The program counts
+the rejected groupings box by box and writes the count into the ledger of the levels. The exact comparison was
+tested against rational arithmetic on $39\,728$ ranges with an end within three units in the last place of $\half$
+($14\,730$ of them above it), without a difference; and on $8$ final boxes of the run described below, three of
+them with $\al_1^{+}=\half$ exactly (there are $106$ such boxes among those carried by $\mathrm{dec}(Q)$), a replay
+of \file{bhp_gm_p3_v2_drx.cpp} rejects no grouping and reproduces the stopping bound, the decomposition bound, the
+number of cells and the number and the digest of the $9.7\times10^{6}$ levels of the record
+(\file{gate_v2/drx_replay_test.py}).
+
+\smallskip\noindent\fbox{\parbox{0.97\linewidth}{\small\textbf{Revision in progress (December 22, 2026).} The
+sum of Section~\ref{ss:num-params} is the record of the run of \file{bhp_gm_p3_v2_drm.cpp}. Whether that run used
+a grouping whose exact upper end of $|M|$ exceeds $\half$ is decided by repeating the whole computation with
+\file{bhp_gm_p3_v2_drx.cpp} (about $43$ hours). If that run rejects no grouping, its records coincide with those
+reported here and Theorem~\ref{thm:0518} stands as stated; otherwise the boxes concerned change and the numbers of
+this paper will be replaced by those of the new run. Until then the bound $0.99168$ is proved only under the
+assumption that no such grouping occurred.}}
 
 \emph{The ledger of the levels.} The levels are too many to be stored (a box of the initial grid produces between
 $3\times10^{5}$ and $3\times10^{6}$ of them). Following a suggestion of the referee, the program

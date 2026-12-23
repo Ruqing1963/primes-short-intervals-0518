@@ -45,6 +45,8 @@ def main():
     cand = [key_of(t) for t in final]
     cand = [k for k in cand if k is not None and float.fromhex(ck[k][9]) < float.fromhex(ck[k][8]) and k not in [s[0] for s in sel]]
     for k in rnd.sample(cand, nrand): sel.append((k, "random"))
+    if len(sys.argv) > 2:      # explicit boxes "level:index" (fixed regression cases) instead of the sample
+        sel = [((int(a.split(":")[0]), int(a.split(":")[1])), "named on the command line") for a in sys.argv[2:]]
     say("levels_replay_sample.py  %s  run %s: %d records, %d final boxes, ledger %d boxes; sample: %d boxes" % (time.strftime("%Y-%m-%dT%H:%M:%S"), TAG, len(ck), len(final), len(led), len(sel)))
     allok = True; nlev = 0
     for n, (k, why) in enumerate(sel):

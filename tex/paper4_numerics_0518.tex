@@ -208,7 +208,13 @@ $8.4\times10^{-15}$, a relative $1.2\times10^{-13}$. This is the effect of the e
 (Section~\ref{ss:levels}), which the reference, computing its levels in ordinary floating point, does not make; the
 level is $2(\theta-\al^{+})$ here, so that the shift is $2\eta_0$. After the run the check was given a one-sided
 allowance of $9\times10^{-15}$ for this shift, and the comparison was repeated for this box, without failure (both
-logs are kept, Table~\ref{tab:num-hashes}). The other $36$ boxes meet the original requirement.
+logs are kept, Table~\ref{tab:num-hashes}). The other $36$ boxes meet the original requirement. Two different
+properties are involved here, and they are now tested separately: that the cells begin at the level which the
+program actually uses, which is what the check above compares with a second implementation; and that this level
+does not exceed the exact admissible bound, which the reference cannot decide. For the second, the box in question
+(row $6411$ of the final table; $M=p_1p_2$, exact upper end $0.48249375\ldots$, bound $2(\theta-\al^{+})=0.0710125\ldots$)
+has been added to the fixed cases of \file{levels_replay_sample.py}: all its $212\,184$ levels pass the exact test of
+Section~\ref{ss:levels}, the first of them $8.4\times10^{-15}$ below the bound.
 \item \emph{Mid.} On the $623\,616$ cells of $\al_5$ of value at least $10^{-4}$ on which the program computed the
 reversed five-fold term completely, the two values differ, in relative terms, by between $-8.3\times10^{-7}$ and
 $+5.6\times10^{-9}$; the two implementations agree on every cell as to
@@ -392,9 +398,9 @@ list is the file \texttt{SHA256SUMS.txt} of the archive (\url{https://doi.org/10
 \noindent levels\_ledger\_check.py {\normalfont\scriptsize(exact check of the ledger and of traces)}\par
 \nopagebreak\hspace*{1em}bc16122be81024e34f36bf0d19463b9fc060d6749f5929c78882bfbf89c26e2f\par
 \noindent levels\_replay\_sample.py {\normalfont\scriptsize(replay of $16$ boxes)}\par
-\nopagebreak\hspace*{1em}3791c471ce822ba6d9637c7cbef0430c5803454411b2854bab32560d9b03b837\par
+\nopagebreak\hspace*{1em}4af79a844471d0f35ddf9a03ec5e096fdee383fd91898491ab0703541593b5fe\par
 \noindent levels\_replay\_sample.log\par
-\nopagebreak\hspace*{1em}e7f56be31b9c485f221b2412183aaa50c4ec07314dc8daaeebd22866ec0cf703\par
+\nopagebreak\hspace*{1em}5d9568d72f39405ef434bcf5a851114d46e06c51569fb79dcd1c785db2db7f49\par
 \nopagebreak\vspace{1pt}\noindent\rule{0.78\linewidth}{0.8pt}\par
 \endgroup
 \medskip
