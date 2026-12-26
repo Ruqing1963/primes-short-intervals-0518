@@ -320,7 +320,10 @@ were not repeated with them. The run reported here used $14$
 threads; for three boxes of the initial grid a replay of \file{bhp_gm_p3_v2_drm.cpp} on one thread reproduced the
 records and the digests of the levels of a run with three threads (Section~\ref{ss:levels}). With the two new branches switched off and $\theta=13/25$, the program \file{bhp_gm_p3_v2_dr.cpp} reproduces bit
 for bit the table
-of Proposition~D and the values $W$, $\mathrm{stop}$, $\mathrm{dec}$ of the certificate of \Pone{} on the $145$
+of Proposition~D and the values $W$, $\mathrm{stop}$, $\mathrm{dec}$ of the first certificate of \Pone{} (the one
+computed by \file{bhp_gm_fast_v5s_ia.cpp}, in the version of \Pone{} archived as
+\url{https://doi.org/10.5281/zenodo.25251782}; the certificate of its version~3 was computed after the levels had
+been changed there too, and its values $\mathrm{dec}$ differ slightly) on the $145$
 boxes of level~$0$ on which we compared them. The program sets the same floating-point environment (x87 control
 word \texttt{0x037f}, rounding to nearest) in every thread and for every box, and verifies it after every box; on
 ten boxes of level~$0$ with Mid and Dec terms, runs with $1$ and with $14$ threads gave identical files. The run

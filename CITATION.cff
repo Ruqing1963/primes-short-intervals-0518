@@ -29,7 +29,7 @@ references:
       - family-names: Chen
         given-names: Ruqing
     year: 2026
-    doi: 10.5281/zenodo.25251782
+    doi: 10.5281/zenodo.25584953
   - type: article
     title: "Primes represented by incomplete norm forms: the range n >= (59/19)k"
     authors:

@@ -77,8 +77,10 @@ To cite: R. Chen, *Primes in short intervals below the exponent 13/25: a role re
 (paper, computation records and programs), Zenodo, 2026, doi:10.5281/zenodo.25266794.
 
 **Depends on.**
-- Paper 1: R. Chen, *Primes in short intervals: the exponent 13/25*, Zenodo,
-  [doi:10.5281/zenodo.25251782](https://doi.org/10.5281/zenodo.25251782),
+- Paper 1: R. Chen, *Primes in short intervals: the exponent 13/25*, version 3, Zenodo,
+  [doi:10.5281/zenodo.25584953](https://doi.org/10.5281/zenodo.25584953)
+  (the statement numbers quoted in the paper are those of this version; the files in `deps_p1/` and the regression
+  test on 145 boxes belong to the first archived version, doi:10.5281/zenodo.25251782),
   <https://github.com/Ruqing1963/primes-in-short-intervals-13-25>. The arithmetic inputs, the stopping operator, the
   decomposition and the directed-rounding method are those of Paper 1; this paper adds two continuations of the
   decomposition (Mid, Theorem 4.1; Dec, Theorem 5.1).
