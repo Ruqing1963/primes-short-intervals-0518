@@ -56,8 +56,14 @@ FILES = [
     "gate_v2/verify_final_0.5180_drm.py", "gate_v2/verify_final_0.5180_drm.log",
     "gate_v2/crosscheck_inner_v2_drm_top13.log", "gate_v2/crosscheck_inner_v2_drm_top13_pilot_box5.log", "gate_v2/audit_mid_dec_budget_drm.txt",
     "gate_v2/levels_replay_sample.py", "gate_v2/levels_replay_sample.log",
-    # exact test of |M| <= 1/2 (third referee report, 2026-12-22); the run has not been started
+    # exact test of |M| <= 1/2 (third referee report, 2026-12-22); the run on which the theorem rests (2026-12-23/25)
     "make_v2_drx_cpp.py", "bhp_gm_p3_v2_drx.cpp", "gate_v2/run_v2_L2_0.5180_drx.ps1", "gate_v2/drx_replay_test.py", "gate_v2/drx_replay_test.log",
+    "gate_v2/L2_0.5180_mid1_dec1_drx.dump", "gate_v2/L2_0.5180_mid1_dec1_drx.dumpx", "gate_v2/L2_0.5180_mid1_dec1_drx.dumpf",
+    "gate_v2/L2_0.5180_mid1_dec1_drx.ckpt", "gate_v2/L2_0.5180_mid1_dec1_drx.levels", "gate_v2/L2_0.5180_mid1_dec1_drx.out", "gate_v2/L2_0.5180_mid1_dec1_drx.err",
+    "gate_v2/post_drx.ps1", "gate_v2/levels_ledger_check_drx.log",
+    "gate_v2/verify_final_0.5180_drx.py", "gate_v2/verify_final_0.5180_drx.log",
+    "gate_v2/crosscheck_inner_v2_drx_top13.log", "gate_v2/xcheck_inner_v2_bhp_gm_p3_v2_drx.cpp", "gate_v2/audit_mid_dec_budget_drx.txt",
+    "gate_v2/levels_replay_sample_drx.py", "gate_v2/levels_replay_sample_drx.log",
     # the files of Paper 1 which the scripts use (pinned copies)
     "deps_p1/LICENSE", "deps_p1/README.md", "deps_p1/bhp_gm_fast_v5s_ia.cpp", "deps_p1/check_certificate.py", "deps_p1/ia_core.h", "deps_p1/make_v5s_ia_cpp.py", "deps_p1/stop_independent.py",
     "make_figures_0518.py", "tex/fig1_decision_tree_mid_dec.pdf", "tex/fig2_partition_0518.pdf", "tex/fig3_mid_share_levels.pdf",

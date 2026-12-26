@@ -1,0 +1,95 @@
+audit_mid_dec_budget.py
+  source  bhp_gm_p3_v2_drx.cpp      SHA-256 bff510601729358d3caf96df51dcfc5a0ec5debe5052d1adf344a2d25f0481de
+  Paper 1 bhp_gm_fast_v5s_ia.cpp   SHA-256 691b11e0df86ed61f6e4cc221437463d446abbd609e81d99165b7dd3497ce2d3
+
+Part 1: floating-point comparisons in the 37 functions of Paper 1's inventory and the 7 new functions (mid_adm, slot_cells_tv, mid5, gadm, dec_k, nu_inf_dn, hof_lv)
+  lines with a comparison which occur in the same function of Paper 1 (covered by its inventory): 227
+  new lines:
+1034  asym_iv       C  whether Proposition C is tried (line of Paper 1 with NBE() = 5 in plac | if (USE_C && nb >= 3 && nb <= NBE() && t1 > t0 * (1 + 1e-12)) {
+1043  asym_iv       X  integer / structural            | if (nb >= 6) {
+1047  asym_iv       C  (module for six and seven blocks, switched off: use_multiblock=0) | int ns = NSL < 1 ? 1 : NSL;
+1088  asym_iv       X  integer / structural            | if (nb >= 6) CNT6[3] += added;
+1131  adm           C  best level among the admissible groupings (level: nu_inf_dn) | if (dtest(bh, ch, s, P.th) || (USE_D && propD_query(ml, s + EM, bl, bh, cl, ch))) { double v = nu_inf_dn(ml, mh, P.th, P
+1156  rev_adm       C  best level among the admissible groupings (level: nu_inf_dn) | if (ok) { double v = nu_inf_dn(ml, mh, P.th, P.Gam); lv_note(2, code, 3, 3, lo, hi, ml, mh, v); if (v > best) best = v; 
+1417  six           X  (not executed with qfix=1 and five-block criteria) | if ((!QFIX || NBE() >= 6) && asym_box(W, nb, lo, hi, nv, P)) continue;
+1419  six           X  no forward grouping on the alpha_5 cell: Mid is tried | if (v5 < 0) {
+1423  six           X  neither (b) nor (c): the four-fold term is stopped | if (mv < 0) {
+1428  six           X  counter                          | if (mv > 0) {
+1437  six           C  early stop at the cap (mv >= capm may be an early exit of mid5): the c | if (ts >= cap || mv >= capm) return std::max(ts, cap);   // DR: mv >= capm may be an early exit of mid5
+1492  six           C  early stop at the cap            | if (ts >= cap) { if (MID < 2) return ts; break; }
+1494  six           C  (option mid=2, not used)         | if (MID >= 2 && ts > ts0) {
+1497  six           C  (option mid=2, not used)         | if (mv >= 0 && un5 * mv < fw) {
+1536  four2         C  bookkeeping of the breakdown     | } else { tot += c; if (bd) { bd[st <= sx ? 1 : 2] += c; if (!(st <= sx)) bd[5] += mm * smid; } }
+1693  rev2          X  maximum of the h-factor over the slices | if (fh > besth) besth = fh;
+1695  rev2          C  whether Dec is tried             | if (USE_DEC && best > 0 && besth > 0) {
+1702  rev2          X  Dec available                    | if (dk >= 0) {
+1705  rev2          C  smaller of two valid bounds (dk >= capd may be an early exit of dec_k) | if (dk < capd && besth * dk < best) {   // DR: dk >= capd may be an early exit of dec_k
+1709  rev2          X  counter                          | if (dk == 0.0) {
+1740  cell3         C  smaller of forward and reversed (line of Paper 1, with the breakdown) | if (rv < best) { best = rv; for (int i = 0; i < 6; i++) CBD[i] = 0.0; CBD[3] = rv; }
+1299  mid_adm       X  integer / structural            | for (int j = 0; j < 5; j++) { if (cc % 3 == grp) for (int i = 0; i < 6; i++) f[i] += T[j][i]; cc /= 3; }
+1303  mid_adm       X  alpha <= 1/2 (no epsilon in Lemma 2.11) | if (mh > 0.5) continue;
+1305  mid_adm       X  clip                             | if (ml < 0.0) ml = 0.0;
+1308  mid_adm       M  (D0): - EM (+ 1e-12: closed test at a grid node) | if (ch <= 0.0) ok = bh <= std::min(0.5 * (3 * P.th + 1 - 4 * s), 0.2 * (3 + P.th - 4 * s)) + 1e-12 - EM;
+1309  mid_adm       M  (D1): three conditions, each - EM | if (!ok) ok = (ch <= 0.25 * (1 + 3 * P.th) - s - EM) && (bh + 0.5 * ch <= 0.5 * (1 + P.th) - s - EM) && (bh + 1.5 * ch <
+1310  mid_adm       M  (D2): two conditions, each - EM  | if (!ok) ok = (bh <= 0.5 * (1 - P.th) - EM) && (ch <= 0.125 * (1 + 3 * P.th) - 0.5 * s - EM);
+1312  mid_adm       C  best level among the admissible groupings | if (ok) { double v = nu_inf_dn(ml, mh, P.th, P.Gam); lv_note(3, code, 5, 5, lo, hi, ml, mh, v); if (v > best) best = v; 
+1319  slot_cells_tv C  whether a deduction is attempted | if (GQ <= 0 || t <= a_hi * (1 + 1e-9)) return 0;
+1322  slot_cells_tv X  no certified interval            | if (m <= 0) return 0;
+1323  slot_cells_tv X  buffer                           | if ((int)CV.size() < GQ) { CV.resize(GQ); G1.resize(GQ); }
+1328  slot_cells_tv X  cells carrying a deduction       | if (cvv > 0) { CV[nc] = cvv; G1[nc] = g1; nc++; }
+1339  mid5          X  no grouping of the five blocks: (c) unavailable | if (vr < 0) return -1.0;
+1341  mid5          X  empty range of q                 | if (vr >= top) return 0.0;
+1350  mid5          X  last cell ends exactly at the top | double ql = vr * std::exp(i * lw), qh = (i == NQM - 1) ? top : vr * std::exp((i + 1) * lw);
+1352  mid5          X  skip only if the uncertified measure, rounded up, is <= 0 | if (un <= 0.0) continue;
+1359  mid5          C  number of slices                 | int J = (hi[0] <= lo[0] * (1 + 1e-12)) ? 1 : QJ;
+1362  mid5          X  last slice ends exactly at the top | double a0 = lo[0] + j * ha, a1 = (j == J - 1) ? hi[0] : (lo[0] + (j + 1) * ha);
+1365  mid5          S  slice dropped only if it has no configuration (tolerance towards keepi | if (chj < lo[4] - 1e-12 || khj < ql - 1e-12) continue;   // h < p5 or k < q: no configuration in this slice
+1366  mid5          X  slice range inside the box range | if (clj < cl) clj = cl;
+1367  mid5          X  slice range inside the box range | if (klj < kl) klj = kl;
+1368  mid5          X  never drop a slice by rounding   | if (chj < clj) chj = clj;
+1369  mid5          X  never drop a slice by rounding   | if (khj < klj) khj = klj;
+1371  mid5          X  maximum over slices              | if (v > best) best = v;
+1374  mid5          C  early stop at the cap: the caller then keeps the four-fold stop | if (tot >= cap) return tot;
+1570  gadm          X  integer / structural            | for (int j = 0; j < nblk; j++) { if (cc % 3 == grp) for (int i = 0; i <= nvv; i++) f[i] += T[j][i]; cc /= 3; }
+1574  gadm          X  alpha <= 1/2                     | if (mh > 0.5) continue;
+1576  gadm          X  clip                             | if (ml < 0.0) ml = 0.0;
+1579  gadm          M  (D0): - EM                       | if (ch <= 0.0) ok = bh <= std::min(0.5 * (3 * P.th + 1 - 4 * s), 0.2 * (3 + P.th - 4 * s)) + 1e-12 - EM;
+1580  gadm          S  (D0) refused when the restricted block lies in N1 (Theorem 5.1): fewer | if (ok && no_d0_n1 && code % 3 == 1) { ok = false; blk = true; }   // D0 with block 0 in N1: not used
+1581  gadm          M  (D1)                             | if (!ok) ok = (ch <= 0.25 * (1 + 3 * P.th) - s - EM) && (bh + 0.5 * ch <= 0.5 * (1 + P.th) - s - EM) && (bh + 1.5 * ch <
+1582  gadm          M  (D2)                             | if (!ok) ok = (bh <= 0.5 * (1 - P.th) - EM) && (ch <= 0.125 * (1 + 3 * P.th) - 0.5 * s - EM);
+1592  gadm          C  best level                       | if (ok) { double v = nu_inf_dn(ml, mh, P.th, P.Gam); lv_note(T == DEC_T ? 4 : 7, code, nblk, nvv, lo, hi, ml, mh, v); if
+1612  dec_k         X  (D1) of Theorem 5.1 fails: Dec unavailable | if (z < 0) return -1.0;
+1613  dec_k         S  level z = min(level, q^-): a lower level is admissible | if (DEC_FIXED_LEVEL && z > ql) {
+1619  dec_k         X  empty range of q'                | if (z >= top1) return 0.0;
+1625  dec_k         X  last cell ends exactly at the top | double q1l = z * std::exp(i * lw1), q1h = (i == ND1 - 1) ? top1 : z * std::exp((i + 1) * lw1);
+1627  dec_k         X  skip only if the uncertified measure, rounded up, is <= 0 | if (un1 <= 0.0) continue;
+1630  dec_k         X  (D2) fails on a q'-cell: Dec unavailable | if (z2 < 0) return -1.0;
+1631  dec_k         S  level z' = min(level, q'^-)      | if (DEC_FIXED_LEVEL && z2 > q1l) {
+1637  dec_k         X  empty range of q''               | if (z2 >= top2) continue;
+1643  dec_k         X  last cell ends exactly at the top | double q2l = z2 * std::exp(j * lw2), q2h = (j == ND2 - 1) ? top2 : z2 * std::exp((j + 1) * lw2);
+1645  dec_k         X  skip only if the uncertified measure, rounded up, is <= 0 | if (un2 <= 0.0) continue;
+1647  dec_k         S  cell dropped only if it has no configuration (k'' >= q''; tolerance to | if (Rh < q2l - 1e-12) continue;          // k'' < q'': no configuration
+1648  dec_k         X  never drop a cell by rounding    | if (Rh < Rl) Rh = Rl;
+1650  dec_k         C  early stop at the cap: the caller then keeps the product bound | if (tot >= cap) return tot;
+ 173  nu_inf_dn     X  clip of the enlarged range (sizes are non-negative) | if (lo < 0.0) lo = 0.0;                                         // sizes are non-negative
+ 174  nu_inf_dn     S  enlarged upper end above 1/2: the level W_DN - 8.1e-15 <= 2 (theta - 1 | if (hi > 0.5) return sub_dn(W_DN, 8.1e-15);                     // M <= 1/2 + LV_PAD, h = 1 there: nu >= w - 2 LV_PAD
+ 175  nu_inf_dn     X  clip (groupings require alpha <= 1/2) | if (hi > 0.5) hi = 0.5;
+ 176  nu_inf_dn     X  clip                             | if (lo > hi) lo = hi;
+ 178  nu_inf_dn     S  h may change on the cell: the lower bound W_DN <= w <= nu | if (hof_lv(lo) != H || hi >= 0.5 - 1e-12) return W_DN;          // nu >= w everywhere
+ 166  hof_lv        X  h >= 1                           | static inline int hof_lv(double a) { int h = (int)std::ceil(div_up(sub_up(0.5, a), W_DN)); return h < 1 ? 1 : h; }   // 
+
+class counts of the new comparisons: M 6, S 7, X 41, C 18   total 72
+uncovered new comparison lines: 0
+rules that matched nothing: 0
+
+Part 2: error budget of the new tests   (u = 2^-53, EM = 4 eps0 = 4e-05, margin required by the lemmas 2 eps0 = 2e-05)
+  (II-9), 7 and 8 blocks       error <= 5.60e-14   EM / error = 7.1e+08   (EM - 2 eps0) / error = 3.6e+08
+      range of an affine form in the variables (alpha_1..alpha_5, q, g) or (alpha_1..alpha_3, q, q', q''): constant + at most 7 variables, coefficients sums of rows of the block matrix, |c_i| <= 7 (Paper 1, Table 6.1, first row)
+  (D0)-(D2), 4 and 5 blocks    error <= 2.10e-11   EM / error = 1.9e+06   (EM - 2 eps0) / error = 9.5e+05
+      ranges of the three group sums: constant + at most 6 end points, coefficients in {-1, 0, 1}; alpha* from two quotients, its supremum sampled at the break points b, b +- 1e-11 (not a rounding error); coefficient of alpha* at most 2; tolerance 1e-12 in (D0) (Paper 1, Table 6.1, third row, which allows 12 terms)
+  (D0)-(D2), rounding only     error <= 3.46e-14   EM / error = 1.2e+09   (EM - 2 eps0) / error = 5.8e+08
+      the same without the sampling of the supremum of alpha* and the tolerance
+  largest: 2.10e-11 (it is the allowance for the supremum of alpha*, as in Paper 1; the rounding errors proper are below 5.6e-14)
+  The tests of the new functions are of the two forms above; (D3) is a look-up in the table of Proposition D with the range widened by 1e-6.
+
+RESULT: inventory of the new comparisons complete, every rule used

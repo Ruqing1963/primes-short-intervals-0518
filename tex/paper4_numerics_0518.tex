@@ -1,13 +1,14 @@
 % paper4_numerics_0518.tex -- numerical data and verification statement for theta = 0.518.
 % \input by paper4_short_intervals_0518.tex (needs amsmath, booktabs).  Every number is taken from
-%   gate_v2/L2_0.5180_mid1_dec1_drm.out / .err         (directed run, levels rounded down for the enlarged range of |M|, 2026-12-20 01:06 -- 2026-12-21 19:41)
-%   gate_v2/verify_final_0.5180_drm.log                (checks on its final partition and checkpoint)
+%   gate_v2/L2_0.5180_mid1_dec1_drx.out / .err         (directed run, levels rounded down for the enlarged range of |M|, |M| <= 1/2 decided exactly, 2026-12-23 19:56 -- 2026-12-25 15:59)
+%   gate_v2/verify_final_0.5180_drx.log                (checks on its final partition and checkpoint; comparison with the records of the run drm)
 %   gate_v2/dr_tests/DR_TESTS_REPORT.txt, PPS_REPORT.txt (tests of bhp_gm_p3_v2_dr.cpp before its run)
 %   gate_v2/L2_0.5180_mid1_dec1_safe_dumpf.out, verify_supplement_0.5180.log (floating-point run, for comparison)
-%   gate_v2/crosscheck_inner_v2_drm_top13.log          (inner cells of dec(Q) on 37 boxes against a second implementation; one tiling check fails)
-%   gate_v2/crosscheck_inner_v2_drm_top13_pilot_box5.log (the box concerned, with the allowance for the enlarged range of |M|)
+%   gate_v2/crosscheck_inner_v2_drx_top13.log          (inner cells of dec(Q) on 37 boxes against a second implementation; no failure)
+%   gate_v2/crosscheck_inner_v2_drm_top13.log          (the same on the run drm, before the allowance for the enlarged range of |M|: one tiling check fails)
+%   gate_v2/crosscheck_inner_v2_drm_top13_pilot_box5.log (the box concerned, with the allowance)
 %   gate_v2/crosscheck_inner_v2_drl_top13*.log         (the three runs on the previous computation)
-%   gate_v2/audit_mid_dec_budget_drm.txt               (inventory of the comparisons of Mid, Dec and the levels)
+%   gate_v2/audit_mid_dec_budget_drx.txt               (inventory of the comparisons of Mid, Dec and the levels)
 % Wording: outward rounding at the leaves of the loss + error budget for the tests (as in Paper 1, Section 6);
 % NOT "interval arithmetic throughout".  dec(Q) is recomputed on a SAMPLE of 37 boxes, not on all boxes.
 
@@ -48,7 +49,7 @@ boxes treated at levels $0,1,2$ & $4405$, $12\,952$, $19\,975$ & $4405$, $12\,94
 running total after levels $0,1,2$ & $1.21105$, $1.04914$, $0.99167$ & $1.20963$, $1.04817$, $0.99079$ \\
 final boxes (of levels $0,1,2$) & $29\,064$ \ ($1137$, $7952$, $19\,975$) & $29\,061$ \ ($1138$, $7948$, $19\,975$) \\
 cells of the variable $\alpha_3$ & $25\,908\,550$ & $25\,904\,040$ \\
-running time ($14$ threads) & $153\,284$ s & $47\,153$ s \\
+running time ($14$ threads) & $158\,543$ s & $47\,153$ s \\
 \midrule
 bound for the sum & $0.99168$ & ($0.99079$) \\
 \bottomrule
@@ -200,20 +201,23 @@ $10^{-11}$. The outcome is as follows.
 \item \emph{Boxes.} The reference value of $\mathrm{dec}(Q)$ and the value of the directed program differ, in
 relative terms, by between $-3.0\times10^{-9}$ and $-1.4\times10^{-11}$ (reference minus program): the program is
 never below the reference. For the cells of $\al_3$ the differences lie in $[-6.5\times10^{-8},2.7\times10^{-9}]$,
-and the program's rule of bisection, applied to the reference values, reproduces its subdivision. \emph{One
-check of the run on the whole sample fails:} the script requires the first cell of $\al_3$ of a box to begin at the
-level computed by the reference, within a relative $10^{-13}$, and in the box
+and the program's rule of bisection, applied to the reference values, reproduces its subdivision. The script
+requires the first cell of $\al_3$ of a box to begin at the level computed by the reference, within a relative
+$10^{-13}$; \emph{as first written, this check failed for one box} when the script was run on the records of
+\file{bhp_gm_p3_v2_drm.cpp} (which are those of the present computation, Section~\ref{ss:levels}): in the box
 $[0.312312,0.314719]\times[0.165893,0.167775]$ the program's level is lower than that of the reference by
 $8.4\times10^{-15}$, a relative $1.2\times10^{-13}$. This is the effect of the enlargement of the range of $|M|$
 (Section~\ref{ss:levels}), which the reference, computing its levels in ordinary floating point, does not make; the
-level is $2(\theta-\al^{+})$ here, so that the shift is $2\eta_0$. After the run the check was given a one-sided
-allowance of $9\times10^{-15}$ for this shift, and the comparison was repeated for this box, without failure (both
-logs are kept, Table~\ref{tab:num-hashes}). The other $36$ boxes meet the original requirement. Two different
+level is $2(\theta-\al^{+})$ here, so that the shift is $2\eta_0$. After that run the check was given a one-sided
+allowance of $9\times10^{-15}$ for this shift (a level of the program below that of the reference). With this
+allowance, introduced after the fact, the run of the script on the present computation has no failure; the log of
+the failed run and that of its repetition for the one box are kept (Table~\ref{tab:num-hashes}). The other $36$
+boxes meet the original requirement. Two different
 properties are involved here, and they are now tested separately: that the cells begin at the level which the
 program actually uses, which is what the check above compares with a second implementation; and that this level
 does not exceed the exact admissible bound, which the reference cannot decide. For the second, the box in question
 (row $6411$ of the final table; $M=p_1p_2$, exact upper end $0.48249375\ldots$, bound $2(\theta-\al^{+})=0.0710125\ldots$)
-has been added to the fixed cases of \file{levels_replay_sample.py}: all its $212\,184$ levels pass the exact test of
+has been replayed with \file{levels_replay_sample.py} (on the records of \file{bhp_gm_p3_v2_drm.cpp}): all its $212\,184$ levels pass the exact test of
 Section~\ref{ss:levels}, the first of them $8.4\times10^{-15}$ below the bound.
 \item \emph{Mid.} On the $623\,616$ cells of $\al_5$ of value at least $10^{-4}$ on which the program computed the
 reversed five-fold term completely, the two values differ, in relative terms, by between $-8.3\times10^{-7}$ and
@@ -308,9 +312,10 @@ each classification is right. The table of Proposition~D as a whole has been com
 
 \smallskip\noindent\textbf{(v) Regression and determinism.}
 The tests of this paragraph were made with the program \file{bhp_gm_p3_v2_dr.cpp}, before the levels were
-changed; the programs \file{bhp_gm_p3_v2_drl.cpp} and \file{bhp_gm_p3_v2_drm.cpp} differ from it only in the
-functions which compute the levels and in the ledger of the levels (Section~\ref{ss:levels}, where the first two
-programs are compared on $26$ boxes), and the tests were not repeated with them. The run reported here used $14$
+changed; the programs \file{bhp_gm_p3_v2_drl.cpp}, \file{bhp_gm_p3_v2_drm.cpp} and \file{bhp_gm_p3_v2_drx.cpp}
+differ from it only in the functions which compute the levels, in the ledger of the levels and in the exact test of
+$|M|\le\half$ (Section~\ref{ss:levels}, where the first two programs are compared on $26$ boxes), and the tests
+were not repeated with them. The run reported here used $14$
 threads; for three boxes of the initial grid a replay of \file{bhp_gm_p3_v2_drm.cpp} on one thread reproduced the
 records and the digests of the levels of a run with three threads (Section~\ref{ss:levels}). With the two new branches switched off and $\theta=13/25$, the program \file{bhp_gm_p3_v2_dr.cpp} reproduces bit
 for bit the table
@@ -351,29 +356,39 @@ list is the file \texttt{SHA256SUMS.txt} of the archive (\url{https://doi.org/10
 \nopagebreak\hspace*{1em}2b448611fdd1edb09fe036346550ece45eb679b17b7ef5823f04ce8b36abc234\par
 \noindent make\_v2\_drm\_cpp.py {\normalfont\scriptsize(enlarges the range of $|M|$; ledger of the levels)}\par
 \nopagebreak\hspace*{1em}e47b7b2e9d54bd0e16b73044a918bd5efe033c24e622a99d98c4a28c4ed3a284\par
-\noindent bhp\_gm\_p3\_v2\_drm.cpp {\normalfont\scriptsize(the program of the computation)}\par
+\noindent bhp\_gm\_p3\_v2\_drm.cpp {\normalfont\scriptsize(the program of the preceding run)}\par
 \nopagebreak\hspace*{1em}f4badb4dbac3556dbbdebbb6f633f10cce964bde82e1eab4c5699bc881e32a6c\par
+\noindent make\_v2\_drx\_cpp.py {\normalfont\scriptsize(adds the exact decision of $|M|\le\frac12$)}\par
+\nopagebreak\hspace*{1em}a734b58566ee5f173fa36f86329faa21464e630e03162ac10715315668f138c1\par
+\noindent bhp\_gm\_p3\_v2\_drx.cpp {\normalfont\scriptsize(the program of the computation)}\par
+\nopagebreak\hspace*{1em}bff510601729358d3caf96df51dcfc5a0ec5debe5052d1adf344a2d25f0481de\par
 \noindent ia\_core.h {\normalfont\scriptsize(the file of \cite{P1})}\par
 \nopagebreak\hspace*{1em}c0cb6e2cdf4fe83e3ea818ac4fb8f5888407e632b7f4b53b6722e4f267f9bcb7\par
 \noindent bhp\_gm\_p3\_v2\_dumpf.cpp {\normalfont\scriptsize(floating-point program, input of the generator)}\par
 \nopagebreak\hspace*{1em}799e21b195d602fcbd79fa6d8436417c8edbb81a5b9b497b46abe7645d98995e\par
 \noindent D\_0.5180\_dr.bin\par
 \nopagebreak\hspace*{1em}26f6b2b9e1eff4e7baabede980f574f5381ea46bf440e3b456a350b9ee8275e4\par
-\noindent L2\_0.5180\_mid1\_dec1\_drm.dumpf {\normalfont\scriptsize(final partition)}\par
+\noindent L2\_0.5180\_mid1\_dec1\_drx.dumpf {\normalfont\scriptsize(final partition)}\par
 \nopagebreak\hspace*{1em}435b6afb6ff6825cadedc8565a01b82e3fb5a4be48d885b4cd2d73450d97871b\par
-\noindent L2\_0.5180\_mid1\_dec1\_drm.ckpt {\normalfont\scriptsize(records of all boxes)}\par
+\noindent L2\_0.5180\_mid1\_dec1\_drx.ckpt {\normalfont\scriptsize(records of all boxes)}\par
+\nopagebreak\hspace*{1em}8b40e8a232caff942508cb2f5fc14d3bab7656e8011abf7ae74264edf8ca72f4\par
+\noindent L2\_0.5180\_mid1\_dec1\_drx.levels {\normalfont\scriptsize(ledger of the levels)}\par
+\nopagebreak\hspace*{1em}6e236a8b33a24b9fea4da339d30fcb55c60178bcdf927501363d876f575d54b0\par
+\noindent L2\_0.5180\_mid1\_dec1\_drx.out\par
+\nopagebreak\hspace*{1em}9e11c5234ee26f614f6a882a3aa5febb9ef8883df8a80a2a09bf8fbc985f5de4\par
+\noindent L2\_0.5180\_mid1\_dec1\_drm.ckpt {\normalfont\scriptsize(preceding run: the same records in another order)}\par
 \nopagebreak\hspace*{1em}ee3e4a233a3eab912f9388cd48f13ffff9a03d8f03d1047311b3fba9235fbaaf\par
-\noindent L2\_0.5180\_mid1\_dec1\_drm.levels {\normalfont\scriptsize(ledger of the levels)}\par
+\noindent L2\_0.5180\_mid1\_dec1\_drm.levels {\normalfont\scriptsize(preceding run: the same lines in another order)}\par
 \nopagebreak\hspace*{1em}d8006eaaa0011483a5559d2fe2e13242bfe162c9f73b81bc68e1d52864afbe97\par
-\noindent L2\_0.5180\_mid1\_dec1\_drm.out\par
-\nopagebreak\hspace*{1em}073fa316a7f23c6dd31f16b4d5e585d95139a5a76d197901e3333b9a70abff2c\par
-\noindent verify\_final\_0.5180\_drm.py {\normalfont\scriptsize(script of the checks of the final partition)}\par
-\nopagebreak\hspace*{1em}2bbbb4f40fdc47296c488cc7570ea4c04ed62011388b57d567119df6d5afa017\par
-\noindent verify\_final\_0.5180\_drm.log\par
-\nopagebreak\hspace*{1em}d9ca348b342a158f28896c6287476faa6bdc799a42ea405258550eee730d0c5a\par
+\noindent verify\_final\_0.5180\_drx.py {\normalfont\scriptsize(script of the checks of the final partition)}\par
+\nopagebreak\hspace*{1em}a9d9d47e6c0bcb55a7fb7f7cb8faf83662ef0cdaf3b2bd358a0600b8b42df4dd\par
+\noindent verify\_final\_0.5180\_drx.log\par
+\nopagebreak\hspace*{1em}d361af1f5c6e965c79e98ee5de0dc35125eac7209d9f247385acc0bcf4302578\par
 \noindent crosscheck\_inner\_v2.py {\normalfont\scriptsize(second implementation of the inner cells of $\mathrm{dec}(Q)$)}\par
-\nopagebreak\hspace*{1em}89660858859f95521aa46112b57116e3397a6b278ee382a77f1808bb874c69b5\par
-\noindent crosscheck\_inner\_v2\_drm\_top13.log {\normalfont\scriptsize(run on the computation: one tiling check fails)}\par
+\nopagebreak\hspace*{1em}fa63fea07ec66048cb74f170ceccf06ff02e2545520897cb87d99e96517311b9\par
+\noindent crosscheck\_inner\_v2\_drx\_top13.log {\normalfont\scriptsize(run on the computation: no failure)}\par
+\nopagebreak\hspace*{1em}d8425fd59278b901a8841016391847d840b3aacac7a62e4ecc5e33df16e2f3b6\par
+\noindent crosscheck\_inner\_v2\_drm\_top13.log {\normalfont\scriptsize(preceding run, before the allowance: one tiling check fails)}\par
 \nopagebreak\hspace*{1em}ac54a40ad2561ccbd434a22034d7742f511b7d2e0df1faf648b9b96280c2bd81\par
 \noindent crosscheck\_inner\_v2\_drm\_top13\_pilot\_box5.log {\normalfont\scriptsize(the box concerned, with the allowance)}\par
 \nopagebreak\hspace*{1em}bcfa58e0232ec2491c208aef6befa7f819a5404124269d0d832c4b30a6444674\par
@@ -385,8 +400,8 @@ list is the file \texttt{SHA256SUMS.txt} of the archive (\url{https://doi.org/10
 \nopagebreak\hspace*{1em}f4d570907fc101146a2387ae2adf10b3ccd73a59ddf5b5e5f14899ad2c128eac\par
 \noindent audit\_mid\_dec\_budget.py {\normalfont\scriptsize(inventory script for the comparisons of Mid, Dec and the levels)}\par
 \nopagebreak\hspace*{1em}2e1122b32c91269e64e388e58ee7ff903a3bbb58d696300f41930ede4b384be7\par
-\noindent audit\_mid\_dec\_budget\_drm.txt\par
-\nopagebreak\hspace*{1em}21c081eab9d63e711b64156f4c696b718f0e5284beb48f57d9f385000a78d335\par
+\noindent audit\_mid\_dec\_budget\_drx.txt\par
+\nopagebreak\hspace*{1em}2e4db45abfe0e395056a7b4fc93c0a06672905038a658d181b3e9cf7027a6184\par
 \noindent levels\_check.py {\normalfont\scriptsize(the levels for given intervals, Section~\ref{ss:levels})}\par
 \nopagebreak\hspace*{1em}a08078827faa77d1badd0297a14e33a7cf67ce2007d57942a747589aef494729\par
 \noindent levels\_check.log\par
@@ -397,10 +412,14 @@ list is the file \texttt{SHA256SUMS.txt} of the archive (\url{https://doi.org/10
 \nopagebreak\hspace*{1em}a5a7d441a951d4f6ce881bb51d318459e33d220e5783976215174cb40346fcd4\par
 \noindent levels\_ledger\_check.py {\normalfont\scriptsize(exact check of the ledger and of traces)}\par
 \nopagebreak\hspace*{1em}bc16122be81024e34f36bf0d19463b9fc060d6749f5929c78882bfbf89c26e2f\par
-\noindent levels\_replay\_sample.py {\normalfont\scriptsize(replay of $16$ boxes)}\par
-\nopagebreak\hspace*{1em}4af79a844471d0f35ddf9a03ec5e096fdee383fd91898491ab0703541593b5fe\par
-\noindent levels\_replay\_sample.log\par
-\nopagebreak\hspace*{1em}5d9568d72f39405ef434bcf5a851114d46e06c51569fb79dcd1c785db2db7f49\par
+\noindent levels\_replay\_sample\_drx.py {\normalfont\scriptsize(replay of $16$ boxes)}\par
+\nopagebreak\hspace*{1em}ed53ad95b67a60e5afb71c6c14bbcae5e3b459cdd2be2af0bcf9838081ed7a46\par
+\noindent levels\_replay\_sample\_drx.log\par
+\nopagebreak\hspace*{1em}a6034ca058bf72dab6414280f34ac0337e30985195e7f5b73e29bfb1512d37f2\par
+\noindent drx\_replay\_test.py {\normalfont\scriptsize(replay of $8$ boxes before the run)}\par
+\nopagebreak\hspace*{1em}ef955ed49c9d1fc8bbf780ba9077db9a8c2ece1e5ceda2c2bc1636d7c64eb1f1\par
+\noindent drx\_replay\_test.log\par
+\nopagebreak\hspace*{1em}e8afb363fde18f9929e65359fbee123c690e02664bd3ed14ee62bb592948de1b\par
 \nopagebreak\vspace{1pt}\noindent\rule{0.78\linewidth}{0.8pt}\par
 \endgroup
 \medskip

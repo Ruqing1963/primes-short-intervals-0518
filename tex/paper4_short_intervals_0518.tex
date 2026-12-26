@@ -41,7 +41,7 @@ a role reversal after five sieving primes}
 \url{https://doi.org/10.5281/zenodo.25266794}.}
 \subjclass[2020]{Primary 11N05; Secondary 11N35, 11N36, 11M06, 65G30}
 \keywords{Primes in short intervals, Harman's sieve, role reversal, stopping operator, computer-assisted proof, directed rounding}
-\date{December 15, 2026; revised December 22, 2026}
+\date{December 15, 2026; revised December 26, 2026}
 
 \begin{document}
 
@@ -1082,11 +1082,12 @@ divide $[x-x^{\theta'},x]$ into intervals $[x'-x'^{\,\theta+\eps_0},x']$, as in 
 \subsection{The program}\label{ss:program}
 The floating-point program \file{bhp_gm_p3_v2_dumpf.cpp} is the floating-point program of \Pone{} with the two
 branches added (options \file{use_mid=1}, \file{use_dec=1}). The sum is evaluated by the program
-\file{bhp_gm_p3_v2_drm.cpp}. It is generated in three steps: the script \file{make_v2_dr_cpp.py} generates the
+\file{bhp_gm_p3_v2_drx.cpp}. It is generated in four steps: the script \file{make_v2_dr_cpp.py} generates the
 directed program \file{bhp_gm_p3_v2_dr.cpp} from the floating-point program; the script
-\file{make_v2_drl_cpp.py} replaces in it the computation of the levels; and the script \file{make_v2_drm_cpp.py}
-enlarges the range passed to the level function and adds the ledger of the levels (Section~\ref{ss:levels}).
-The last two scripts change nothing else. The script \file{make_v2_dr_cpp.py} first
+\file{make_v2_drl_cpp.py} replaces in it the computation of the levels; the script \file{make_v2_drm_cpp.py}
+enlarges the range passed to the level function and adds the ledger of the levels; and the script
+\file{make_v2_drx_cpp.py} adds the exact decision of the condition $|M|\le\half$ (Section~\ref{ss:levels}).
+The last three scripts change nothing else. The script \file{make_v2_dr_cpp.py} first
 applies, unchanged, the list of replacements by which the certificate program of \Pone{} was generated from its
 floating-point program (\Pone{}, Section~6.4: the enclosure of $u\,\omega(u)$, the measures of cells rounded up and
 the certified measures rounded down, the main terms and deductions of the stopping operator, the ranges of the
@@ -1111,7 +1112,7 @@ with at most $2$, $10$ of $\al_5$, $64$ of $\al_6$, $32$ of $|q|$, $16$ of $|q|$
 $(|q'|,|q''|)$ in Dec, and $4$ slices of $\al_1$).
 
 \begin{table}[ht]
-\caption{Operations on values performed in rounding to nearest, by function of \file{bhp_gm_p3_v2_drm.cpp}
+\caption{Operations on values performed in rounding to nearest, by function of \file{bhp_gm_p3_v2_drx.cpp}
 (products of non-negative upper bounds and sums of non-negative terms).}\label{tab:path}
 \centering\footnotesize
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.40\textwidth}r@{}}
@@ -1239,23 +1240,27 @@ accepts; no floating-point operation is added or changed. Hence, if no grouping 
 of \file{bhp_gm_p3_v2_drx.cpp} is identical, bit for bit, to that of \file{bhp_gm_p3_v2_drm.cpp}. The program counts
 the rejected groupings box by box and writes the count into the ledger of the levels. The exact comparison was
 tested against rational arithmetic on $39\,728$ ranges with an end within three units in the last place of $\half$
-($14\,730$ of them above it), without a difference; and on $8$ final boxes of the run described below, three of
+($14\,730$ of them above it), without a difference; and on $8$ final boxes of the run of
+\file{bhp_gm_p3_v2_drm.cpp}, three of
 them with $\al_1^{+}=\half$ exactly (there are $106$ such boxes among those carried by $\mathrm{dec}(Q)$), a replay
 of \file{bhp_gm_p3_v2_drx.cpp} rejects no grouping and reproduces the stopping bound, the decomposition bound, the
 number of cells and the number and the digest of the $9.7\times10^{6}$ levels of the record
 (\file{gate_v2/drx_replay_test.py}).
 
-\smallskip\noindent\fbox{\parbox{0.97\linewidth}{\small\textbf{Revision in progress (December 22, 2026).} The
-sum of Section~\ref{ss:num-params} is the record of the run of \file{bhp_gm_p3_v2_drm.cpp}. Whether that run used
-a grouping whose exact upper end of $|M|$ exceeds $\half$ is decided by repeating the whole computation with
-\file{bhp_gm_p3_v2_drx.cpp} (about $43$ hours). If that run rejects no grouping, its records coincide with those
-reported here and Theorem~\ref{thm:0518} stands as stated; otherwise the boxes concerned change and the numbers of
-this paper will be replaced by those of the new run. Until then the bound $0.99168$ is proved only under the
-assumption that no such grouping occurred.}}
+These were tests on samples. Whether a grouping with an exact upper end of $|M|$ above $\half$ occurs anywhere
+in the domain was decided by repeating the whole computation with \file{bhp_gm_p3_v2_drx.cpp}; this run is the
+computation reported in this paper (see the end of this section). \emph{It rejects no grouping:} the ledger has no
+line of rejections for any of the $37\,332$ boxes of the three passes, and the counter printed by the program is
+$0$. Accordingly its records are those of the run of \file{bhp_gm_p3_v2_drm.cpp}: the records of the boxes in the
+two checkpoint files are the same $37\,332$ lines (they are written in the order in which the threads finish), the
+two tables of the final partition are identical byte for byte, and so are the $37\,332$ lines of the two ledgers
+(numbers of levels, digests, smallest levels); this comparison is made by the script of the checks of the final
+partition (items (H) and (R) of \file{verify_final_0.5180_drx.log}). The earlier run had therefore used no grouping in which $|M|$ could
+exceed $\half$, and no number of this paper has changed with the new run except the running time.
 
 \emph{The ledger of the levels.} The levels are too many to be stored (a box of the initial grid produces between
 $3\times10^{5}$ and $3\times10^{6}$ of them). Following a suggestion of the referee, the program
-\file{bhp_gm_p3_v2_drm.cpp} enters every level, at the place where it is produced, into a digest of the current box:
+(from \file{bhp_gm_p3_v2_drm.cpp} on) enters every level, at the place where it is produced, into a digest of the current box:
 the function concerned, the grouping, the end points of the variables of the cell, the computed range of $|M|$ and
 the level. For every box of every pass it writes the number of levels, the digest and the smallest level to a file
 (option \file{levels=}), before the record of the box. A second mode (\file{lvreplay=}, \file{lvtrace=}) evaluates any
@@ -1269,17 +1274,20 @@ reproduces the digest of a run with three threads and all $4.9\times10^{6}$ leve
 tests were made before the run; for the run itself see the end of this section).
 
 
-{\sloppy\emph{The computation.} The sum of Section~\ref{ss:num-params} was computed with \file{bhp_gm_p3_v2_drm.cpp}. (The
-previous run, with \file{bhp_gm_p3_v2_drl.cpp}, had given the upward-rounded sum $0.991672386359$ on the same
-$29\,064$ boxes; the present one gives $0.991670819442$. That run, in which levels exceeded the admissible
-bound in at least five cells, is superseded; its files are kept as a record.) The ledger of the present
+{\sloppy\emph{The computation.} The sum of Section~\ref{ss:num-params} was computed with \file{bhp_gm_p3_v2_drx.cpp}. (Two
+earlier runs are kept as records. The run with \file{bhp_gm_p3_v2_drl.cpp} had given the upward-rounded sum
+$0.991672386359$ on the same $29\,064$ boxes; in it levels exceeded the admissible bound in at least five cells,
+and it is superseded. The run with \file{bhp_gm_p3_v2_drm.cpp} gave the records of the present run, as described
+above, with the sum $0.991670819442$; it is superseded only in that its program did not decide $|M|\le\half$
+exactly.) The ledger of the present
 run has a line for each of the $37\,332$ records of boxes, with the same end points; $1.134\times10^{11}$ levels
 were produced, and the smallest of them is $w-8.3\times10^{-15}$. A sample of $16$ final boxes was replayed with a
-trace (script \file{levels_replay_sample.py}): the four boxes in which the referee had traced levels above the
+trace (script \file{levels_replay_sample_drx.py}): the four boxes in which the referee had traced levels above the
 bound in the previous run, among them the box of the cell above, and $12$ boxes drawn with a fixed seed among those
 carried by $\mathrm{dec}(Q)$. For each of them the replay on one thread reproduces $\mathrm{stop}(Q)$,
-$\mathrm{dec}(Q)$, the number of cells and the digest of the run, and all $3.48\times10^{7}$ levels of the sample
-pass the exact test. For the other boxes the levels rest on the argument given above for the level function and on
+$\mathrm{dec}(Q)$, the number of cells and the digest of the run, rejects no grouping by the exact test of
+$|M|\le\half$, and all $3.48\times10^{7}$ levels of the sample pass the exact test of the levels (in the sample the
+computed upper end of $|M|$ differs from the exact one by at most $1.95\times10^{-16}$). For the other boxes the levels rest on the argument given above for the level function and on
 the test of that function, not on a replay; any box can be replayed in the same way.\par}
 
 \input{paper4_numerics_0518}

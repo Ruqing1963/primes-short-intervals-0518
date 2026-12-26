@@ -1,0 +1,98 @@
+levels_replay_sample_drx.py  2026-12-25T16:01:42  run L2_0.5180_mid1_dec1_drx: 37332 records, 29064 final boxes, ledger 37332 boxes; sample: 16 boxes
+box 0: level 1 index 5121 (row 5289 of the previous final table), [0.26418749999999996, 0.26659374999999996] x [0.14330250000000005, 0.14518500000000004], 954259 levels in the ledger; replay 26 s, exit 0
+      box (1, 5121): 954259 levels, digest e768ef15732ed115: ok
+    trace lvs_trace.tmp: 1 boxes, 954259 levels (site 1: 899586, site 2: 383, site 3: 29700, site 4: 24590), levels above the exact infimum or otherwise wrong: 0; 95 s
+      smallest slack inf nu - level: 1.970e-16; largest |computed - exact| upper end of |M|: 1.665e-16
+    RESULT: all checks passed
+    groupings rejected by the exact test |M| <= 1/2: replay 0, ledger of the run 0: ok
+box 1: level 1 index 7579 (row 6610 of the previous final table), [0.32915625, 0.3315625] x [0.09247500000000003, 0.09435750000000004], 142770 levels in the ledger; replay 2 s, exit 0
+      box (1, 7579): 142770 levels, digest 048b9d706357941b: ok
+    trace lvs_trace.tmp: 1 boxes, 142770 levels (site 1: 128993, site 2: 48, site 4: 13729), levels above the exact infimum or otherwise wrong: 0; 13 s
+      smallest slack inf nu - level: 1.970e-16; largest |computed - exact| upper end of |M|: 1.249e-16
+    RESULT: all checks passed
+    groupings rejected by the exact test |M| <= 1/2: replay 0, ledger of the run 0: ok
+box 2: level 1 index 6330 (row 5975 of the previous final table), [0.29306249999999995, 0.29546874999999995] x [0.14142000000000005, 0.14330250000000005], 1009661 levels in the ledger; replay 34 s, exit 0
+      box (1, 6330): 1009661 levels, digest 5ff504f83f52a178: ok
+    trace lvs_trace.tmp: 1 boxes, 1009661 levels (site 1: 790785, site 2: 531, site 3: 163771, site 4: 54574), levels above the exact infimum or otherwise wrong: 0; 101 s
+      smallest slack inf nu - level: 1.970e-16; largest |computed - exact| upper end of |M|: 1.665e-16
+    RESULT: all checks passed
+    groupings rejected by the exact test |M| <= 1/2: replay 0, ledger of the run 0: ok
+box 3: level 1 index 5733 (row 5642 of the previous final table), [0.28103125, 0.2834375] x [0.14330250000000005, 0.14518500000000004], 1036411 levels in the ledger; replay 30 s, exit 0
+      box (1, 5733): 1036411 levels, digest 17f15895902f7c57: ok
+    trace lvs_trace.tmp: 1 boxes, 1036411 levels (site 1: 917734, site 2: 520, site 3: 86870, site 4: 31287), levels above the exact infimum or otherwise wrong: 0; 95 s
+      smallest slack inf nu - level: 1.970e-16; largest |computed - exact| upper end of |M|: 1.665e-16
+    RESULT: all checks passed
+    groupings rejected by the exact test |M| <= 1/2: replay 0, ledger of the run 0: ok
+box 4: level 1 index 1027 (random), [0.14146875, 0.143875] x [0.06988500000000003, 0.07176750000000004], 4736232 levels in the ledger; replay 65 s, exit 0
+      box (1, 1027): 4736232 levels, digest dc82783019024ea5: ok
+    trace lvs_trace.tmp: 1 boxes, 4736232 levels (site 1: 4736232), levels above the exact infimum or otherwise wrong: 0; 422 s
+      smallest slack inf nu - level: 1.970e-16; largest |computed - exact| upper end of |M|: 8.327e-17
+    RESULT: all checks passed
+    groupings rejected by the exact test |M| <= 1/2: replay 0, ledger of the run 0: ok
+box 5: level 2 index 14868 (random), [0.4085625, 0.409765625] x [0.13765500000000003, 0.13859625000000003], 2050652 levels in the ledger; replay 63 s, exit 0
+      box (2, 14868): 2050652 levels, digest 1093243a2aed10a8: ok
+    trace lvs_trace.tmp: 1 boxes, 2050652 levels (site 1: 399704, site 2: 3391, site 3: 622654, site 4: 1024903), levels above the exact infimum or otherwise wrong: 0; 203 s
+      smallest slack inf nu - level: 1.970e-16; largest |computed - exact| upper end of |M|: 1.388e-16
+    RESULT: all checks passed
+    groupings rejected by the exact test |M| <= 1/2: replay 0, ledger of the run 0: ok
+box 6: level 1 index 1814 (random), [0.17515625, 0.1775625] x [0.05482500000000003, 0.056707500000000036], 418663 levels in the ledger; replay 5 s, exit 0
+      box (1, 1814): 418663 levels, digest a23477ea3a0a29f0: ok
+    trace lvs_trace.tmp: 1 boxes, 418663 levels (site 1: 418663), levels above the exact infimum or otherwise wrong: 0; 33 s
+      smallest slack inf nu - level: 1.970e-16; largest |computed - exact| upper end of |M|: 9.021e-17
+    RESULT: all checks passed
+    groupings rejected by the exact test |M| <= 1/2: replay 0, ledger of the run 0: ok
+box 7: level 2 index 14992 (random), [0.41096875, 0.41217187499999997] x [0.16589250000000005, 0.16683375000000006], 3172777 levels in the ledger; replay 86 s, exit 0
+      box (2, 14992): 3172777 levels, digest af3880b5d2cab436: ok
+    trace lvs_trace.tmp: 1 boxes, 3172777 levels (site 1: 212047, site 2: 4960, site 3: 929980, site 4: 2025790), levels above the exact infimum or otherwise wrong: 0; 326 s
+      smallest slack inf nu - level: 1.970e-16; largest |computed - exact| upper end of |M|: 1.110e-16
+    RESULT: all checks passed
+    groupings rejected by the exact test |M| <= 1/2: replay 0, ledger of the run 0: ok
+box 8: level 2 index 6068 (random), [0.296671875, 0.297875] x [0.20919000000000004, 0.21013125000000005], 1820707 levels in the ledger; replay 118 s, exit 0
+      box (2, 6068): 1820707 levels, digest 09cba4a0af8b191a: ok
+    trace lvs_trace.tmp: 1 boxes, 1820707 levels (site 1: 465484, site 2: 2214, site 3: 1024122, site 4: 328887), levels above the exact infimum or otherwise wrong: 0; 292 s
+      smallest slack inf nu - level: 1.970e-16; largest |computed - exact| upper end of |M|: 1.943e-16
+    RESULT: all checks passed
+    groupings rejected by the exact test |M| <= 1/2: replay 0, ledger of the run 0: ok
+box 9: level 2 index 10651 (random), [0.35321874999999997, 0.354421875] x [0.20730750000000003, 0.20824875000000004], 1839400 levels in the ledger; replay 93 s, exit 0
+      box (2, 10651): 1839400 levels, digest 948992c15f9ec08f: ok
+    trace lvs_trace.tmp: 1 boxes, 1839400 levels (site 1: 222193, site 2: 3534, site 3: 1099428, site 4: 514245), levels above the exact infimum or otherwise wrong: 0; 314 s
+      smallest slack inf nu - level: 1.970e-16; largest |computed - exact| upper end of |M|: 1.665e-16
+    RESULT: all checks passed
+    groupings rejected by the exact test |M| <= 1/2: replay 0, ledger of the run 0: ok
+box 10: level 1 index 1667 (random), [0.163125, 0.16553125000000002] x [0.15459750000000005, 0.15648000000000004], 2976297 levels in the ledger; replay 83 s, exit 0
+      box (1, 1667): 2976297 levels, digest 08c6084cba5b00df: ok
+    trace lvs_trace.tmp: 1 boxes, 2976297 levels (site 1: 2976297), levels above the exact infimum or otherwise wrong: 0; 412 s
+      smallest slack inf nu - level: 1.970e-16; largest |computed - exact| upper end of |M|: 1.110e-16
+    RESULT: all checks passed
+    groupings rejected by the exact test |M| <= 1/2: replay 0, ledger of the run 0: ok
+box 11: level 1 index 11095 (random), [0.43503125, 0.4374375] x [0.07929750000000003, 0.08118000000000003], 230459 levels in the ledger; replay 5 s, exit 0
+      box (1, 11095): 230459 levels, digest 7c7796f5c973a07e: ok
+    trace lvs_trace.tmp: 1 boxes, 230459 levels (site 1: 117416, site 2: 196, site 3: 21847, site 4: 91000), levels above the exact infimum or otherwise wrong: 0; 35 s
+      smallest slack inf nu - level: 1.970e-16; largest |computed - exact| upper end of |M|: 8.327e-17
+    RESULT: all checks passed
+    groupings rejected by the exact test |M| <= 1/2: replay 0, ledger of the run 0: ok
+box 12: level 1 index 11249 (random), [0.43984375, 0.44225] x [0.10377000000000003, 0.10565250000000004], 3138321 levels in the ledger; replay 98 s, exit 0
+      box (1, 11249): 3138321 levels, digest 65f75409388182b5: ok
+    trace lvs_trace.tmp: 1 boxes, 3138321 levels (site 1: 405989, site 2: 1994, site 3: 1697581, site 4: 1032757), levels above the exact infimum or otherwise wrong: 0; 543 s
+      smallest slack inf nu - level: 1.970e-16; largest |computed - exact| upper end of |M|: 8.327e-17
+    RESULT: all checks passed
+    groupings rejected by the exact test |M| <= 1/2: replay 0, ledger of the run 0: ok
+box 13: level 1 index 4203 (random), [0.24253125, 0.2449375] x [0.17718750000000005, 0.17907000000000003], 864996 levels in the ledger; replay 33 s, exit 0
+      box (1, 4203): 864996 levels, digest 3d3e261951b15c44: ok
+    trace lvs_trace.tmp: 1 boxes, 864996 levels (site 1: 827217, site 2: 176, site 3: 30305, site 4: 7298), levels above the exact infimum or otherwise wrong: 0; 122 s
+      smallest slack inf nu - level: 1.970e-16; largest |computed - exact| upper end of |M|: 1.110e-16
+    RESULT: all checks passed
+    groupings rejected by the exact test |M| <= 1/2: replay 0, ledger of the run 0: ok
+box 14: level 2 index 17795 (random), [0.45187499999999997, 0.453078125] x [0.13012500000000005, 0.13106625000000005], 4909774 levels in the ledger; replay 178 s, exit 0
+      box (2, 17795): 4909774 levels, digest adfdd3017d1993aa: ok
+    trace lvs_trace.tmp: 1 boxes, 4909774 levels (site 1: 302022, site 2: 4389, site 3: 2153782, site 4: 2449581), levels above the exact infimum or otherwise wrong: 0; 859 s
+      smallest slack inf nu - level: 1.970e-16; largest |computed - exact| upper end of |M|: 1.388e-16
+    RESULT: all checks passed
+    groupings rejected by the exact test |M| <= 1/2: replay 0, ledger of the run 0: ok
+box 15: level 1 index 1273 (random), [0.15109375, 0.1535] x [0.10377000000000003, 0.10565250000000004], 5507806 levels in the ledger; replay 123 s, exit 0
+      box (1, 1273): 5507806 levels, digest a485e0cb4b19db99: ok
+    trace lvs_trace.tmp: 1 boxes, 5507806 levels (site 1: 5507806), levels above the exact infimum or otherwise wrong: 0; 759 s
+      smallest slack inf nu - level: 1.970e-16; largest |computed - exact| upper end of |M|: 1.110e-16
+    RESULT: all checks passed
+    groupings rejected by the exact test |M| <= 1/2: replay 0, ledger of the run 0: ok
+SUMMARY: 16 boxes, 34809185 levels; all checks passed

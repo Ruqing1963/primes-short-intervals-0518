@@ -67,6 +67,8 @@ if os.environ.get("XCHK_RUN") == "drl": TAG, NAME = "L2_0.5180_mid1_dec1_drl", "
 # the level is computed).  The reference below still computes its levels in ordinary floating point (nu_inf): this script is no
 # test of the levels, which are verified in exact arithmetic by levels_pad_check.py and levels_ledger_check.py.
 if os.environ.get("XCHK_RUN") == "drm": TAG, NAME = "L2_0.5180_mid1_dec1_drm", "bhp_gm_p3_v2_drm"
+# 2026-12-24 (third referee report): XCHK_RUN=drx checks the run of the program of make_v2_drx_cpp.py (|M| <= 1/2 decided exactly).
+if os.environ.get("XCHK_RUN") == "drx": TAG, NAME = "L2_0.5180_mid1_dec1_drx", "bhp_gm_p3_v2_drx"
 XTOP = int(os.environ.get("XCHK_TOP", "0"))
 ARGS = "0.51800 mt=6 tol=5e-6 prune=0 propc=1 gm=1 propd=1 gmd=1 hd=0.0025 dref=2 eps0=1e-5 ceps=4 p12=1 p12up=0 maxlev=2 maxref=5000 use_mid=1 use_multiblock=0 loadD=D_0.5180_dr.bin use_dec=1 dec_no_d0_n1=1 dec_fixed_level=1".split()
 SEED = 20261214
@@ -1027,7 +1029,7 @@ def main():
     procs = int(os.environ.get("XCHK_WORKERS") or (sys.argv[1] if len(sys.argv) > 1 else 12))
     t0 = time.time(); L = []; ok = True
     pilot = sys.argv[2] if len(sys.argv) > 2 else ""          # development aid: indices of the sample to run
-    logf = os.path.join(HERE, "crosscheck_inner_v2" + ("_drl" if NAME.endswith("_drl") else "_drm" if NAME.endswith("_drm") else "") + ("_top%d" % XTOP if XTOP else "") + ("_pilot" if pilot else "")
+    logf = os.path.join(HERE, "crosscheck_inner_v2" + ("_drl" if NAME.endswith("_drl") else "_drm" if NAME.endswith("_drm") else "_drx" if NAME.endswith("_drx") else "") + ("_top%d" % XTOP if XTOP else "") + ("_pilot" if pilot else "")
                         + os.environ.get("XCHK_LOGTAG", "") + ".log")
     if os.path.exists(logf): sys.exit("log %s exists; set XCHK_LOGTAG to write a new one" % logf)
     livef = logf[:-4] + "_mid_live.txt"                       # out-of-tolerance Mid cells, written as the cells are finished
@@ -1134,7 +1136,7 @@ def main():
         # 2026-12-22: for the run drm the program's level may be LOWER than the level of this reference (which is computed in
         # ordinary floating point from the double nearest to theta, for the computed range) by up to 2 * LV_PAD + 2 (theta^ - theta_-) + rounding < 9e-15: the range of |M| is
         # enlarged by LV_PAD = 4e-15 at each end before the level is computed (make_v2_drm_cpp.py).  One-sided allowance.
-        lvshift = 9e-15 if NAME.endswith("_drm") else 0.0
+        lvshift = 9e-15 if NAME.endswith(("_drm", "_drx")) else 0.0
         tile = (leaves[0]["x"] <= v1 * (1 + 1e-13) and leaves[0]["x"] >= v1 * (1 - 1e-13) - lvshift
                 and abs(leaves[-1]["y"] / top3 - 1) < 1e-13 and all(p["y"] == q["x"] for p, q in zip(leaves, leaves[1:])))
         if abs(leaves[0]["x"] / v1 - 1) >= 1e-13:

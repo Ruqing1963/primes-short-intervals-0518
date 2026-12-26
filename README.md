@@ -1,5 +1,20 @@
 # Primes in short intervals below the exponent 13/25
 
+> **2026-12-26: the computation has been repeated with the exact test of |M| ≤ 1/2** (third referee report, point 3).
+> Program `bhp_gm_p3_v2_drx.cpp`, run `gate_v2/run_v2_L2_0.5180_drx.ps1`, 14 threads, 2026-12-23 19:56 →
+> 2026-12-25 15:59 (158 543 s), not interrupted; last line `TOTAL loss <= 0.99168    (< 1: PASS)`.
+> **The exact test rejected no grouping** (no line `X` in the ledger for any of the 37 332 boxes; counter of the
+> program 0). Hence the records are those of the preceding run (`bhp_gm_p3_v2_drm`): the checkpoint records are the
+> same 37 332 lines, the final tables `.dumpf` are byte-identical, the ledger lines are the same
+> (`gate_v2/verify_final_0.5180_drx.log`, items (H) and (R)). No number of the paper has changed except the running
+> time. Checks after the run, all without failure: `levels_ledger_check.py ledger` (`gate_v2/levels_ledger_check_drx.log`),
+> `verify_final_0.5180_drx.py`, `levels_replay_sample_drx.py` (16 boxes, 34 809 185 levels, no rejection in the
+> replays), `crosscheck_inner_v2.py` with `XCHK_RUN=drx`, `XCHK_TOP=13` (`crosscheck_inner_v2_drx_top13.log`; this
+> is the first complete run of the cross-check with the one-sided allowance of 9·10⁻¹⁵ described below, and it ends
+> with `RESULT: all checks passed`), `audit_mid_dec_budget.py bhp_gm_p3_v2_drx`. The boxed note "Revision in
+> progress" of Section 6.3 of the paper has been replaced by the outcome (33 pages; copies before this step:
+> `tex/*.before_drx_20261226.*`). The notes below are kept as the history of the revision.
+
 > **Revision in progress, 2026-12-22 (third referee report, `Primes-0518-review-v3.zip`).** Text (32 pages; copies
 > before this step: `tex/*.before_round3_20261222.tex`): (1) the statement (P) on cross-conditions now requires
 > explicitly that the free block has size at least a fixed positive number, with the lower bound given at each place
@@ -9,8 +24,7 @@
 > Theorem 1.1 holds for every θ in its range (at θ = 0.518 one has ν(a) ≤ a throughout, checked in exact arithmetic);
 > (3) the condition |M| ≤ 1/2 of a grouping, which the programs so far tested on a sum formed in rounding to nearest,
 > is decided exactly by the new program `bhp_gm_p3_v2_drx.cpp` (`make_v2_drx_cpp.py`; integer arithmetic with the unit
-> 2⁻⁷²). **The computation has to be repeated with it** (`gate_v2/run_v2_L2_0.5180_drx.ps1`, about 43 hours; **not started**: it waits until the
-> certificate of the 13/25 paper, on which this paper rests, has been recomputed). Text of 2026-12-23: the description
+> 2⁻⁷²). **The computation has to be repeated with it** (`gate_v2/run_v2_L2_0.5180_drx.ps1`, about 43 hours; done on 2026-12-23/25, see the note above). Text of 2026-12-23: the description
 > of the removal of cross-conditions and Lemma 2.1 (twisted sums) follow the rewritten proof of Proposition 2.19 of the
 > 13/25 paper (complete dyadic ranges, no restriction of a variable to a subinterval); terms with cofactor 1 refer to
 > its Lemma 2.23. If the new run rejects no grouping, its records are identical to those of the
@@ -82,25 +96,27 @@ verified by the author.
 
 ## What the computation is, and what it is not
 
-The bound 0.99168 is produced by the **directed program** `bhp_gm_p3_v2_drm.cpp` (the directed program
-`bhp_gm_p3_v2_dr.cpp` with the sieving levels rounded down for the exact θ = 259/500 and for the enlarged range of |M|; paper, Section 6.3). As in Paper 1, it rounds
+The bound 0.99168 is produced by the **directed program** `bhp_gm_p3_v2_drx.cpp` (the directed program
+`bhp_gm_p3_v2_dr.cpp` with the sieving levels rounded down for the exact θ = 259/500 and for the enlarged range of |M|, and with the condition |M| ≤ 1/2 of a grouping decided in exact integer arithmetic; paper, Section 6.3). As in Paper 1, it rounds
 **outwards at the leaves of the loss** (round-to-nearest plus one-ulp outward steps, `ia_core.h`; FE_UPWARD is not
 used) and accumulates the total with upward rounding; the **tests of admissibility** are evaluated in
 round-to-nearest and protected by the margin 4ε₀ = 4·10⁻⁵, which exceeds their error budget (≤ 2.1·10⁻¹¹) by a
 factor 1.9·10⁶. It is not an evaluation in interval arithmetic throughout.
 
 Checked independently of the program (paper, Section 6.5):
-- the partition, the weights W(Q) and the total, **exactly** (`gate_v2/verify_final_0.5180_drm.py`);
+- the partition, the weights W(Q) and the total, **exactly** (`gate_v2/verify_final_0.5180_drx.py`);
 - the bound stop(Q) of all 2521 stop-carried boxes, by a second implementation (relative difference within
   [−1.4·10⁻⁸, +7.3·10⁻¹⁰]);
 - the decomposition bound dec(Q), including Mid and Dec, **cell by cell on a sample of 37 boxes** (24 drawn at
   random, and the 13 of largest contribution outside them) by a second implementation
-  (`gate_v2/crosscheck_inner_v2.py`; on every box the program is not below the reference). **The run on the present
-  computation (`crosscheck_inner_v2_drm_top13.log`) ends with `RESULT: FAILURES` because of one check:** in one box the
+  (`gate_v2/crosscheck_inner_v2.py`; on every box the program is not below the reference). **The run on the records of the
+  preceding program (`crosscheck_inner_v2_drm_top13.log`; the same records as the present computation) ends with
+  `RESULT: FAILURES` because of one check:** in one box the
   first cell of α₃ begins 8.4·10⁻¹⁵ below the level computed by the reference (relative 1.2·10⁻¹³, tolerance 10⁻¹³);
   this is the enlargement of the range of |M|, which the reference does not make. The check was then given a one-sided
-  allowance of 9·10⁻¹⁵ and repeated for that box without failure (`..._drm_top13_pilot_box5.log`). All other checks of
-  that run pass. **On the previous computation this comparison passed only on its third run.** The first two runs
+  allowance of 9·10⁻¹⁵ and repeated for that box without failure (`..._drm_top13_pilot_box5.log`). With this allowance,
+  added after the fact, the run on the present computation (`crosscheck_inner_v2_drx_top13.log`) ends with
+  `RESULT: all checks passed`. **On the previous computation this comparison passed only on its third run.** The first two runs
   (`crosscheck_inner_v2_drl_top13.log`, `..._v2.log`, both kept) end with
   `RESULT: FAILURES`: 20 small cells of Mid, all in one box, missed the tolerances fixed beforehand. On all 20 the
   program is above the reference (on 19 the reference is exactly 0 and the program gives about 1.2·10⁻⁹). A
@@ -122,10 +138,10 @@ contributed by dec(Q)), and the table of Proposition D (computed by one program;
 
 | | |
 |---|---|
-| program | `bhp_gm_p3_v2_drm.cpp` (generated by `make_v2_drm_cpp.py` from `bhp_gm_p3_v2_drl.cpp`, which `make_v2_drl_cpp.py` generates from `bhp_gm_p3_v2_dr.cpp`, which `make_v2_dr_cpp.py` generates from `bhp_gm_p3_v2_dumpf.cpp`), includes `ia_core.h` |
-| run | `gate_v2/run_v2_L2_0.5180_drm.ps1`, 14 threads, 2026-12-20 01:06 → 2026-12-21 19:41 (153 284 s), not interrupted |
+| program | `bhp_gm_p3_v2_drx.cpp` (generated by `make_v2_drx_cpp.py` from `bhp_gm_p3_v2_drm.cpp`, which `make_v2_drm_cpp.py` generates from `bhp_gm_p3_v2_drl.cpp`, which `make_v2_drl_cpp.py` generates from `bhp_gm_p3_v2_dr.cpp`, which `make_v2_dr_cpp.py` generates from `bhp_gm_p3_v2_dumpf.cpp`), includes `ia_core.h` |
+| run | `gate_v2/run_v2_L2_0.5180_drx.ps1`, 14 threads, 2026-12-23 19:56 → 2026-12-25 15:59 (158 543 s), not interrupted; the exact test rejected no grouping |
 | Proposition D table | `gate_v2/D_0.5180_dr.bin` (202³ cells, identical to the floating-point table `D_0.5180.bin`) |
-| outputs | `gate_v2/L2_0.5180_mid1_dec1_drm.{out,err}` (summary), `.dumpf` (final partition, 29 064 boxes), `.ckpt` (bit-exact records of all boxes of all levels), `.levels` (ledger of the levels), `.dump`, `.dumpx` |
+| outputs | `gate_v2/L2_0.5180_mid1_dec1_drx.{out,err}` (summary), `.dumpf` (final partition, 29 064 boxes), `.ckpt` (bit-exact records of all boxes of all levels), `.levels` (ledger of the levels), `.dump`, `.dumpx` |
 | result | upward-rounded sum 0.991670819442, × (1 + 10⁻⁹) = 0.991670820434; last line `TOTAL loss <= 0.99168    (< 1: PASS)` |
 
 The earlier run of `bhp_gm_p3_v2_dr.cpp`, whose levels were computed in round-to-nearest from the double nearest to
@@ -154,17 +170,18 @@ because their digests are printed in the paper. The paper itself uses the final 
 python make_v2_dr_cpp.py        # writes bhp_gm_p3_v2_dr.cpp and compiles it
 python make_v2_drl_cpp.py       # writes bhp_gm_p3_v2_drl.cpp (levels rounded down) and compiles it
 python make_v2_drm_cpp.py --build   # writes bhp_gm_p3_v2_drm.cpp (range of |M| enlarged, ledger of the levels) and compiles it
+python make_v2_drx_cpp.py --build   # writes bhp_gm_p3_v2_drx.cpp (|M| <= 1/2 decided exactly) and compiles it
 ```
 
 Compile line (written into the generated source): `g++ -O3 -std=c++17 -fopenmp -ffp-contract=off -frounding-math
--fsignaling-nans bhp_gm_p3_v2_drm.cpp -o bhp_gm_p3_v2_drm.exe` (never `-ffast-math`; x86-64, SSE2). `ia_core.h` must be
+-fsignaling-nans bhp_gm_p3_v2_drx.cpp -o bhp_gm_p3_v2_drx.exe` (never `-ffast-math`; x86-64, SSE2). `ia_core.h` must be
 in the same directory. The executables are not in the repository; the digests of those used are recorded in
-`gate_v2/verify_final_0.5180_drm.log` and `gate_v2/verify_0.5180.log`.
+`gate_v2/verify_final_0.5180_drx.log` and `gate_v2/verify_0.5180.log`.
 
-## Run (about 43 h on 14 threads)
+## Run (about 44 h on 14 threads)
 
 ```
-powershell -ExecutionPolicy Bypass -File gate_v2/run_v2_L2_0.5180_drm.ps1
+powershell -ExecutionPolicy Bypass -File gate_v2/run_v2_L2_0.5180_drx.ps1
 ```
 
 Arguments passed to the program:
@@ -172,7 +189,7 @@ Arguments passed to the program:
 ```
 0.51800 mt=6 tol=5e-6 threads=14 prune=0 propc=1 gm=1 propd=1 gmd=1 hd=0.0025 dref=2 eps0=1e-5 ceps=4 p12=1 p12up=0
   maxlev=2 maxref=5000 use_mid=1 use_multiblock=0 loadD=D_0.5180_dr.bin use_dec=1 dec_no_d0_n1=1 dec_fixed_level=1
-  dump=... dumpx=... dumpf=... ckpt=...
+  dump=... dumpx=... dumpf=... ckpt=... levels=...
 ```
 
 The script first builds the Proposition D table if it is absent; run it again to resume after an interruption
@@ -184,26 +201,30 @@ compare a reproduction field by field, not by digest.
 
 ```
 cd gate_v2
-python verify_final_0.5180_drm.py 4     # ~5 min: partition, weights, exact total, stop-carried boxes -> verify_final_0.5180_drm.log
-set "XCHK_RUN=drm"
+python ..\levels_ledger_check.py ledger L2_0.5180_mid1_dec1_drx.levels L2_0.5180_mid1_dec1_drx.ckpt 0.518   # seconds: every box has its ledger line
+python verify_final_0.5180_drx.py 4     # ~5 min: partition, weights, exact total, stop-carried boxes, rejections of the exact test,
+                                        #   records against the run drm -> verify_final_0.5180_drx.log
+python levels_replay_sample_drx.py 12   # ~3 h, one thread: 16 boxes replayed, every level checked exactly -> levels_replay_sample_drx.log
+set "XCHK_RUN=drx"
 set "XCHK_TOP=13"
 set "XCHK_LOGTAG=_v4"
-rem (cmd.exe; one command per line, quoted, so that no value ends with a space.  PowerShell: $env:XCHK_RUN='drm'; $env:XCHK_TOP='13'; $env:XCHK_LOGTAG='_v4')
+rem (cmd.exe; one command per line, quoted, so that no value ends with a space.  PowerShell: $env:XCHK_RUN='drx'; $env:XCHK_TOP='13'; $env:XCHK_LOGTAG='_v4')
 python crosscheck_inner_v2.py 13        # ~3 h: dec(Q) cell by cell on 37 boxes = 24 drawn with a fixed seed + the 13 of largest contribution (builds a copy of the program with g++)
-                                        #   -> crosscheck_inner_v2_drm_top13_v4.log (an existing log is never overwritten)
-python audit_mid_dec_budget.py bhp_gm_p3_v2_drm   # < 5 s: comparisons of Mid, Dec and the levels, error budget -> audit_mid_dec_budget_drm.txt
+                                        #   -> crosscheck_inner_v2_drx_top13_v4.log (an existing log is never overwritten)
+python audit_mid_dec_budget.py bhp_gm_p3_v2_drx   # < 5 s: comparisons of Mid, Dec and the levels, error budget -> audit_mid_dec_budget_drx.txt
 python levels_check.py 24               # the levels of bhp_gm_p3_v2_drl against the exact infimum for GIVEN intervals (paper, Section 6.3);
                                         #   24 random boxes + 2 named ones = the 26 boxes of the paper (the default is 40 + 2)
 cd ..
 python levels_pad_check.py 0.518        # < 1 min: the levels for the EXACT range of |M| (second referee report) -> levels_pad_check_0.518.log
 ```
 
-The first two end with `RESULT: all checks passed`, the third with `RESULT: inventory of the new comparisons complete, every rule used` (exit code 0 in each case). Tests made before the main run (Paper 1 regression bit
+The first four end with `RESULT: all checks passed` (the replay with `SUMMARY: ... all checks passed`), the audit with `RESULT: inventory of the new comparisons complete, every rule used` (exit code 0 in each case). Tests made before the main run (Paper 1 regression bit
 for bit on 145 boxes, thread determinism) are in `gate_v2/dr_tests/` (`DR_TESTS_REPORT.txt`, `PPS_REPORT.txt`).
 
 ## Figures
 
 ```
+set "FIG_RUN=drx"
 python make_figures_0518.py     # < 1 min, single thread; needs numpy and matplotlib
 ```
 
@@ -223,19 +244,21 @@ are printed in the last table of the paper.
 | `tex/paper4_short_intervals_0518.{tex,pdf}`, `tex/paper4_numerics_0518.tex`, `tex/fig*.pdf` | the paper and its figures |
 | `make_figures_0518.py` | draws the figures from the records of the run |
 | `make_v2_dr_cpp.py` | generator of the directed program |
-| `make_v2_drm_cpp.py`, `bhp_gm_p3_v2_drm.cpp`, `ia_core.h` | the directed program of the computation (levels rounded down for the enlarged range of M; ledger of the levels) |
-| `make_v2_drl_cpp.py`, `bhp_gm_p3_v2_drl.cpp` | the program of the previous computation (input of `make_v2_drm_cpp.py`) |
-| `levels_pad_check.py`, `levels_ledger_check.py`, `gate_v2/levels_replay_sample.py`, `.log` | exact checks of the levels |
+| `make_v2_drx_cpp.py`, `bhp_gm_p3_v2_drx.cpp`, `ia_core.h` | the directed program of the computation (as the next one, with |M| ≤ 1/2 decided exactly) |
+| `make_v2_drm_cpp.py`, `bhp_gm_p3_v2_drm.cpp` | the program of the preceding run (levels rounded down for the enlarged range of M; ledger of the levels; input of `make_v2_drx_cpp.py`) |
+| `make_v2_drl_cpp.py`, `bhp_gm_p3_v2_drl.cpp` | the program of the run before that (input of `make_v2_drm_cpp.py`) |
+| `levels_pad_check.py`, `levels_ledger_check.py`, `gate_v2/levels_replay_sample_drx.py`, `.log` (and `levels_replay_sample.py`, `.log` for the run drm), `gate_v2/drx_replay_test.py`, `.log` | exact checks of the levels and of the exact test |
 | `bhp_gm_p3_v2_dr.cpp` | the directed program before the change of the levels (input of `make_v2_drl_cpp.py`) |
 | `bhp_gm_p3_v2_dumpf.cpp` | floating-point program with Mid and Dec (input of the generator) |
 | `bhp_gm_p3_v2.cpp` | floating-point program of the first 0.518 run (`gate_v2/L2_0.5180_mid1_dec1_safe.*`) |
 | `gate_v2/D_0.5180_dr.bin`, `gate_v2/D_0.5180.bin` | Proposition D tables (directed / floating point; identical cell by cell) |
-| `gate_v2/L2_0.5180_mid1_dec1_drm.*` | the run on which the theorem rests |
-| `gate_v2/L2_0.5180_mid1_dec1_drl.*` | the previous run (superseded; record only) |
+| `gate_v2/L2_0.5180_mid1_dec1_drx.*` | the run on which the theorem rests |
+| `gate_v2/L2_0.5180_mid1_dec1_drm.*` | the preceding run (same records; program without the exact test of |M| ≤ 1/2) |
+| `gate_v2/L2_0.5180_mid1_dec1_drl.*` | the run before that (superseded; record only) |
 | `gate_v2/L2_0.5180_mid1_dec1_dr.*` | the superseded run of `bhp_gm_p3_v2_dr.cpp` |
 | `gate_v2/L2_0.5180_mid1_dec1_safe*.*` | the runs of the floating-point programs |
 | `gate_v2/verify_*.py`, `.log` | independent checks of the runs |
-| `gate_v2/crosscheck_inner_v2.py`, `crosscheck_inner_v2_drm_top13*.log`, `crosscheck_inner_v2_drl_top13*.log` | second implementation of dec(Q) on 37 boxes: the run on the computation and the run on the box of its one failed check; three runs on the previous computation (see above) |
+| `gate_v2/crosscheck_inner_v2.py`, `crosscheck_inner_v2_drx_top13.log`, `crosscheck_inner_v2_drm_top13*.log`, `crosscheck_inner_v2_drl_top13*.log` | second implementation of dec(Q) on 37 boxes: the run on the computation; the run on the records of the preceding program and the run on the box of its one failed check; three runs on the drl computation (see above) |
 | `gate_v2/levels_check.py`, `.log` | the levels against the exact infimum |
-| `gate_v2/audit_mid_dec_budget.py`, `audit_mid_dec_budget_drm.txt` | inventory of comparisons and error budget |
+| `gate_v2/audit_mid_dec_budget.py`, `audit_mid_dec_budget_drx.txt` | inventory of comparisons and error budget |
 | `gate_v2/dr_tests/` | pre-run tests: scripts, box lists, outputs and reports (the Proposition D table at 0.52 built by the test is not included) |
