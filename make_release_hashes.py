@@ -64,6 +64,9 @@ FILES = [
     "gate_v2/verify_final_0.5180_drx.py", "gate_v2/verify_final_0.5180_drx.log",
     "gate_v2/crosscheck_inner_v2_drx_top13.log", "gate_v2/xcheck_inner_v2_bhp_gm_p3_v2_drx.cpp", "gate_v2/audit_mid_dec_budget_drx.txt",
     "gate_v2/levels_replay_sample_drx.py", "gate_v2/levels_replay_sample_drx.log",
+    # full trace of the levels of one box (row 5642 of the drl table = level 1, index 5733), asked for in the third referee report
+    "gate_v2/trace_row5642_README.txt", "gate_v2/trace_row5642_L1_5733_drx.txt.gz", "gate_v2/trace_row5642.replay.txt",
+    "gate_v2/trace_row5642.replay.out", "gate_v2/trace_row5642.check.log",
     # the files of Paper 1 which the scripts use (pinned copies)
     "deps_p1/LICENSE", "deps_p1/README.md", "deps_p1/bhp_gm_fast_v5s_ia.cpp", "deps_p1/check_certificate.py", "deps_p1/ia_core.h", "deps_p1/make_v5s_ia_cpp.py", "deps_p1/stop_independent.py",
     "make_figures_0518.py", "tex/fig1_decision_tree_mid_dec.pdf", "tex/fig2_partition_0518.pdf", "tex/fig3_mid_share_levels.pdf",

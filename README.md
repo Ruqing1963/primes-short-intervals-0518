@@ -13,7 +13,7 @@
 > is the first complete run of the cross-check with the one-sided allowance of 9·10⁻¹⁵ described below, and it ends
 > with `RESULT: all checks passed`), `audit_mid_dec_budget.py bhp_gm_p3_v2_drx`. The boxed note "Revision in
 > progress" of Section 6.3 of the paper has been replaced by the outcome (33 pages; copies before this step:
-> `tex/*.before_drx_20261226.*`). Text added the same day: Section 6.3 says why the two levels of the cross-hyperplane rule need no exact test (|M| ≤ 1/2 is there the cross-condition α₁ + α₃ ≶ 1/2 itself), and the list of lower bounds for the free block in Section 2.2 names this rule. The notes below are kept as the history of the revision.
+> `tex/*.before_drx_20261226.*`). Text added the same day: Section 6.3 says why the two levels of the cross-hyperplane rule need no exact test (|M| ≤ 1/2 is there the cross-condition α₁ + α₃ ≶ 1/2 itself), and the list of lower bounds for the free block in Section 2.2 names this rule. Also added: `gate_v2/trace_row5642_L1_5733_drx.txt.gz` (8.8 MB), the complete trace of the 1 036 411 levels of the box which was row 5642 of the earlier final table (level 1, index 5733), written by a replay of the executable of the computation on one thread; the referee of the third round asked for it in order to locate the first point at which a build with another compiler departs from the record. Format, command and digests: `gate_v2/trace_row5642_README.txt`. The notes below are kept as the history of the revision.
 
 > **Revision in progress, 2026-12-22 (third referee report, `Primes-0518-review-v3.zip`).** Text (32 pages; copies
 > before this step: `tex/*.before_round3_20261222.tex`): (1) the statement (P) on cross-conditions now requires
@@ -260,5 +260,6 @@ are printed in the last table of the paper.
 | `gate_v2/verify_*.py`, `.log` | independent checks of the runs |
 | `gate_v2/crosscheck_inner_v2.py`, `crosscheck_inner_v2_drx_top13.log`, `crosscheck_inner_v2_drm_top13*.log`, `crosscheck_inner_v2_drl_top13*.log` | second implementation of dec(Q) on 37 boxes: the run on the computation; the run on the records of the preceding program and the run on the box of its one failed check; three runs on the drl computation (see above) |
 | `gate_v2/levels_check.py`, `.log` | the levels against the exact infimum |
+| `gate_v2/trace_row5642_README.txt`, `trace_row5642_L1_5733_drx.txt.gz`, `trace_row5642.replay.*`, `trace_row5642.check.log` | complete trace of the levels of one box, for comparison with other builds |
 | `gate_v2/audit_mid_dec_budget.py`, `audit_mid_dec_budget_drx.txt` | inventory of comparisons and error budget |
 | `gate_v2/dr_tests/` | pre-run tests: scripts, box lists, outputs and reports (the Proposition D table at 0.52 built by the test is not included) |

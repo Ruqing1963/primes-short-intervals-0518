@@ -1,0 +1,4 @@
+﻿  box (1, 5733): 1036411 levels, digest 17f15895902f7c57: ok
+trace trace_row5642_L1_5733_drx.txt: 1 boxes, 1036411 levels (site 1: 917734, site 2: 520, site 3: 86870, site 4: 31287), levels above the exact infimum or otherwise wrong: 0; 66 s
+  smallest slack inf nu - level: 1.970e-16; largest |computed - exact| upper end of |M|: 1.665e-16
+RESULT: all checks passed
