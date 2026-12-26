@@ -326,6 +326,11 @@ $R\ge\half w_{-}$; in Step~3 it is $k'$, of size $R-|q'|\ge|q'|\ge w_{-}$, after
 removed in Step~2; in Step~4 it is $k''$, of size $R-|q'|-|q''|\ge|q''|\ge w_{-}$, after the terms with $k''=1$ have
 been removed at the beginning of that step. These two removals are made \emph{before} (P) is applied to the
 conditions $2|q'|\le R$ and $2|q''|\le R-|q'|$.
+\item \emph{Cross-hyperplane rule} (\Pone{}, Proposition~5.4; first row with $\al_3$ of Table~\ref{tab:faces}). The
+condition $\al_1+\al_3\lessgtr\half$ divides a cell of $\al_3$ into two parts. On the part $\al_1+\al_3\le\half$ the
+term is a term of the forward expansion, with the cofactor as free block, $R=1-s_3\ge\al_3\ge w_{-}$; on the other
+part it is a reversed term, with the free block $m$ of size $\al_1>\al_3\ge w_{-}$. These are the bounds of the first
+and of the third item; no new case arises.
 \end{itemize}
 
 \emph{Groupings and the removal of conditions.} When a cross-condition is removed by the Perron integral, the sums
@@ -1235,7 +1240,12 @@ multiple of $2^{-72}$ (this holds for every double of absolute value at least $2
 $w_{-}$), so the upper end of the range of $|M|$, a sum of at most $8$ such numbers with integer coefficients and of
 the constant $1$, is formed without error in integer arithmetic with the unit $2^{-72}$ and compared with $\half$.
 A grouping is kept only if the exact upper end is at most $\half$; an end point which is not on the grid would
-reject it. The test follows the test of the previous program and can only reject groupings which that program
+reject it. (The two levels of the cross-hyperplane rule of \Pone{}, Proposition~5.4, need no such test. There a cell
+of $\al_3$ is divided along the hyperplane $\al_1+\al_3=\half$; on one side $M=p_1p_3$ and on the other $M$ is the
+complementary block, of size $1-\al_1-\al_3$, so that $|M|\le\half$ is the condition which defines the side, a
+cross-condition of Table~\ref{tab:faces}, and not a comparison made in floating point. The program passes the range
+with the constant upper end $\half$ to the level function, which returns the level $w^{\rm fp}_--8.1\times10^{-15}$
+of the preceding paragraph.) The test follows the test of the previous program and can only reject groupings which that program
 accepts; no floating-point operation is added or changed. Hence, if no grouping is rejected, every record of a run
 of \file{bhp_gm_p3_v2_drx.cpp} is identical, bit for bit, to that of \file{bhp_gm_p3_v2_drm.cpp}. The program counts
 the rejected groupings box by box and writes the count into the ledger of the levels. The exact comparison was

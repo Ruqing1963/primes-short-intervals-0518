@@ -13,7 +13,7 @@
 > is the first complete run of the cross-check with the one-sided allowance of 9·10⁻¹⁵ described below, and it ends
 > with `RESULT: all checks passed`), `audit_mid_dec_budget.py bhp_gm_p3_v2_drx`. The boxed note "Revision in
 > progress" of Section 6.3 of the paper has been replaced by the outcome (33 pages; copies before this step:
-> `tex/*.before_drx_20261226.*`). The notes below are kept as the history of the revision.
+> `tex/*.before_drx_20261226.*`). Text added the same day: Section 6.3 says why the two levels of the cross-hyperplane rule need no exact test (|M| ≤ 1/2 is there the cross-condition α₁ + α₃ ≶ 1/2 itself), and the list of lower bounds for the free block in Section 2.2 names this rule. The notes below are kept as the history of the revision.
 
 > **Revision in progress, 2026-12-22 (third referee report, `Primes-0518-review-v3.zip`).** Text (32 pages; copies
 > before this step: `tex/*.before_round3_20261222.tex`): (1) the statement (P) on cross-conditions now requires
