@@ -8,7 +8,7 @@
 > same 37 332 lines, the final tables `.dumpf` are byte-identical, the ledger lines are the same
 > (`gate_v2/verify_final_0.5180_drx.log`, items (H) and (R)). No number of the paper has changed except the running
 > time. Checks after the run, all without failure: `levels_ledger_check.py ledger` (`gate_v2/levels_ledger_check_drx.log`),
-> `verify_final_0.5180_drx.py`, `levels_replay_sample_drx.py` (16 boxes, 34 809 185 levels, no rejection in the
+> `verify_final_0.5180_drx.py`, `levels_replay_sample_drx.py` (16 boxes, 34 809 185 levels; and, as a fixed regression case added on 2026-12-26, row 6411 of the final table, the box of the failed tiling check, 212 184 levels; no rejection in the
 > replays), `crosscheck_inner_v2.py` with `XCHK_RUN=drx`, `XCHK_TOP=13` (`crosscheck_inner_v2_drx_top13.log`; this
 > is the first complete run of the cross-check with the one-sided allowance of 9·10⁻¹⁵ described below, and it ends
 > with `RESULT: all checks passed`), `audit_mid_dec_budget.py bhp_gm_p3_v2_drx`. The boxed note "Revision in

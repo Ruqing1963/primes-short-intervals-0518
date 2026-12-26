@@ -7,6 +7,8 @@ run changed and one more check: the number of groupings which the exact test |M|
 Sample: the four boxes in which the referee of the second round traced levels above the admissible bound in the
 previous run (rows 5289, 6610, 5975, 5642 of L2_0.5180_mid1_dec1_drl.dumpf, counted from 1; located in the new run
 by their end points), and NRAND final boxes carried by dec(Q), drawn with a fixed seed.
+Then the fixed regression cases FIXED_ROWS (rows of the final table of this run).  Boxes may also be named on the
+command line as level:index after NRAND; then only these are replayed.
 For each box: the replay must reproduce stop, dec and the number of cells of the checkpoint and the digest of the
 ledger of the run; then every level of the trace is checked in exact rational arithmetic.  The trace (about 300 bytes
 per level) is deleted after the check.  One thread.
@@ -21,6 +23,9 @@ TAG = "L2_0.5180_mid1_dec1_drx"
 ARGS = ("0.51800 mt=6 tol=5e-6 prune=0 propc=1 gm=1 propd=1 gmd=1 hd=0.0025 dref=2 eps0=1e-5 ceps=4 p12=1 p12up=0 maxlev=2 maxref=5000 "
         "use_mid=1 use_multiblock=0 loadD=D_0.5180_dr.bin use_dec=1 dec_no_d0_n1=1 dec_fixed_level=1 threads=1").split()
 REFEREE_ROWS = (5289, 6610, 5975, 5642)
+# Fixed regression case (third referee report, end of Section 4): row 6411 of the final table of this run (level 1, index 7116),
+# the box of the failed tiling check of crosscheck_inner_v2 on the run drm; its levels are checked against the exact bound.
+FIXED_ROWS = (6411,)
 LOG = os.path.join(HERE, "levels_replay_sample_drx.log")
 
 
@@ -47,6 +52,9 @@ def main():
     cand = [key_of(t) for t in final]
     cand = [k for k in cand if k is not None and float.fromhex(ck[k][9]) < float.fromhex(ck[k][8]) and k not in [s[0] for s in sel]]
     for k in rnd.sample(cand, nrand): sel.append((k, "random"))
+    for r in FIXED_ROWS:                    # appended after the draw, so that the random sample does not depend on them
+        k = key_of(final[r - 1])
+        if k not in [q[0] for q in sel]: sel.append((k, "row %d of the final table of this run (fixed regression case)" % r))
     if len(sys.argv) > 2:      # explicit boxes "level:index" (fixed regression cases) instead of the sample
         sel = [((int(a.split(":")[0]), int(a.split(":")[1])), "named on the command line") for a in sys.argv[2:]]
     xled = {}

@@ -96,3 +96,11 @@ box 15: level 1 index 1273 (random), [0.15109375, 0.1535] x [0.10377000000000003
     RESULT: all checks passed
     groupings rejected by the exact test |M| <= 1/2: replay 0, ledger of the run 0: ok
 SUMMARY: 16 boxes, 34809185 levels; all checks passed
+levels_replay_sample_drx.py  2026-12-26T14:19:30  run L2_0.5180_mid1_dec1_drx: 37332 records, 29064 final boxes, ledger 37332 boxes; sample: 1 boxes
+box 0: level 1 index 7116 (named on the command line), [0.3123125, 0.31471875] x [0.16589250000000005, 0.16777500000000004], 212184 levels in the ledger; replay 5 s, exit 0
+      box (1, 7116): 212184 levels, digest ccbfaad18e77f52c: ok
+    trace lvs_trace.tmp: 1 boxes, 212184 levels (site 1: 173471, site 2: 142, site 3: 23154, site 4: 15417), levels above the exact infimum or otherwise wrong: 0; 14 s
+      smallest slack inf nu - level: 1.970e-16; largest |computed - exact| upper end of |M|: 1.388e-16
+    RESULT: all checks passed
+    groupings rejected by the exact test |M| <= 1/2: replay 0, ledger of the run 0: ok
+SUMMARY: 1 boxes, 212184 levels; all checks passed

@@ -217,7 +217,8 @@ properties are involved here, and they are now tested separately: that the cells
 program actually uses, which is what the check above compares with a second implementation; and that this level
 does not exceed the exact admissible bound, which the reference cannot decide. For the second, the box in question
 (row $6411$ of the final table; $M=p_1p_2$, exact upper end $0.48249375\ldots$, bound $2(\theta-\al^{+})=0.0710125\ldots$)
-has been replayed with \file{levels_replay_sample.py} (on the records of \file{bhp_gm_p3_v2_drm.cpp}): all its $212\,184$ levels pass the exact test of
+is a fixed case of \file{levels_replay_sample_drx.py}, in addition to the $16$ boxes of Section~\ref{ss:levels}; in
+its replay on the present computation no grouping is rejected by the exact test of $|M|\le\half$ and all its $212\,184$ levels pass the exact test of
 Section~\ref{ss:levels}, the first of them $8.4\times10^{-15}$ below the bound.
 \item \emph{Mid.} On the $623\,616$ cells of $\al_5$ of value at least $10^{-4}$ on which the program computed the
 reversed five-fold term completely, the two values differ, in relative terms, by between $-8.3\times10^{-7}$ and
@@ -413,9 +414,9 @@ list is the file \texttt{SHA256SUMS.txt} of the archive (\url{https://doi.org/10
 \noindent levels\_ledger\_check.py {\normalfont\scriptsize(exact check of the ledger and of traces)}\par
 \nopagebreak\hspace*{1em}bc16122be81024e34f36bf0d19463b9fc060d6749f5929c78882bfbf89c26e2f\par
 \noindent levels\_replay\_sample\_drx.py {\normalfont\scriptsize(replay of $16$ boxes)}\par
-\nopagebreak\hspace*{1em}ed53ad95b67a60e5afb71c6c14bbcae5e3b459cdd2be2af0bcf9838081ed7a46\par
+\nopagebreak\hspace*{1em}3e6e381ba758bd554ae2bc29d4c7626146ca1c95e1ccad8fece7edcdaef56d72\par
 \noindent levels\_replay\_sample\_drx.log\par
-\nopagebreak\hspace*{1em}a6034ca058bf72dab6414280f34ac0337e30985195e7f5b73e29bfb1512d37f2\par
+\nopagebreak\hspace*{1em}a12c5e3e1a614312fbe880c8471c9b6a6397bcae0b92c6bb74cd6bca5d2f8a28\par
 \noindent drx\_replay\_test.py {\normalfont\scriptsize(replay of $8$ boxes before the run)}\par
 \nopagebreak\hspace*{1em}ef955ed49c9d1fc8bbf780ba9077db9a8c2ece1e5ceda2c2bc1636d7c64eb1f1\par
 \noindent drx\_replay\_test.log\par
