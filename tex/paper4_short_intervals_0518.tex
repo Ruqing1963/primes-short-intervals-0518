@@ -256,8 +256,9 @@ $\Gamma(\theta)$ are
 \]
 and the third is at least $w$ as soon as $(8g+1)w\ge1$. Hence $w<\Gamma(\theta)\le2w$ for every $\theta>\half$, the
 maximum over $g$ being attained because the minimum of the three terms tends to $w$ as $g\to\infty$. Moreover
-$\nu(\al)\ge w$: by the minimality of $h=h(\al)$ we have $\al\le\half-(h-1)w$, which is
-$2(\theta-\al)/(2h-1)\ge w$.
+$\nu(\al)\ge w$: by the minimality of the integer $H=H(\al)$ of \Pone{}, (2.11), we have $\al\le\half-(H-1)w$,
+which is $2(\theta-\al)/(2H-1)\ge w$. (This integer, the least positive integer with $\al\ge\half-Hw$, is called $h$
+in \cite{BHP} and in \Pone{}. We write $H$, because in this paper $h$ is a cofactor.)
 
 The thresholds $\tfrac{11}{21}$ and $\tfrac{13}{25}$ enter \cite{BHP} only in the proofs of its Lemmas~16
 and~17 (\Pone{}, Appendix~B.9). These lemmas concern the region $\al_2>\beta_0$; they are used neither in \Pone{}
@@ -271,8 +272,9 @@ of the conditions $D_0$, $D_1$, $D_2$ of \Pone{}, Lemma~2.12, or $D_3$ of \Pone{
 condition at every point), \emph{with a fixed margin}: there is a number $\eta_1>0$, independent of the point and
 of $x$, such that the inequalities of $D_0$, $D_1$, $D_2$ hold with their right sides diminished by $\eta_1$, and
 such that in the case $D_3$ the hypotheses of Proposition~D hold, with fixed constants $c$, $\delta$, at every
-triple of sizes within $\eta_1$ of a triple $(\mu,\beta,\gamma)$, $\al\le\mu\le\al^{*}(\al)+\eps$, of \Pone{},
-Lemma~2.13. The conditions $0\le\al\le\half$ carry no margin.
+triple of non-negative sizes within $\eta_1$ of a triple $(\mu,\beta,\gamma)$, $\al\le\mu\le\al^{*}(\al)+\eps$, of
+\Pone{}, Lemma~2.13 (the size $0$ of a group without blocks is not varied: such a group is empty in every sum which
+occurs). The conditions $0\le\al\le\half$ carry no margin.
 
 \emph{The size of a group is the sum of the sizes of its blocks at one and the same point of $\Omega$.} The sizes
 of the blocks are affine functions on $\Omega$ (a cofactor has size $1$ minus the sum of the other sizes), hence so
@@ -289,9 +291,21 @@ $\al^{*}$ replaced by its supremum over the range of $\al$
 (Section~\ref{sec:comp}; in the case $D_3$ every cell of the table of Proposition~D which meets the box of the
 triples $(\mu,\beta,\gamma)$, $\inf\al\le\mu\le\sup\al^{*}+4\eps_0$, enlarged by $10^{-6}$ in every direction, must
 be accepted). This certifies the conditions at every point of the cell, hence of $\Omega$. The
-condition $\al\le\half$ is thus required of the supremum over the cell of the affine form of $M$, and the margin
-is $\eta_1=10^{-6}$ (the tests of $D_0$--$D_2$ are tightened by $4\eps_0$ and contain at most $2\eps\le2\eps_0$,
-and the error budget of the tests is $2.1\times10^{-11}$, Section~\ref{ss:num-verification}\,(iv)). Then, the
+condition $\al\le\half$ is thus required of the supremum over the cell of the affine form of $M$. This describes
+an ordinary cell. In the one special branch, the cross-hyperplane rule (\Pone{}, Proposition~5.4), a cell of
+$\al_3$ is cut by the hyperplane $\al_1+\al_3=\half$, the two parts have different groups $M$ ($p_1p_3$ on one
+side, the complementary block on the other), and $\Omega$ is one \emph{part}: there $\al\le\half$ is the condition
+which defines the part, it does not hold on the whole cell, and the level is a lower bound for $\nu$ on the range
+of $\al$ over the part, whose upper end is $\half$ (Section~\ref{ss:levels}). The margin is
+\[
+  \eta_1=5\times10^{-7}.
+\]
+For $D_0$--$D_2$ the tests are tightened by $4\eps_0$ and contain at most $2\eps\le2\eps_0$, which leaves
+$2\eps_0$. For $D_3$ the enlargement of the program is $10^{-6}$; it is added in floating point and followed by a
+division by the mesh of the table and a rounding down to the index of a cell, and we claim only half of it as the
+neighbourhood of the statement, the other half being kept for these operations (the error budget of the tests is
+$2.1\times10^{-11}$, Section~\ref{ss:num-verification}\,(iv)). The analytical neighbourhood $\eta_1$ and the
+enlargement $10^{-6}$ of the program are thus two different numbers. Then, the
 conditions which define $\Omega$ being removed by (P) below,
 for every $\nu'\le\nu:=\inf_{\Omega}\nu(\al)$,
 \begin{equation}\label{eq:asy}
@@ -396,48 +410,140 @@ Heath-Brown's identity is applied in the case $D_0$ is a prime variable over a c
 \emph{(2) A witness in $\Omega$.} In each remaining product $P=\prod_i[N_i,2N_i)$ fix a point which satisfies all
 the conditions, and let $\omega_P\in\Omega$ be its vector of sizes. The sum over $P$ without the conditions is a sum
 of \Pone{}, Lemma~2.12 or~2.13, whose polynomials $M$, $N_1$, $N_2$ are products of polynomials over dyadic
-ranges. As in \cite{BHP}, the size of such a polynomial is defined through the lower ends of its ranges:
-$\al_P=\sum_{i\in M}\log N_i/\cL$, and likewise $\beta_P$, $\gamma_P$. Since $N_i\le n_i<2N_i$ at the witness,
+ranges. We do not attach a size to such a polynomial by a convention about the ends of its ranges. (In
+\cite[Lemma~12]{BHP} the normalisation is $2M=x^{\al}$, by the upper end, and the proof then works with the
+integers themselves: the conditions of summation of the sums $c_k(j)$, $c_k''(j)$ of \cite[p.~544]{BHP} are
+conditions on $mp_1\cdots p_j$. The previous version of this paper defined the size by the lower ends of the ranges
+and attributed this convention to \cite{BHP}; that was not accurate, and a size defined by one end is not a bound
+for the integers on both sides.) Instead, for a point of $P$ let $a=\sum_{i\in M}|n_i|$ be the size of the integer
+$\prod_{i\in M}n_i$ itself, and let $b=\al(\omega_P)$ be its value at the witness. Since $n_i$ and the $i$th
+coordinate of the witness both lie in $[N_i,2N_i)$,
 \begin{equation}\label{eq:witness}
-  \al(\omega_P)-\eta\le\al_P\le\al(\omega_P),\qquad \eta=r_0\log2/\cL,
+  |a-b|<\eta\quad\text{at every point of }P,\qquad \eta=r_0\log2/\cL,
 \end{equation}
-and the same holds for $\beta_P$, $\gamma_P$; the size of the free block on $P$ differs from its size at
-$\omega_P$ by at most $2\eta$. What is known are the hypotheses at the one point $\omega_P$, and what is needed are
-the hypotheses of the lemma for the sum over $P$.
+and the same holds for the sizes of the integers of $N_1$ and $N_2$ and their values $\beta(\omega_P)$,
+$\gamma(\omega_P)$; the size of the free block at a point of $P$ differs from its size at $\omega_P$ by at most
+$2\eta$. What is known are the hypotheses at the one point $\omega_P$, and what is needed is what the proofs of the
+lemmas use at all points of $P$.
 
-\emph{(3) The hypotheses with a margin.} Let $h_P=h(\al(\omega_P))$ be the integer of \Pone{}, (2.11), at the
-witness. For a fixed integer $h$ the two functions whose maximum is $\al^{*}$ are affine in $\al$ with slopes
-$\pm1/(2h-1)$. Hence the inequalities of $D_0$, $D_1$, $D_2$, which hold at $\omega_P$ with the margin $\eta_1$,
-hold for $(\al_P,\beta_P,\gamma_P)$ and for $\al^{*}$ formed with $\al_P$ and $h_P$ as soon as $4\eta<\eta_1$. In
-the case $D_3$ the triples required for the sum over $P$ lie within $2\eta$ of triples required at $\omega_P$,
-where the hypotheses of Proposition~D are assumed on a neighbourhood of radius $\eta_1$; no continuity of these
-hypotheses in the sizes is used. The conditions of (II) carry the margin $4\eps_0$ and are treated in the same way,
-and the lower bound $\lambda_{*}$ of \eqref{eq:free} for the free block becomes $\lambda_{*}-2\eta\ge\half\lambda_{*}$.
+\emph{(3) The hypotheses with a margin.} Let $H=H(b)$ be the integer of (iii) at the witness, $s=2H-1$, and
+\[
+  \al^{*}_P=\al^{*}(b)=\max\Bigl(\frac{2H\kap-b}{s},\ \frac{2(H-1)\theta+b}{s}\Bigr).
+\]
+In (4) it is shown that the polynomials which take the place of $M$ in the proofs have sizes at most
+$\al^{*}_P+\eta$ at the points of $P$. The inequalities of $D_0$, $D_1$, $D_2$ are linear in
+$(\al^{*},\beta,\gamma)$; in each of them the coefficient of $\al^{*}$ is at most $2$ in absolute value, and the
+coefficients of $\beta$ and $\gamma$ add up to at most $\tfrac52$. Since they hold at $\omega_P$ with the margin
+$\eta_1$, they hold with $\al^{*}_P+\eta$ in place of $\al^{*}$ and with the sizes at any point of $P$ in place of
+$\beta$, $\gamma$, as soon as $5\eta<\eta_1$. In the case $D_3$ the triples required at a point of $P$, namely
+$(\mu,\beta,\gamma)$ with $a\le\mu\le\al^{*}_P+\eta+\eps$, are triples of non-negative sizes within $2\eta$ of
+triples required at $\omega_P$, where the hypotheses of Proposition~D are assumed on a neighbourhood of radius
+$\eta_1$; no continuity of these hypotheses in the sizes is used. The conditions of (II) carry the margin
+$4\eps_0$ and are treated in the same way, and the lower bound $\lambda_{*}$ of \eqref{eq:free} for the free block
+becomes $\lambda_{*}-2\eta\ge\half\lambda_{*}$.
 
 \emph{(4) The two hypotheses without a margin: $\al\le\half$ and the bound for the level.} At the witness,
-$\al(\omega_P)\le\half$, $\half-h_Pw\le\al(\omega_P)\le\half-(h_P-1)w$ and
-$\nu'\le\nu(\al(\omega_P))=\min\bigl(2(\theta-\al(\omega_P))/(2h_P-1),\Gamma(\theta)\bigr)$. By \eqref{eq:witness},
-\[
-  \al_P\le\half,\qquad \al_P\le\half-(h_P-1)w,\qquad
-  \nu'\le\min\Bigl(\frac{2(\theta-\al_P)}{2h_P-1},\Gamma(\theta)\Bigr),\qquad \al_P\ge\half-h_Pw-\eta,
-\]
-the first three exactly, because $\al_P\le\al(\omega_P)$ and $2(\theta-\al)/(2h_P-1)$ decreases in $\al$; only the
-last, the lower one of the two inequalities which define $h_P$, can fail, by at most $\eta$. The proofs of
-\cite[Lemmas~10--12]{BHP} are applied to the sum over $P$ with the integer $h_P$ of the witness, not with
-$h(\al_P)$, which may be $h_P+1$. By \Pone{}, \S B.4, these proofs are valid for every positive integer $h$ which
-satisfies the two inequalities defining it, and if the inequality $\al\ge\half-hw$ fails by $\eta\ge0$, the upper
-bound in (3.20) and the bound (3.22) of \cite{BHP} hold with $2\eta$ added on the right; with $\eta=O(1/\cL)$ this
-changes the lengths of the polynomials concerned by bounded factors, and $\al^{*}\le\half+\eps+2\eta<\theta-\eps$
-by \eqref{eq:eps1}. This is the sense in which, in the proof of \Pone{}, Proposition~2.19, the two hypotheses are
-said to hold up to $O(1/\cL)$. We note that the continuity of $\nu$ is not used and could not be: $\nu$ jumps at
-the points $\half-jw$ (for $\theta=0.518$, $\nu(0.464)=\tfrac{242}{3375}=0.0717\ldots$, while $\nu(a)\to0.036$ as
-$a$ increases to $0.464$), a level $\nu'$ admissible at a witness with $\al(\omega_P)=\half-jw$ may exceed
-$\nu(\al_P)$ by a fixed amount, and the product $P$ is nevertheless treated with the level $\nu'$, by means of the
-integer $h_P$.
+\begin{equation}\label{eq:atwitness}
+  b\le\half,\qquad \half-Hw\le b\le\half-(H-1)w,\qquad
+  \nu'\le\nu(b)=\min\Bigl(\frac{2(\theta-b)}{s},\Gamma(\theta)\Bigr).
+\end{equation}
+The two bounds for $b$ in the middle are equivalent to $(2H\kap-b)/s\le\half$ and $(2(H-1)\theta+b)/s\le\half$, so
+that $\al^{*}_P\le\half$ (compare \cite[(3.20)]{BHP}). At the other points of $P$ none of the inequalities
+\eqref{eq:atwitness} need hold with $a$ in place of $b$: $a$ may exceed $\half$, or lie below $\half-Hw$, by almost
+$\eta$, and $H(a)$ may differ from $H$. The proofs of \cite[Lemmas~10--12]{BHP} are therefore not applied with
+$\al=a$. These proofs use the hypotheses on $\al$ only through two conclusions, (3.17) (which is (3.25)) and (3.22)
+of \cite{BHP}, for the integers $mp_1\cdots p_k$ of the Buchstab iteration. We prove these two conclusions, with an
+error $O(\eta)$, from \eqref{eq:atwitness} and \eqref{eq:witness}, with the integer $H$ of the witness throughout.
 
-\emph{(5) Summation.} The error term for each $P$ is $O_A(y\cL^{-A})$ with a constant independent of $P$, and
-there are $O(\cL^{r_0})$ products. Hence \eqref{eq:asy} holds under the hypotheses of (I) as they are stated above,
-on $\Omega$.
+\emph{Claim.} Let $k\ge0$, let $t_1\ge\dots\ge t_k>0$ be the sizes of primes $p_1>\dots>p_k$ below $x^{\nu'}$, so
+that $t_i\le\nu'$, let $|a-b|\le\eta$ and, if $k>0$,
+\begin{equation}\label{eq:s4a}
+  a+t_1+\dots+t_{k-1}+\half t_k\le\kap
+\end{equation}
+(this is (3.15) of \cite{BHP}, a condition of summation). Put $\gamma_1=a+t_1+\dots+t_k$. Then
+\begin{equation}\label{eq:s4b}
+  \gamma_1\le\al^{*}_P+\eta .
+\end{equation}
+If moreover $0<t_{k+1}\le\nu'$, $t_{k+1}\le t_k$ in case $k>0$, and $\gamma_1+\half t_{k+1}>\kap$ (this is (3.21)
+of \cite{BHP}), then $\gamma_2=1-\gamma_1-t_{k+1}$ satisfies
+\begin{equation}\label{eq:s4c}
+  -w<\gamma_1-\gamma_2\le w+4\eta .
+\end{equation}
+
+\emph{Proof of the claim.} The lower bound in \eqref{eq:s4c} is
+$\gamma_1-\gamma_2=2\gamma_1+t_{k+1}-1>2\kap-1=-w$. Let $k\ge H$. Since $t_i\ge t_k$ for $i<k$, \eqref{eq:s4a}
+gives $a+(H-\half)t_k\le\kap$. With $a\ge b-\eta$, $b\ge\half-Hw$ and $\kap-\half=-\half w$ this is
+\[
+  \tfrac12s\,t_k\le\kap-b+\eta\le\tfrac12sw+\eta,\qquad\text{that is,}\qquad
+  t_k\le\frac{2(\kap-b+\eta)}{s}\le w+\frac{2\eta}{s}.
+\]
+Hence, by \eqref{eq:s4a} again,
+$\gamma_1\le\kap+\half t_k\le\kap+(\kap-b)/s+\eta/s=(2H\kap-b)/s+\eta/s\le\al^{*}_P+\eta$, and, as
+$t_{k+1}\le t_k$,
+\[
+  \gamma_1-\gamma_2=2\bigl(a+t_1+\dots+t_{k-1}+\tfrac12t_k\bigr)+t_k+t_{k+1}-1\le-w+2t_k\le w+\frac{4\eta}{s}.
+\]
+Let $k<H$. By the bound for the level at the witness, $t_i\le2(\theta-b)/s$ for every $i\le k+1$. Hence
+$\gamma_1\le b+\eta+2(H-1)(\theta-b)/s=(2(H-1)\theta+b)/s+\eta\le\al^{*}_P+\eta$, and, as $2k+1\le s$ and
+$b<\theta$,
+\[
+  \gamma_1-\gamma_2\le2(b+\eta)-1+(2k+1)\frac{2(\theta-b)}{s}\le2b+2\eta-1+2(\theta-b)=w+2\eta .
+\]
+This proves the claim. For $\eta=0$ these are the computations of \cite[pp.~542--543]{BHP}.
+
+\emph{The constant $4$.} The previous version of this paper had $2\eta$ in place of $4\eta$ in \eqref{eq:s4c}. It
+quoted \Pone{}, \S B.4, where it is said that if the inequality $\al\ge\half-hw$ fails by $\eta$, then (3.22) of
+\cite{BHP} holds with $2\eta$ added on the right. This is not correct, as the referee of that version showed by
+the following example. Let $H=1$, $b=\half-w$, $a=b-\eta$, and
+\[
+  t_1=w+\tfrac{15}{8}\eta,\qquad t_2=w+\tfrac32\eta ,
+\]
+with a level $\nu'\ge t_1$; such a level is admissible at $b$ for small $\eta$, because $\nu(b)=\Gamma(\theta)>w$.
+Then $a+\half t_1=\kap-\tfrac1{16}\eta\le\kap$ and $a+t_1+\half t_2=\kap+w+\tfrac{13}{8}\eta>\kap$, so that the
+hypotheses of the claim hold with $k=1$, and
+\[
+  \gamma_1-\gamma_2=2a+2t_1+t_2-1=w+\tfrac{13}{4}\eta>w+2\eta .
+\]
+In the case $k\ge H$ two consecutive primes each contribute $2\eta/s$, and the constant $4$ is attained: for
+$t_1=t_2=w+2\eta$ in the same example the difference is $w+4\eta$. (The upper bound in (3.20) does hold with the
+error stated in \Pone{}; this is \eqref{eq:s4b}.) The sentence of \Pone{}, \S B.4, and the reference to it in
+the proof of \Pone{}, Proposition~2.19, have to be corrected in the same way. The correction changes the constant
+of a term $O(1/\cL)$, and this has no further effect, for the reason which follows.
+
+\emph{How \eqref{eq:s4b} and \eqref{eq:s4c} are used.} In the proof of \cite[Lemma~12]{BHP} (in the case $D_3$:
+of \Pone{}, Lemma~2.13) the sums $c_k'(j)$ are treated with the polynomial of the integers $mp_1\cdots p_j$, whose
+condition of summation is \eqref{eq:s4a}; where \cite{BHP} have (3.25), its size is at most
+$\al^{*}_P+\eta\le\half+\eta$ by \eqref{eq:s4b}. Two things are required of this bound. It must be at most
+$\theta-\eps$ after the factor $x^{\eps}$ of \cite[Lemma~8]{BHP}, and $\half+\eps+\eta<\theta-\eps$ for large $x$ by
+\eqref{eq:eps1}. And the hypotheses on $\beta$, $\gamma$ must hold with this bound in place of $\al^{*}$, which is
+(3). The sums $c_k''(j)$ are treated with Lemma~9 of \cite{BHP} in the form of \Pone{}, Lemma~B.1. Its hypothesis
+on the two long polynomials, of sizes $\sigma_1$, $\sigma_2$, is $|\sigma_1-\sigma_2|\le w+\tfrac18\eps$ (compare
+\cite[(3.9)]{BHP}), and its hypothesis on the third, the polynomial of the prime $p_{j+1}<x^{\nu'}$, involves only
+$\nu'\le\Gamma(\theta)$. As in \cite[p.~545]{BHP}, the two long polynomials arise from $mp_1\cdots p_j$ and from
+the remaining variables, after the conditions of summation have been removed and the $O(\log\cL)$ variables
+restricted to dyadic ranges; so $\sigma_1$, $\sigma_2$ differ from the sizes $\gamma_1$, $\gamma_2$ at any point of
+these ranges by $O(\log\cL/\cL)$, and by \eqref{eq:s4c}
+\[
+  |\sigma_1-\sigma_2|\le w+4\eta+O\Bigl(\frac{\log\cL}{\cL}\Bigr)\le w+\tfrac18\eps\qquad\text{for }x\ge x_0(\eps).
+\]
+This is where the term $4\eta$ is absorbed: $\eps>0$ is fixed and $\eta=r_0\log2/\cL$ tends to $0$. The room
+$\tfrac18\eps$ is the one which \cite{BHP} provide in (3.9) for the passage to dyadic ranges, which their proof
+needs in any case, since (3.22) is a statement about the integers. (An excess which does not tend to $0$ could not
+be absorbed in this way, because $\eps$ has no positive lower bound; this is why the condition $|M|\le\half$ is
+decided exactly in the computation, Section~\ref{ss:levels}.)
+
+We note that the continuity of $\nu$ is not used and could not be: $\nu$ jumps at the points $\half-jw$ (for
+$\theta=0.518$, $\nu(0.464)=\tfrac{242}{3375}=0.0717\ldots$, while $\nu(a)\to0.036$ as $a$ increases to $0.464$). A
+level $\nu'$ admissible at a witness with $b=\half-jw$ may exceed $\nu(a)$ by a fixed amount at points of $P$ with
+$a<b$, and the product $P$ is nevertheless treated with the level $\nu'$, by means of the integer $H$ of the
+witness. The example above is of this kind. The script \file{gate_v2/step4_regression.py} keeps it as a fixed
+case: in rational arithmetic it verifies the example for several values of $\eta$, and the inequalities
+\eqref{eq:s4b}, \eqref{eq:s4c} on families of parameters at and next to the points $\half-jw$, among them the
+extremal ones. It is a check of the algebra above and of nothing else.
+
+\emph{(5) Summation.} For each $P$ the error term is $O_A(y\cL^{-A})$ for every $A$, with a constant independent of
+$P$, and there are $O(\cL^{r_0})$ products. Applying the bound with $A+r_0+1$ in place of $A$ and summing over $P$
+we obtain \eqref{eq:asy} under the hypotheses of (I) as they are stated above, on $\Omega$.
 
 \emph{The condition on the bounding box is not verified, and is not needed.} An earlier version of this paper
 formulated (I) on the bounding box of $\Omega$ in the coordinates of the block sizes and asserted that the
@@ -1194,10 +1300,13 @@ $(0.38,0.30,0.20,0.12)$, the second sieving prime of size $0.12$ and the first o
 identities of \Pone{}, Section~4.1, are identities between such sums over representations, and the loss is the
 density of the sum of their positive parts. (A family which only covers $\mathfrak D$ can be cut, in a fixed order of its
 boxes, into disjoint half-open pieces; each piece inherits the bounds of its box, and the sum does not increase.) Each treatment is admissible by \Pone{}, Sections~3--5, by Theorem~\ref{thm:mid} and by
-Theorem~\ref{thm:dec}. The conditions of (I), (II) and of Proposition~D contain $\eps$; since every test is
-tightened by $4\eps_0$, they hold for every $\eps\in(0,\eps_0]$ simultaneously (\Pone{}, Section~4.5), so that one
-and the same decomposition is valid for all $\eps\in(0,\eps_1]$, with the same loss, and with the margin $\eta_1$
-required in (I). Hence the decomposition has loss at
+Theorem~\ref{thm:dec}. Two ranges of $\eps$ have to be distinguished here. The conditions of (I), (II) and of
+Proposition~D contain $\eps$ as a parameter, and the tests of the computation are numerical statements about them:
+since every test is tightened by $4\eps_0$, the conditions hold for every $\eps\in(0,\eps_0]$ simultaneously
+(\Pone{}, Section~4.5), with the margin $\eta_1$ required in (I). The analytical inputs, of which these conditions
+are the hypotheses, have been established for $\eps\in(0,\eps_1]$ only (Section~\ref{ss:inputs}). Hence one and the
+same decomposition is valid for all $\eps\in(0,\eps_1]$, with the same loss; for $\theta=0.518$ the two ranges
+coincide. The decomposition therefore has loss at
 most $L_{2}(\theta)+\varsigma(\delta)$, and \Pone{}, Lemma~2.1, gives
 \[
   \liminf_{x\to\infty}\ \bigl(\pi(x)-\pi(x-y)\bigr)\frac{\cL}{y}\ \ge\ 1-L_{2}(\theta)-\varsigma(\delta)
@@ -1297,12 +1406,12 @@ A level is the lower end of the range of a Buchstab identity, and (I) requires i
 $\nu(\al)$ over the cell, $\al$ the size of the group $M$; the margin $4\eps_0$ of the tests does not protect it.
 In the program \file{bhp_gm_p3_v2_dr.cpp}, as in the certificate program of \Pone{}, the level of a grouping on a
 cell $\al\in[\al^-,\al^+]$ is computed in rounding to nearest from the double $\hat\theta$ nearest to $\theta$:
-$\min(2(\hat\theta-\al^{\pm})/(2h-1),\Gamma(\hat\theta))$, or $2\hat\theta-1$ when $h$ changes on the cell. For
+$\min(2(\hat\theta-\al^{\pm})/(2H-1),\Gamma(\hat\theta))$, or $2\hat\theta-1$ when $H$ changes on the cell. For
 $\theta=0.518$ we have $\hat\theta-\tfrac{259}{500}=1.6\times10^{-17}$, and the computed level can exceed the exact
 infimum. An example, due to the referee, is the box
 $[0.49759374999999995,0.498796875]\times[0.24213375000000004,0.24307500000000004]$ of the final partition of that
 program, where the outer level for the grouping $(p_1\mid p_2\mid\cdot)$ (of type $D_0$) was
-$2(\hat\theta-Y)=2(\tfrac{259}{500}-Y)+9/281474976710656000$, $Y$ the right end point; near the points where $h$
+$2(\hat\theta-Y)=2(\tfrac{259}{500}-Y)+9/281474976710656000$, $Y$ the right end point; near the points where the integer $H(\al)$ of Section~\ref{ss:inputs}\,(iii)
 changes the excess can be much larger, because $\hat\theta$ may place both end points of a cell on the same side of
 such a point. The program \file{bhp_gm_p3_v2_drl.cpp} computes every level from the decimal $\theta$ of the command
 line as a rigorous lower bound, with the directed operations of \Pone{}, Section~6.1 (round to nearest, then one
@@ -1312,14 +1421,14 @@ unit in the last place outwards):
   \Gamma_-=\max_{g\le40}\min\Bigl(4\theta_--2,\ \frac{(8g-4)\theta_--(4g-3)}{4g-1},\ \frac{24g\theta_--(12g+1)}{4g-1}\Bigr)
   \ \text{rounded down}\le\Gamma(\theta),
 \end{gather*}
-(each term increases with $\theta$, and the maximum over fewer $g$ is smaller), $h^{+}(\al)=\lceil(\half-\al)/w^{\rm
-fp}_-\rceil$ with the quotient rounded up, so that $h^{+}(\al)\ge h(\al)$ and $h^{+}$ is non-increasing; if
-$h^{+}(\al^-)=h^{+}(\al^+)=H$, then $h(\al)\le H$ on the cell and the level is
-$\min\bigl(2(\theta_--\al^+)/(2H-1)\ \text{rounded down},\ \Gamma_-\bigr)\le\inf\nu$; otherwise it is
+(each term increases with $\theta$, and the maximum over fewer $g$ is smaller), $H^{+}(\al)=\lceil(\half-\al)/w^{\rm
+fp}_-\rceil$ with the quotient rounded up, so that $H^{+}(\al)\ge H(\al)$ and $H^{+}$ is non-increasing; if
+$H^{+}(\al^-)=H^{+}(\al^+)=H_0$, then $H(\al)\le H_0$ on the cell and the level is
+$\min\bigl(2(\theta_--\al^+)/(2H_0-1)\ \text{rounded down},\ \Gamma_-\bigr)\le\inf\nu$; otherwise it is
 $w^{\rm fp}_-\le w\le\inf\nu$. At $\theta=0.518$, $w-w^{\rm fp}_-=2.0\times10^{-16}$, so every level is at least
 $w_{-}$. These are the only changes. The script \file{levels_check.py} compares the lower bound with the exact
 infimum, in rational arithmetic, on $20\,065$ intervals (among them all end points at and next to the points where
-$h$ changes): it is never above it, while the previous computation was above it on $16\,632$ of them, by up to
+$H$ changes): it is never above it, while the previous computation was above it on $16\,632$ of them, by up to
 $0.024$ next to those points. On the box above the new level is $2.1\times10^{-16}$ below the exact one. On $26$
 boxes of the old final partition the old program reproduces its recorded values bit for bit, and the new one
 changes $\mathrm{dec}(Q)$ by between $-3.0\times10^{-4}$ and $+1.2\times10^{-4}$ relatively: the change of the levels
@@ -1338,8 +1447,8 @@ values agree with the record of the run in the number of cells and, for the reve
   \al_1\ge0.26418749999999996,\qquad \al_2\ge0.14330250000000005,\qquad \al_3\ge0.10408579073135346
 \]
 of the reversal of one of these boxes (the decimals stand for the doubles nearest to them), the supremum
-of $|h|$ is $H=1-\al_1^--\al_2^--\al_3^-$, the computed value is $H-5/2^{55}$, and the level of the grouping
-$(h\mid p_2\mid p_3)$ computed by the program exceeds $2(\tfrac{259}{500}-H)$ by $6.67\times10^{-17}$ (we have
+of $|h|$ is $U=1-\al_1^--\al_2^--\al_3^-$, the computed value is $U-5/2^{55}$, and the level of the grouping
+$(h\mid p_2\mid p_3)$ computed by the program exceeds $2(\tfrac{259}{500}-U)$ by $6.67\times10^{-17}$ (we have
 reproduced this level, \texttt{0x1.e491db7c72bddp-5}, from the end points). The level
 function is therefore changed once more (program \file{bhp_gm_p3_v2_drm.cpp}, generated from
 \file{bhp_gm_p3_v2_drl.cpp} by the script \file{make_v2_drm_cpp.py}, which changes nothing else): it first replaces
@@ -1357,7 +1466,7 @@ margin (Section~\ref{ss:num-verification}\,(iv)). The script \file{levels_pad_ch
 arithmetic, the three versions of the level with the infimum of $\nu$ over the exact range, on the cell above and
 on $60\,000$ cells with groups of all the kinds which occur (sums of sizes; the cofactor of the reversals with
 three and five blocks and of Dec), a third of them moved so that an end of the exact range lies within a few units
-in the last place of a point where $h$ changes or of $\half$: the level of \file{bhp_gm_p3_v2_drl.cpp} exceeds the
+in the last place of a point where $H$ changes or of $\half$: the level of \file{bhp_gm_p3_v2_drl.cpp} exceeds the
 infimum on $8$ of them (by up to $6.7\times10^{-17}$), that of the program before it on $48\,584$, and the new one
 on none; the computed ends differ from the exact ones by at most $1.7\times10^{-16}$. On $20\,006$ intervals the
 compiled function agrees bit for bit with the function tested.
@@ -1432,7 +1541,19 @@ been replayed with a complete trace, by the executable of the computation: the b
 cross-hyperplane part (level~$1$, index $8781$; $1\,023\,618$ levels, $80$ of them levels of the cross-hyperplane
 rule) and a box whose digest a build of the referee with another compiler did not reproduce (level~$1$, index
 $6330$; $1\,009\,661$ levels). In both the replay reproduces the record of the run, no grouping is rejected, and
-every level passes the exact test; the traces are in the archive, \file{gate_v2/trace_row5642_README.txt}.) The ledger consists of integer
+every level passes the exact test; the traces are in the archive, \file{gate_v2/trace_row5642_README.txt}. With
+the trace of the second box the referee has located the first difference of his build: the levels $650\,215$ to
+$650\,220$ share one end point of the fifth variable, which in his build is larger by one unit in the last place
+($1.4\times10^{-17}$); the groupings, the ranges of $|M|$, the levels, $\mathrm{stop}$, $\mathrm{dec}$ and the
+number of cells are the same, and only the digest differs. Which library function produces the difference is not
+known. A further remark of the referee concerned what the script accepts: it merged repeated identical records of a
+box in the output of a replay, although its description said that there must be exactly one; it did not compare the
+end points of the box in the trace with those of the ledger and of the record of the run; and it did not recompute
+the smallest level. It now counts the records of each box and requires exactly one, makes these two comparisons,
+and fails unless the line of the replay which gives the number of groupings rejected by the exact test is present
+exactly once and agrees with the ledger of the run, which has no rejection. The three traces pass; of thirteen
+cases built on a short trace, the nine with an altered or repeated record are rejected
+(\file{gate_v2/trace_check_cases.log}).) The ledger consists of integer
 operations on bit patterns and does not enter the computation: on six boxes of the initial grid a build without it
 gives the same records bit for bit, and for three of them (among them one with reversal, Mid and Dec) the replay
 reproduces the digest of a run with three threads and all $4.9\times10^{6}$ levels pass the exact test (these

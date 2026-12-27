@@ -1,5 +1,51 @@
 # Primes in short intervals below the exponent 13/25
 
+> **Revision of 2026-12-27 after the fifth referee report** (`Paper7_Paper2_Paper5_复审包.zip`, part Paper 7; text, one
+> checking script, two new test scripts; **no number of the computation has changed, the program was not touched,
+> and nothing was recomputed except the checks named below**). 39 pages.
+>
+> 1. **Step (4) of Section 2.2 quoted a wrong constant.** The previous text took from §B.4 of the 13/25 paper that,
+>    when the inequality α ≥ 1/2 − hw fails by η, the bound (3.22) of Baker–Harman–Pintz holds with 2η added. The
+>    referee's example (h = 1, b = 1/2 − w, a = b − η, t₁ = w + 15η/8, t₂ = w + 3η/2) satisfies (3.15) and (3.21) and
+>    has γ₁ − γ₂ = w + 13η/4. Step (4) now contains a claim with a complete proof, in two cases as in BHP,
+>    pp. 542–543: with the integer H and the level bound of the *witness* and |a − b| ≤ η for the size a of the actual
+>    integer, γ₁ ≤ α\*(b) + η and −w < γ₁ − γ₂ ≤ w + 4η (4η/s for k ≥ H, 2η for k < H; the constant 4 is attained).
+>    The term 4η = O(1/log x) goes into the room ε/8 of the hypothesis |σ₁ − σ₂| ≤ w + ε/8 of Lemma 9 of BHP
+>    (Lemma B.1 of the 13/25 paper), for fixed ε and large x. **§B.4 of the 13/25 paper and the reference to it in
+>    the proof of its Proposition 2.19 need the same correction (2η → 4η for (3.22)); that paper is not changed
+>    here.**
+> 2. **Sizes in step (2).** The previous text defined the size of a polynomial over dyadic ranges by the lower ends
+>    and attributed this to BHP; BHP normalise by the upper end (2M = x^α) and argue with the integers. The text now
+>    uses the size of the integer itself at every point of the product of dyadic ranges, with |a − b| < η on both
+>    sides of the witness.
+> 3. **Two different numbers for D₃.** The analytical neighbourhood of (I) is η₁ = 5·10⁻⁷; the enlargement in the
+>    program stays 10⁻⁶ (half is kept for the floating-point addition, the division by the mesh and the rounding
+>    down to a table index). Neighbourhoods consist of non-negative sizes; an empty group is not varied. Step (3)
+>    gives the constants (5η < η₁). Step (5) uses the error term with A + r₀ + 1.
+> 4. **Wording.** "Certified on the cell" is said of ordinary cells; in the cross-hyperplane rule Ω is one part of
+>    the cut cell. The integer h(α) of BHP is written H(α), because h is a cofactor in this paper. The proof of
+>    Theorem 1.1 separates the range of ε of the numerical tests, (0, ε₀], from that of the analytical inputs,
+>    (0, ε₁].
+> 5. **`levels_ledger_check.py trace` accepted too much** (referee's tests with a synthetic trace): a line `R`
+>    repeated identically, a changed smallest level in the line `R`, changed end points in the line `BOX`; the line
+>    `X` was only displayed. Now: lines `R` and `X` are counted by box and exactly one of each is required; the end
+>    points of `BOX` are compared with the ledger and the checkpoint; the smallest level is recomputed and compared
+>    with the line `R` and the ledger; the number of the line `X` must equal that of the ledger of the run (0). A
+>    replay of a program without the exact test needs the new last argument `nox`. The three traces (rows 5642,
+>    7190, 5975) were checked again with this version (`gate_v2/trace_row*.check.log`, all pass);
+>    `gate_v2/trace_check_cases.py` runs 13 cases on a short trace (4 accepted, 9 rejected, as expected;
+>    `trace_check_cases.log`).
+> 6. **Fixed regression for step (4):** `gate_v2/step4_regression.py` (rational arithmetic): the referee's example
+>    for η = 10⁻⁸, 10⁻²⁰, 10⁻¹⁰⁰, the extremal configurations, and 271 506 configurations satisfying the hypotheses,
+>    none violating the claim (`step4_regression.log`). It checks the algebra and nothing else.
+> 7. **Row 5975.** With the author's trace the referee located the first difference of his build: levels 650 215 to
+>    650 220 share one end point of the fifth variable, larger by one unit in the last place in his build; groupings,
+>    ranges of |M|, levels, stop, dec and number of cells agree. The library function responsible is not identified.
+>
+> Not done: the corrected estimate of step (4) follows the referee's suggestion, but its write-up, like the rest of
+> steps (1)–(5), has been checked by the author only; the referee recommends that a specialist in analytic number
+> theory read it before submission. The 13/25 paper has not been corrected yet. The computation was not repeated.
+
 > **Revision of 2026-12-26 after the fourth referee report** (`Paper7_0518_第四轮复审.zip`; text and one checking
 > script; **no number of the computation has changed, and nothing was recomputed except the checks named below**).
 > 37 pages.

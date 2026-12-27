@@ -72,6 +72,10 @@ FILES = [
     "gate_v2/trace_row5642.check_before_fix.log", "gate_v2/trace_row5642.check_cases.log",
     "gate_v2/trace_row7190_L1_8781_drx.txt.gz", "gate_v2/trace_row7190.replay.txt", "gate_v2/trace_row7190.replay.out", "gate_v2/trace_row7190.check.log",
     "gate_v2/trace_row5975_L1_6330_drx.txt.gz", "gate_v2/trace_row5975.replay.txt", "gate_v2/trace_row5975.replay.out", "gate_v2/trace_row5975.check.log",
+    # fifth referee report (2026-12-27): exact check of the algebra of step (4) of Section 2.2 (the referee's example and the
+    # bound w + 4 eta); what levels_ledger_check.py accepts and rejects after its second correction (the three logs
+    # trace_row*.check.log above are the outputs of that version)
+    "gate_v2/step4_regression.py", "gate_v2/step4_regression.log", "gate_v2/trace_check_cases.py", "gate_v2/trace_check_cases.log",
     # the files of Paper 1 which the scripts use (pinned copies)
     "deps_p1/LICENSE", "deps_p1/README.md", "deps_p1/bhp_gm_fast_v5s_ia.cpp", "deps_p1/check_certificate.py", "deps_p1/ia_core.h", "deps_p1/make_v5s_ia_cpp.py", "deps_p1/stop_independent.py",
     "make_figures_0518.py", "tex/fig1_decision_tree_mid_dec.pdf", "tex/fig2_partition_0518.pdf", "tex/fig3_mid_share_levels.pdf",

@@ -1,5 +1,5 @@
-  box (1, 8781): 1023618 levels, digest 9549d8fccc645415: ok; groupings rejected by the exact test: 0
+  box (1, 8781): 1023618 levels, digest 9549d8fccc645415: ok; groupings rejected by the exact test: 0 (run: 0)
   replay output trace_row7190.replay.out: 1 lines R, compared with the trace for 1 boxes, with the checkpoint L2_0.5180_mid1_dec1_drx.ckpt for 1
-trace trace_row7190_L1_8781_drx.txt: 1 boxes, 1023618 levels (site 1: 491093, site 2: 687, site 3: 381601, site 4: 150157, site 5: 40, site 6: 40), levels above the exact infimum or otherwise wrong: 0; 157 s
+trace trace_row7190_L1_8781_drx.txt: 1 boxes, 1023618 levels (site 1: 491093, site 2: 687, site 3: 381601, site 4: 150157, site 5: 40, site 6: 40), levels above the exact infimum or otherwise wrong: 0; 115 s
   smallest slack inf nu - level: 1.970e-16; largest |computed - exact| upper end of |M|: 1.943e-16
 RESULT: all checks passed

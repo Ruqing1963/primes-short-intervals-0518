@@ -75,6 +75,33 @@ were written by a script and have no byte order mark; rows counted in the final 
 In both, digest and number of levels equal those of the ledger of the run, and stop, dec and the number of cells are
 those of the checkpoint (corrected script, which fails if a record is missing).  Full digests: SHA256SUMS.txt.
 
+Second correction of the script, 2026-12-27 (fifth referee report).  Tests of the referee with a synthetic trace of
+one record showed that levels_ledger_check.py still accepted: a line R repeated identically (the two were merged,
+although "exactly one line R" was claimed above and in the reply to the fourth report); a changed smallest level in
+the line R (the field was not compared); changed end points in the line BOX of the trace (the line is not part of the
+digest and was not compared with anything).  The line X was displayed and not tested.  The script now
+  - counts the lines R and X of each box and requires exactly one of each (identical repetitions fail);
+  - compares the four end points of the line BOX with the ledger line and with the checkpoint record;
+  - recomputes the smallest level from the lines L and compares it with the last field of the line R and with the
+    smallest level of the ledger line;
+  - requires that the number of the line X equals the number of rejected groupings of the box in the ledger of the
+    run (0 when the ledger has no line X for it, which is the case for every box of the run of the paper).
+A replay output of a program without the exact test (drm) has no line X and needs the last argument nox.
+trace_check_cases.py / trace_check_cases.log: 13 cases on a short trace (the first 3000 lines L of this trace with
+consistent END, ledger, R and X lines): 4 accepted (consistent; with a byte order mark; UTF-16; no X with nox) and 9
+rejected (R repeated; smallest level changed in R; BOX changed; checkpoint end point changed; smallest level changed
+in the ledger; X missing; X repeated; X = 1; X present with nox), all as expected.
+The three checks trace_row5642.check.log, trace_row7190.check.log, trace_row5975.check.log were repeated with this
+version of the script on the same inputs (the logs of 2026-12-26 are in the history of the repository); all pass.
+(trace_row5642.check.log now names the replay output trace_row5642.replay.out itself, not the copy replay_case0.out.)
+trace_row5642.check_cases.log is the output of the version of 2026-12-26 and is kept as it was.
+
+Row 5975, first difference of the referee's build (fifth report): the lines L number 650215 to 650220 of
+trace_row5975_L1_6330_drx.txt share one end point of the fifth variable (position 1 of the report), here
+0x1.73a4d3f46da2cp-4, in the referee's build larger by one unit in the last place (1.4e-17); grouping, range of |M|,
+level, stop, dec and number of cells agree, the digest becomes 8edeb02d87e1c2cd.  Which library function causes the
+difference has not been determined.
+
 What this trace shows about the condition (I) of the paper (Section 2.2).  The range ml, mh of |M| in a line L is the
 range of ONE affine form, obtained by adding the forms of the blocks of the group M (function mid_adm etc.), not the
 sum of the ranges of the blocks.  Line L number 157854 (site 3, code 84: M = h p3 p4, N1 = p2 p5) has

@@ -1,0 +1,13 @@
+theta = 259/500, w = 9/250, kappa = 241/500, Gamma = 242/3375
+(A) the example of the referee (H = 1, b = 1/2 - w = 58/125)
+    eta = 1e-8: a = b - eta, t1 = w + 15 eta/8, t2 = w + 3 eta/2: hypotheses hold; (gamma_1 - gamma_2 - w)/eta = 13/4 (> 2: the bound w + 2 eta fails; <= 4: the bound of the paper holds): ok
+    eta = 1e-8: a = b - 7 eta/8, t1 = w + 13 eta/8, t2 = w + 3 eta/2: hypotheses hold; (gamma_1 - gamma_2 - w)/eta = 3 (> 2: the bound w + 2 eta fails; <= 4: the bound of the paper holds): ok
+    eta = 1e-20: a = b - eta, t1 = w + 15 eta/8, t2 = w + 3 eta/2: hypotheses hold; (gamma_1 - gamma_2 - w)/eta = 13/4 (> 2: the bound w + 2 eta fails; <= 4: the bound of the paper holds): ok
+    eta = 1e-20: a = b - 7 eta/8, t1 = w + 13 eta/8, t2 = w + 3 eta/2: hypotheses hold; (gamma_1 - gamma_2 - w)/eta = 3 (> 2: the bound w + 2 eta fails; <= 4: the bound of the paper holds): ok
+    eta = 1e-100: a = b - eta, t1 = w + 15 eta/8, t2 = w + 3 eta/2: hypotheses hold; (gamma_1 - gamma_2 - w)/eta = 13/4 (> 2: the bound w + 2 eta fails; <= 4: the bound of the paper holds): ok
+    eta = 1e-100: a = b - 7 eta/8, t1 = w + 13 eta/8, t2 = w + 3 eta/2: hypotheses hold; (gamma_1 - gamma_2 - w)/eta = 3 (> 2: the bound w + 2 eta fails; <= 4: the bound of the paper holds): ok
+(B) the claim: gamma_1 <= alpha*_P + eta, -w < gamma_1 - gamma_2 <= w + 4 eta (k >= H: w + 4 eta/s; k < H: w + 2 eta)
+    (i) extremal configurations b = 1/2 - H w, a = b - eta, k = H, all t_i = 2(kappa - a)/s: 60, each with (gamma_1 - gamma_2 - w)/eta = 4/s exactly
+    configurations satisfying the hypotheses: 271506 (skipped as not satisfying them: 781691); failures: 0
+    largest (gamma_1 - gamma_2 - w)/eta found: 4 = 4.0000 (theta 259/500, H = 1, k = 1); smallest alpha*_P + eta - gamma_1: 0
+RESULT: all checks passed

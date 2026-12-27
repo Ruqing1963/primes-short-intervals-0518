@@ -1,0 +1,41 @@
+short trace: the first 3000 levels of gate_v2/trace_row5642_L1_5733_drx.txt.gz, smallest level 0x1.26e978d4fdf1fp-5
+=== case 0  consistent files -> accepted (expected accepted): as expected
+      box (1, 5733): 3000 levels, digest 7a26ef904bae83ba: ok; groupings rejected by the exact test: 0 (run: 0)
+      RESULT: all checks passed
+=== case 1  the same, replay output with a byte order mark -> accepted (expected accepted): as expected
+      box (1, 5733): 3000 levels, digest 7a26ef904bae83ba: ok; groupings rejected by the exact test: 0 (run: 0)
+      RESULT: all checks passed
+=== case 2  the same, replay output in UTF-16 -> accepted (expected accepted): as expected
+      box (1, 5733): 3000 levels, digest 7a26ef904bae83ba: ok; groupings rejected by the exact test: 0 (run: 0)
+      RESULT: all checks passed
+=== case 3  line R repeated identically -> REJECTED (expected rejected): as expected
+      box (1, 5733): 3000 levels, digest 7a26ef904bae83ba: 2 LINES R OF THIS BOX IN THE REPLAY OUTPUT (EXACTLY ONE IS REQUIRED); groupings rejected by the exact test: 0 (run: 0)
+      RESULT: FAILURES
+=== case 4  smallest level changed in the line R -> REJECTED (expected rejected): as expected
+      box (1, 5733): 3000 levels, digest 7a26ef904bae83ba: SMALLEST LEVEL OF THE LINE R 0X1.26E978D4FDF1EP-5 DIFFERS FROM THAT OF THE TRACE 0X1.26E978D4FDF1FP-5; groupings rejected by the exact test: 0 (run: 0)
+      RESULT: FAILURES
+=== case 5  one end point changed in the line BOX of the trace -> REJECTED (expected rejected): as expected
+      box (1, 5733): 3000 levels, digest 7a26ef904bae83ba: END POINTS OF THE LINE BOX DIFFER FROM THE LEDGER; END POINTS OF THE LINE BOX DIFFER FROM THE CHECKPOINT; groupings rejected by the exact test: 0 (run: 0)
+      RESULT: FAILURES
+=== case 6  one end point changed in the record of the checkpoint -> REJECTED (expected rejected): as expected
+      box (1, 5733): 3000 levels, digest 7a26ef904bae83ba: END POINTS OF THE LINE BOX DIFFER FROM THE CHECKPOINT; groupings rejected by the exact test: 0 (run: 0)
+      RESULT: FAILURES
+=== case 7  smallest level changed in the ledger line -> REJECTED (expected rejected): as expected
+      box (1, 5733): 3000 levels, digest 7a26ef904bae83ba: SMALLEST LEVEL OF THE LEDGER 0X1.26E978D4FDF1EP-5 DIFFERS FROM THAT OF THE TRACE 0X1.26E978D4FDF1FP-5; groupings rejected by the exact test: 0 (run: 0)
+      RESULT: FAILURES
+=== case 8  line X removed -> REJECTED (expected rejected): as expected
+      box (1, 5733): 3000 levels, digest 7a26ef904bae83ba: 0 LINES X OF THIS BOX IN THE REPLAY OUTPUT (EXACTLY ONE IS REQUIRED); groupings rejected by the exact test: [] (run: 0)
+      RESULT: FAILURES
+=== case 9  line X repeated identically -> REJECTED (expected rejected): as expected
+      box (1, 5733): 3000 levels, digest 7a26ef904bae83ba: 2 LINES X OF THIS BOX IN THE REPLAY OUTPUT (EXACTLY ONE IS REQUIRED); groupings rejected by the exact test: [0, 0] (run: 0)
+      RESULT: FAILURES
+=== case 10 line X with 1 rejected grouping (the run has none) -> REJECTED (expected rejected): as expected
+      box (1, 5733): 3000 levels, digest 7a26ef904bae83ba: REPLAY REJECTS 1 GROUPINGS BY THE EXACT TEST, THE RUN 0; groupings rejected by the exact test: 1 (run: 0)
+      RESULT: FAILURES
+=== case 11 line X removed, last argument nox (replay of a program without the exact test) -> accepted (expected accepted): as expected
+      box (1, 5733): 3000 levels, digest 7a26ef904bae83ba: ok; no exact test in this replay (nox)
+      RESULT: all checks passed
+=== case 12 line X present, last argument nox -> REJECTED (expected rejected): as expected
+      box (1, 5733): 3000 levels, digest 7a26ef904bae83ba: LINE X IN A REPLAY OUTPUT DECLARED TO HAVE NONE (NOX); no exact test in this replay (nox)
+      RESULT: FAILURES
+SUMMARY: 13 cases, 4 accepted, 9 rejected; all as expected

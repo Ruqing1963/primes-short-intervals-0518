@@ -62,7 +62,7 @@ def main():
         import io, contextlib
         buf = io.StringIO()
         with contextlib.redirect_stdout(buf):
-            ok = LC.cmd_trace([os.path.join(HERE, "lvs_trace.tmp"), os.path.join(HERE, TAG + ".levels"), "0.518", os.path.join(HERE, "lvs_replay.out"), os.path.join(HERE, TAG + ".ckpt")])
+            ok = LC.cmd_trace([os.path.join(HERE, "lvs_trace.tmp"), os.path.join(HERE, TAG + ".levels"), "0.518", os.path.join(HERE, "lvs_replay.out"), os.path.join(HERE, TAG + ".ckpt"), "nox"])   # drm: no exact test, no lines X
         for l in buf.getvalue().splitlines(): say("    " + l)
         nlev += led[k][1]; allok = allok and ok and r.returncode == 0
         try: os.remove(os.path.join(HERE, "lvs_trace.tmp"))
