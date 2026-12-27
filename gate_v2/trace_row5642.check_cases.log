@@ -1,0 +1,52 @@
+shipped replay output begins with a byte order mark: True
+=== case 0: shipped file -> exit 0 (expected 0): as expected
+box (1, 5733): 1036411 levels, digest 17f15895902f7c57: ok; groupings rejected by the exact test: 0
+  replay output replay_case0.out: 1 lines R, compared with the trace for 1 boxes, with the checkpoint L2_0.5180_mid1_dec1_drx.ckpt for 1
+trace trace_row5642_L1_5733_drx.txt: 1 boxes, 1036411 levels (site 1: 917734, site 2: 520, site 3: 86870, site 4: 31287), levels above the exact infimum or otherwise wrong: 0; 124 s
+  smallest slack inf nu - level: 1.970e-16; largest |computed - exact| upper end of |M|: 1.665e-16
+RESULT: all checks passed
+
+=== case 1: no mark -> exit 0 (expected 0): as expected
+box (1, 5733): 1036411 levels, digest 17f15895902f7c57: ok; groupings rejected by the exact test: 0
+  replay output replay_case1.out: 1 lines R, compared with the trace for 1 boxes, with the checkpoint L2_0.5180_mid1_dec1_drx.ckpt for 1
+trace trace_row5642_L1_5733_drx.txt: 1 boxes, 1036411 levels (site 1: 917734, site 2: 520, site 3: 86870, site 4: 31287), levels above the exact infimum or otherwise wrong: 0; 121 s
+  smallest slack inf nu - level: 1.970e-16; largest |computed - exact| upper end of |M|: 1.665e-16
+RESULT: all checks passed
+
+=== case 2: mark, dec changed to 0 -> exit 1 (expected 1): as expected
+box (1, 5733): 1036411 levels, digest 17f15895902f7c57: REPLAY DOES NOT REPRODUCE STOP/DEC/NCELL OF THE CHECKPOINT; groupings rejected by the exact test: 0
+  replay output replay_case2.out: 1 lines R, compared with the trace for 1 boxes, with the checkpoint L2_0.5180_mid1_dec1_drx.ckpt for 1
+trace trace_row5642_L1_5733_drx.txt: 1 boxes, 1036411 levels (site 1: 917734, site 2: 520, site 3: 86870, site 4: 31287), levels above the exact infimum or otherwise wrong: 0; 136 s
+  smallest slack inf nu - level: 1.970e-16; largest |computed - exact| upper end of |M|: 1.665e-16
+RESULT: FAILURES
+
+=== case 3: no mark, dec changed to 0 -> exit 1 (expected 1): as expected
+box (1, 5733): 1036411 levels, digest 17f15895902f7c57: REPLAY DOES NOT REPRODUCE STOP/DEC/NCELL OF THE CHECKPOINT; groupings rejected by the exact test: 0
+  replay output replay_case3.out: 1 lines R, compared with the trace for 1 boxes, with the checkpoint L2_0.5180_mid1_dec1_drx.ckpt for 1
+trace trace_row5642_L1_5733_drx.txt: 1 boxes, 1036411 levels (site 1: 917734, site 2: 520, site 3: 86870, site 4: 31287), levels above the exact infimum or otherwise wrong: 0; 133 s
+  smallest slack inf nu - level: 1.970e-16; largest |computed - exact| upper end of |M|: 1.665e-16
+RESULT: FAILURES
+
+=== case 4: mark, digest changed -> exit 1 (expected 1): as expected
+box (1, 5733): 1036411 levels, digest 17f15895902f7c57: REPLAY OUTPUT DIFFERS; groupings rejected by the exact test: 0
+  replay output replay_case4.out: 1 lines R, compared with the trace for 1 boxes, with the checkpoint L2_0.5180_mid1_dec1_drx.ckpt for 1
+trace trace_row5642_L1_5733_drx.txt: 1 boxes, 1036411 levels (site 1: 917734, site 2: 520, site 3: 86870, site 4: 31287), levels above the exact infimum or otherwise wrong: 0; 144 s
+  smallest slack inf nu - level: 1.970e-16; largest |computed - exact| upper end of |M|: 1.665e-16
+RESULT: FAILURES
+
+=== case 5: mark, line R removed -> exit 1 (expected 1): as expected
+NO LINE R IN THE REPLAY OUTPUT replay_case5.out
+  box (1, 5733): 1036411 levels, digest 17f15895902f7c57: NO LINE R OF THIS BOX IN THE REPLAY OUTPUT
+  replay output replay_case5.out: 0 lines R, compared with the trace for 0 boxes, with the checkpoint L2_0.5180_mid1_dec1_drx.ckpt for 0
+trace trace_row5642_L1_5733_drx.txt: 1 boxes, 1036411 levels (site 1: 917734, site 2: 520, site 3: 86870, site 4: 31287), levels above the exact infimum or otherwise wrong: 0; 135 s
+  smallest slack inf nu - level: 1.970e-16; largest |computed - exact| upper end of |M|: 1.665e-16
+RESULT: FAILURES
+
+=== case 6: UTF-16 with mark -> exit 0 (expected 0): as expected
+box (1, 5733): 1036411 levels, digest 17f15895902f7c57: ok; groupings rejected by the exact test: 0
+  replay output replay_case6.out: 1 lines R, compared with the trace for 1 boxes, with the checkpoint L2_0.5180_mid1_dec1_drx.ckpt for 1
+trace trace_row5642_L1_5733_drx.txt: 1 boxes, 1036411 levels (site 1: 917734, site 2: 520, site 3: 86870, site 4: 31287), levels above the exact infimum or otherwise wrong: 0; 135 s
+  smallest slack inf nu - level: 1.970e-16; largest |computed - exact| upper end of |M|: 1.665e-16
+RESULT: all checks passed
+
+ALL CASES AS EXPECTED

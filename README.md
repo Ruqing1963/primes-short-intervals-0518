@@ -1,5 +1,47 @@
 # Primes in short intervals below the exponent 13/25
 
+> **Revision of 2026-12-26 after the fourth referee report** (`Paper7_0518_第四轮复审.zip`; text and one checking
+> script; **no number of the computation has changed, and nothing was recomputed except the checks named below**).
+> 37 pages.
+>
+> 1. **Statement (I) was formulated too strongly, and the paper wrongly said that the computation verifies the strong
+>    form.** The previous text required the conditions of a grouping on the bounding box of the polyhedron in the
+>    coordinates of the *block* sizes (every block ranging independently). The program tests them on the ranges of
+>    the three *group* sizes, each one affine form in the variables of the cell (the forms of the blocks of a group are
+>    added first, so that for M = h·p₃p₄ one gets |M| = 1 − α₁ − α₂ − α₅). The referee's example (the 157 854th
+>    level of the trace of row 5642): sup|M| = 0.49131 on the cell, but sup|h| + sup α₃ + sup α₄ = 0.50126 > 1/2.
+>    Section 2.2 now states (I) at the points of Ω, with an explicit margin η₁ for D₀–D₃ and none for α ≤ 1/2 and the
+>    level, and shows in five steps why this suffices in the proof of Proposition 2.19 of the 13/25 paper (complete
+>    dyadic ranges; one witness point of Ω per product of dyadic ranges; sizes defined by the lower ends, so that
+>    α ≤ 1/2 and the bound for the level hold exactly with the integer h of the witness and only α ≥ 1/2 − hw can
+>    fail, by O(1/log x), the case of §B.4 there; no continuity of ν is used). The example is quoted, with the
+>    cross-hyperplane rule as the second case. **This part is an argument about the proof of the 13/25 paper and has
+>    not been checked by anyone but the author; the referee recommends that a specialist check it.**
+> 2. **Theorem 1.1 for θ close to 1/2.** Appendix B.5 of the 13/25 paper needs α* ≤ θ − ε, which fails for
+>    ε = 10⁻⁵ when θ < 1/2 + 2·10⁻⁵. The inputs are now used for ε ≤ ε₁ = min(10⁻⁵, (2θ − 1)/8), and the remaining ε
+>    are reached at the end of the proof by a chain of intervals. For θ = 0.518, ε₁ = 10⁻⁵: nothing changes.
+> 3. **`levels_ledger_check.py trace` skipped a comparison without notice.** `gate_v2/trace_row5642.replay.out`
+>    begins with a byte order mark (PowerShell redirection); read in the default encoding it gave no line `R`, and
+>    the comparison of the replay with the trace and with the checkpoint was not made, although the earlier
+>    `trace_row5642.check.log` and README said it was. The script now reads files with or without the mark and fails
+>    when a record is missing. Repeated check: passes (`gate_v2/trace_row5642.check.log`; the earlier log is kept as
+>    `trace_row5642.check_before_fix.log`); seven cases with altered or missing records behave as expected
+>    (`trace_row5642.check_cases.log`). The exact tests of the levels were not affected; the other uses of the script
+>    (`levels_replay_sample*.py`) write their replay output without a mark.
+> 4. **Two more traces**, made with the executable of the computation and checked with the corrected script: row 7190
+>    (level 1, index 8781; cross-hyperplane rule; 1 023 618 levels) and row 5975 (level 1, index 6330; the box whose
+>    digest the referee's build did not reproduce; 1 009 661 levels). Both reproduce the record of the run, reject no
+>    grouping, and pass the exact test of every level. See `gate_v2/trace_row5642_README.txt`.
+> 5. Smaller points: the introduction no longer says that everything is rounded outwards operation by operation
+>    (factors are; products and inner sums are in rounding to nearest, covered by the factor 1 + 10⁻⁹); additive
+>    error terms in the product lemma and in Dec; Lemma 3.1 for a constant level; equal 64-bit digests are called
+>    evidence, not proof; t ≈ 0.09551 instead of 0.096 in Section 7; the caption of Figure 3(b); the wording about
+>    θ = 0.5175; a note that two lines of the cross-check log describe the 13 added boxes inaccurately (script and
+>    logs left as run).
+>
+> Not done: the 44-hour computation was not repeated (no rule of the program changed); the table of Proposition D
+> and the inner integrals of the 26 465 boxes outside the sample remain the output of one program.
+
 > **2026-12-26: the computation has been repeated with the exact test of |M| ≤ 1/2** (third referee report, point 3).
 > Program `bhp_gm_p3_v2_drx.cpp`, run `gate_v2/run_v2_L2_0.5180_drx.ps1`, 14 threads, 2026-12-23 19:56 →
 > 2026-12-25 15:59 (158 543 s), not interrupted; last line `TOTAL loss <= 0.99168    (< 1: PASS)`.

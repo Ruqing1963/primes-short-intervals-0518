@@ -130,8 +130,9 @@ $\theta=0.518$. Both panels are drawn from the recorded final partition (script 
 \caption{(a) The share of the reversed five-fold terms of Theorem~\ref{thm:mid} in $\mathrm{dec}(Q)$, for the
 $26\,466$ boxes carried by $\mathrm{dec}(Q)>0$; hatched: boxes carried by $\mathrm{stop}(Q)$, or with bound $0$.
 (b) The sum \eqref{eq:num-total} after each level of refinement, split by term as in
-Figure~\ref{fig:partition}\,(b): the final boxes of the earlier levels together with all boxes treated at the level
-(numbers below the bars). The bars are recomputed from the records of the run and reproduce its printed totals
+Figure~\ref{fig:partition}\,(b): the final boxes of the earlier levels together with all boxes treated at the level.
+The number below a bar is the number of boxes evaluated at that level ($4405$, $12\,952$, $19\,975$), not the
+number of boxes of that level in the final partition ($1137$, $7952$, $19\,975$, Table~\ref{tab:num-params}). The bars are recomputed from the records of the run and reproduce its printed totals
 $1.21105$, $1.04914$, $0.99167$ (Table~\ref{tab:num-params}).}
 \label{fig:mid-levels}
 \end{figure}
@@ -190,7 +191,12 @@ to two hours of processor time each in Python): $8$ in which the reversed five-f
 carry at least a tenth of $\mathrm{dec}(Q)$, $8$ carried mainly by the role reversal, $4$ with cross-hyperplane
 cells and $4$ others. The other $13$ are the boxes of largest contribution $W(Q)\,\mathrm{dec}(Q)$ outside this
 sample, taken without a limit on the number of cells; they were added at the request of the referee, all lie in
-the region $A$, and have up to $826$ final cells of $\al_3$. In all, $19$ boxes lie in the region $A$, $8$ in $C$
+the region $A$, and have up to $826$ final cells of $\al_3$. (The first line and the last line but one of the log
+of the script describe the whole sample of $37$ boxes as drawn among the boxes with at most $600$ cells; this
+wording is that of the first sample and is inaccurate for the $13$ added boxes: the limit applies to the number of
+cells in the record of a box, which counts the bisected cells as well, and this number is at most $566$ for the
+$24$ boxes drawn and between $1182$ and $1640$ for the $13$ added ones. The script and its logs are left as they
+were run.) In all, $19$ boxes lie in the region $A$, $8$ in $C$
 and $10$ in $D$; $10$ are of level~$1$ and $27$ of level~$2$. They contain $25\,566$ cells of $\al_3$
 ($13\,005$ final cells and the $12\,561$ cells which the program bisected), $653\,270$ cells of $\al_5$ treated by
 Theorem~\ref{thm:mid}\,(c), and $547\,110$ cells of $|q|$ on which Theorem~\ref{thm:dec} is tried, its hypotheses
@@ -244,7 +250,8 @@ $\ln(q_h/q_l)$ minus a lower bound for the covered part; both are partial sums o
 $t=(q_h-q_l)/q_l$, the upper one ending with $+t^{9}/9$ and the lower one with $-t^{10}/10$ (functions
 \file{logr_up}, \file{logr_dn} of \file{ia_core.h}),
 so that their difference is $t^{10}/10$ even without any rounding. According to the referee's recomputation this
-residual is $6.318\times10^{-12}$ per subcell (which corresponds to $t=0.096$); multiplied by the weights of the
+residual is $6.318\times10^{-12}$ per subcell (which corresponds to $t\approx0.09551$; the rounded value $t=0.096$
+would give $6.648\times10^{-12}$); multiplied by the weights of the
 subcells and summed it gives between $1.170\times10^{-9}$ and $1.186\times10^{-9}$, the values observed, and with
 the logarithmic measure evaluated to $60$ digits all $19$ values become $0$. This is the truncation error of the
 enclosure of the logarithm, not the rounding in the last place of the convention (C1) below. (b) On the remaining
@@ -415,7 +422,7 @@ list is the file \texttt{SHA256SUMS.txt} of the archive (\url{https://doi.org/10
 \noindent levels\_pad\_check\_0.518.log\par
 \nopagebreak\hspace*{1em}a5a7d441a951d4f6ce881bb51d318459e33d220e5783976215174cb40346fcd4\par
 \noindent levels\_ledger\_check.py {\normalfont\scriptsize(exact check of the ledger and of traces)}\par
-\nopagebreak\hspace*{1em}bc16122be81024e34f36bf0d19463b9fc060d6749f5929c78882bfbf89c26e2f\par
+\nopagebreak\hspace*{1em}b1b7b2f91e70bc50a6ca9cbd01f1ce9f5223493de5255760cbc66c3121b4d8ee\par
 \noindent levels\_replay\_sample\_drx.py {\normalfont\scriptsize(replay of $16$ boxes)}\par
 \nopagebreak\hspace*{1em}3e6e381ba758bd554ae2bc29d4c7626146ca1c95e1ccad8fece7edcdaef56d72\par
 \noindent levels\_replay\_sample\_drx.log\par

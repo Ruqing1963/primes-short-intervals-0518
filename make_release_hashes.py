@@ -67,6 +67,11 @@ FILES = [
     # full trace of the levels of one box (row 5642 of the drl table = level 1, index 5733), asked for in the third referee report
     "gate_v2/trace_row5642_README.txt", "gate_v2/trace_row5642_L1_5733_drx.txt.gz", "gate_v2/trace_row5642.replay.txt",
     "gate_v2/trace_row5642.replay.out", "gate_v2/trace_row5642.check.log",
+    # fourth referee report (2026-12-26): the check of the trace repeated with the corrected levels_ledger_check.py (the first log
+    # is kept), its regression cases, and the traces of two further boxes (row 7190: cross-hyperplane rule; row 5975)
+    "gate_v2/trace_row5642.check_before_fix.log", "gate_v2/trace_row5642.check_cases.log",
+    "gate_v2/trace_row7190_L1_8781_drx.txt.gz", "gate_v2/trace_row7190.replay.txt", "gate_v2/trace_row7190.replay.out", "gate_v2/trace_row7190.check.log",
+    "gate_v2/trace_row5975_L1_6330_drx.txt.gz", "gate_v2/trace_row5975.replay.txt", "gate_v2/trace_row5975.replay.out", "gate_v2/trace_row5975.check.log",
     # the files of Paper 1 which the scripts use (pinned copies)
     "deps_p1/LICENSE", "deps_p1/README.md", "deps_p1/bhp_gm_fast_v5s_ia.cpp", "deps_p1/check_certificate.py", "deps_p1/ia_core.h", "deps_p1/make_v5s_ia_cpp.py", "deps_p1/stop_independent.py",
     "make_figures_0518.py", "tex/fig1_decision_tree_mid_dec.pdf", "tex/fig2_partition_0518.pdf", "tex/fig3_mid_share_levels.pdf",

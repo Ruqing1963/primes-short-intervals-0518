@@ -30,9 +30,10 @@ Format of the trace (text, hexadecimal doubles; 1 036 413 lines, 293 832 774 byt
   code  the assignment of the blocks to (M | N1 | N2) in base 3, digit 0 = the group M;
   nblk  number of blocks;  n  number of variables of the cell;  lo_i, hi_i  the end points of the cell;
   ml, mh  the range of |M| as the program computes it (before the enlargement by 4e-15);  v  the level returned.
-The digest is the 64-bit value which the program accumulates over these lines (function lv_note of the source), so
-that two traces with the same digest are identical; the FIRST line in which another build differs from this file is
-the point where the two computations part.  If the lines L agree up to some point and then differ in the end points
+The digest is the 64-bit value which the program accumulates over these lines (function lv_note of the source).  Two
+traces with the same digest and the same number of lines are in all likelihood identical; equal digests are evidence
+of this, not a proof (a comparison of the lines themselves is).  The FIRST line in which another build differs from
+this file is the point where the two computations part.  If the lines L agree up to some point and then differ in the end points
 lo_i, hi_i, the difference lies in the subdivision of the inner cells (the functions exp, log, pow of the C library,
 which place the boundaries of the cells); if the end points agree and ml, mh or v differ, it lies in the level itself.
 
@@ -43,6 +44,43 @@ gives (trace_row5642.check.log): digest equal to that of the ledger of the run a
 range; smallest margin 1.97e-16; the computed upper end of |M| differs from the exact one by at most 1.67e-16.
 (That the exact upper end of |M| is at most 1/2 for every grouping used is the statement of the line X above, made by
 the program's own exact test; this script does not repeat that comparison.)
+
+Correction of 2026-12-26 (fourth referee report).  The file trace_row5642.replay.out was written by a redirection in
+PowerShell and begins with a byte order mark (EF BB BF).  The script levels_ledger_check.py, as it was when the first
+trace_row5642.check.log was made, read it in the default encoding, found no line R, and skipped the comparison of the
+replay output with the trace and with the checkpoint WITHOUT NOTICE: of the three equalities claimed above for the
+digest (END line of the trace, ledger of the run, replay output), the first two had been tested and the third had
+not, nor had stop, dec and the number of cells been compared with the checkpoint.  The script now reads files with or
+without the mark and fails if a box of the trace has no line R in the replay output or no record in the checkpoint.
+trace_row5642.check.log is the output of the corrected script (same command, same inputs): all three equalities
+hold, stop, dec and the number of cells are those of the checkpoint, and the line X is 0.  The log of the first run is
+kept as trace_row5642.check_before_fix.log.  trace_row5642.check_cases.log: the corrected script on seven variants
+of the replay output (as shipped; without the mark; in UTF-16; dec changed, with and without the mark; digest
+changed; line R removed), with the expected outcome in each case (exit 0, 0, 1, 1, 1, 1, 0).  In both logs the name
+replay_case0.out stands for a byte-for-byte copy of trace_row5642.replay.out.  The trace, the replay output and the levels were not changed.
+
+Two further boxes (2026-12-26; same executable, same command with the names changed, one thread; the replay outputs
+were written by a script and have no byte order mark; rows counted in the final table of the run drl as above):
+  row 7190 = level 1, index 8781, the box with the largest weighted cross-hyperplane part (fourth referee report):
+      trace_row7190_L1_8781_drx.txt.gz  (9 161 941 bytes, SHA-256 bb7287f5...b4df81d6; unpacked 291 183 945 bytes,
+      1 023 620 lines, SHA-256 969b4bac...8379700a), trace_row7190.replay.txt, .replay.out, .check.log
+      R 1 8781 0x1.015c60fbe49afp+2 0x1.f302958fb651cp-2 278 1023618 9549d8fccc645415 0x1.26e978d4fda8fp-5,  X 1 8781 0
+      1 023 618 levels (site 1: 491 093, 2: 687, 3: 381 601, 4: 150 157, 5: 40, 6: 40), none above the exact infimum;
+      the 80 lines of sites 5 and 6 are the levels of the cross-hyperplane rule (upper end of the range 1/2, level <= w).
+  row 5975 = level 1, index 6330, the box whose digest a build of the referee with another compiler did not reproduce:
+      trace_row5975_L1_6330_drx.txt.gz  (8 686 374 bytes, SHA-256 90109c0a...86be8b0c; unpacked 286 832 273 bytes,
+      1 009 663 lines, SHA-256 277df40b...4aa65d31), trace_row5975.replay.txt, .replay.out, .check.log
+      R 1 6330 0x1.fc56f84314be4p+1 0x1.05df1092e6f89p-2 242 1009661 5ff504f83f52a178 0x1.26e978d4fdf1fp-5,  X 1 6330 0
+      1 009 661 levels (site 1: 790 785, 2: 531, 3: 163 771, 4: 54 574), none above the exact infimum.
+In both, digest and number of levels equal those of the ledger of the run, and stop, dec and the number of cells are
+those of the checkpoint (corrected script, which fails if a record is missing).  Full digests: SHA256SUMS.txt.
+
+What this trace shows about the condition (I) of the paper (Section 2.2).  The range ml, mh of |M| in a line L is the
+range of ONE affine form, obtained by adding the forms of the blocks of the group M (function mid_adm etc.), not the
+sum of the ranges of the blocks.  Line L number 157854 (site 3, code 84: M = h p3 p4, N1 = p2 p5) has
+mh = 1 - a1^- - a2^- - a5^- = 0.49131275880..., while sup|h| + sup a3 + sup a4 = 0.50125715601... > 1/2 over the
+same cell.  The paper requires the conditions of a grouping at the points of the cell (first number), not on the
+bounding box in the block sizes (second number); the referee's example is quoted there.
 
 SHA-256   trace_row5642_L1_5733_drx.txt     17271e91551b3e897d46a16ae628859cacb15c3bee9cb9e34cf0f46c7cf80402  (unpacked)
           trace_row5642_L1_5733_drx.txt.gz  a056e24f1df3e2e9d6393d6e13342d49cdb843d12a9f9c745d96325598d8b6de  (8 828 976 bytes)

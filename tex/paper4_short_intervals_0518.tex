@@ -113,8 +113,12 @@ $0.008\,y/\log x$ primes.
 
 The second assertion follows from the first by Theorem~\ref{thm:main}. The proof of the first is
 computer-assisted, in the same sense as the proof of \Pone{}, Theorem~1.2: the sum is evaluated by a program in
-which the quantities which enter the loss are rounded outwards operation by operation, the sieving levels are
-rounded down, for the exact value $\theta=259/500$ (Section~\ref{ss:levels}), and the tests of
+which the factors of every term of the loss (measures of cells, bounds for the stopping operator and for its
+deductions) are computed with outward rounding, operation by operation; the products of these non-negative factors
+and the sums over inner cells are formed in rounding to nearest, and their error is covered by a final factor
+$1+10^{-9}$ (Section~\ref{ss:program}, Table~\ref{tab:path}); the sum over the boxes is accumulated with upward
+rounding; the sieving levels are
+rounded down, for the exact value $\theta=259/500$ (Section~\ref{ss:levels}); and the tests of
 admissibility are protected by a margin which exceeds their error by several orders of magnitude
 (Section~\ref{ss:program} and Section~\ref{ss:num-verification}\,(iv)); this raised the total from $0.99079$, the
 value of the floating-point program, to $0.99167$, which rounded up is the bound $0.99168$ (in \Pone{}: from $0.92689$ to $0.92737$). What the proof uses
@@ -169,8 +173,9 @@ region $\al_2>\beta_0$, can be restated on subregions for every $\theta>\half$, 
 allow does not lose less than stopping. (iii) The weights of \Pone{}, (4.2), can be replaced by their mirror
 image under $(\al_1,\al_2)\mapsto(1-\al_1-\al_2,\al_2)$ on any measurable part of $A\cup E$; for $\theta=0.5175$
 the mirrored terms, which admit no decomposition, lose more than the terms they replace. With the present
-decomposition a sample of $50$ boxes puts the sum for $\theta=0.5175$ near $1.09$, so that $0.518$ is close to the
-limit of the method as it stands.
+decomposition a sample of $50$ boxes puts the sum for $\theta=0.5175$ near $1.09$. This is an observation on a
+sample, with the present decomposition and parameters; it suggests that they do not reach $0.5175$, and it is not
+a statement about the limit of the method.
 
 \subsection*{Use of artificial intelligence}
 The author used the large language model Claude (Anthropic) throughout this work: to write and revise the C++
@@ -187,7 +192,13 @@ content.
 \section{The framework}\label{sec:frame}
 
 \subsection{Notation}
-Throughout, $\half<\theta\le\tfrac{13}{25}$, $\eps_0=10^{-5}$, $0<\eps\le\eps_0$, $w=2\theta-1$, $\kap=1-\theta$,
+Throughout, $\half<\theta\le\tfrac{13}{25}$, $\eps_0=10^{-5}$, $w=2\theta-1$, $\kap=1-\theta$,
+\begin{equation}\label{eq:eps1}
+  0<\eps\le\eps_1:=\min\bigl(\eps_0,\tfrac18w\bigr)
+\end{equation}
+(for $\theta=0.518$, and for every $\theta\ge\half+4\times10^{-5}$, $\eps_1=\eps_0$; the second bound is needed for
+$\theta$ close to $\half$ only, see (ii) in Section~\ref{ss:inputs}, and the values $\eps_1<\eps\le\eps_0$ of
+Theorem~\ref{thm:main} are reached at the end of its proof),
 $\beta_0=\half(3\theta-1)$ (the region $\al_2>\beta_0$ is that of \Pone{}, (4.1), and enters the weights; the
 computation tests $\al_2\le\beta_0-4\eps_0$ before it decomposes a box, Section~\ref{sec:comp}), $\cL=\log x$, $y=x^{\theta+\eps}$, $y_1=x\exp(-3\cL^{1/3})$, $\varrho=y_1/x$,
 $T_0=\exp(\cL^{1/3})$, $T=x^{\kap-\eps/2}$, $\cA=[x-y,x)\cap\mathbb Z$ and $\cB=[x-y_1,x)\cap\mathbb Z$, as in
@@ -227,6 +238,17 @@ $\half<\theta<\tfrac35$; Lemmas~10 and~11 need $\theta>\half$ only; Lemmas~13 an
 Lemma~12 holds for $\half<\theta\le\tfrac7{13}$ once the cap of the level is $\Gamma(\theta)$, given Lemma~9.
 Lemma~9 of \cite{BHP} is proved in \Pone{}, Appendix~B.8, for $\half<\theta<\tfrac47$ and every $g\in\mathbb N$.
 
+One step of \Pone{}, Appendix~B.5, involves $\eps$ together with $\theta$, and for it the range of $\eps$ has to
+be restricted when $\theta$ is close to $\half$. In the proof of Lemma~12 the sums $c_k'(j)$ are treated with a
+polynomial of size at most $\al^{*}$, and this requires $\al^{*}\le\theta-\eps$; in \Pone{} it is deduced from
+$\al^{*}\le\half+\eps$, which suffices there because $\theta\ge\tfrac{13}{25}$ and $\eps\le10^{-5}$. For a general
+$\theta$ it requires $2\eps\le\theta-\half$: for instance, for $\theta=0.500001$ and $\eps=10^{-5}$ we have
+$\theta-\eps<\half$, and the step fails already for $\al^{*}=\half$. (We owe this remark to a referee.) Under
+\eqref{eq:eps1} we have $\half+\eps+O(1/\cL)\le\half+\tfrac18w+O(1/\cL)<\theta-\eps$, since
+$\theta-\half=\half w$; the term $O(1/\cL)$ allows for the sizes of the dyadic ranges, see the paragraph on
+groupings and the removal of conditions below. This is the only reason for the second bound in \eqref{eq:eps1},
+and for $\theta=0.518$ it is not a restriction.
+
 \emph{(iii) Through the cap $\Gamma(\theta)$.} With $w=2\theta-1$ the three terms in the definition of
 $\Gamma(\theta)$ are
 \[
@@ -243,16 +265,35 @@ nor here, where the terms with $\al_2>\beta_0$, in particular those of $E\cup F$
 statements (I), (II), (P) below, and Proposition~D, hold for every $\half<\theta\le\tfrac{13}{25}$.
 
 \smallskip\noindent\textbf{(I) Groupings.} Finitely many blocks $b_1,\dots,b_r$ \emph{have a grouping} on a
-polyhedron $\Omega$ of sizes if they can be distributed into three groups $(M\mid N_1\mid N_2)$ whose sizes
-$(\al,\beta,\gamma)$ satisfy, at every point of $\Omega$, $0\le\al\le\half$ and one of the conditions $D_0$,
-$D_1$, $D_2$ of \Pone{}, Lemma~2.12, or $D_3$ of \Pone{}, Lemma~2.13 (with the same condition at every point).
-\emph{Here and below ``at every point of $\Omega$'' is meant in the following strong sense: the conditions hold at
-every point of the bounding box of $\Omega$ in the coordinates of the block sizes, that is, when the size of each
-block ranges independently over its range on $\Omega$.} This is how a grouping is certified in the computation
-(the range of the size of each group on a cell is formed, and every inequality is tested at its worst corner,
-Section~\ref{sec:comp}), and it is what the removal of cross-conditions needs, see (P) below. In particular the
-condition $\al\le\half$ is required of the supremum of the size of $M$ over the box. Then
-for every $\nu'\le\nu:=\inf\nu(\al)$, the infimum over the box,
+polyhedron $\Omega$ of sizes if they can be distributed into three groups $(M\mid N_1\mid N_2)$, the same at every
+point of $\Omega$, whose sizes $(\al,\beta,\gamma)$ satisfy, at every point of $\Omega$, $0\le\al\le\half$ and one
+of the conditions $D_0$, $D_1$, $D_2$ of \Pone{}, Lemma~2.12, or $D_3$ of \Pone{}, Lemma~2.13 (with the same
+condition at every point), \emph{with a fixed margin}: there is a number $\eta_1>0$, independent of the point and
+of $x$, such that the inequalities of $D_0$, $D_1$, $D_2$ hold with their right sides diminished by $\eta_1$, and
+such that in the case $D_3$ the hypotheses of Proposition~D hold, with fixed constants $c$, $\delta$, at every
+triple of sizes within $\eta_1$ of a triple $(\mu,\beta,\gamma)$, $\al\le\mu\le\al^{*}(\al)+\eps$, of \Pone{},
+Lemma~2.13. The conditions $0\le\al\le\half$ carry no margin.
+
+\emph{The size of a group is the sum of the sizes of its blocks at one and the same point of $\Omega$.} The sizes
+of the blocks are affine functions on $\Omega$ (a cofactor has size $1$ minus the sum of the other sizes), hence so
+are $\al$, $\beta$, $\gamma$, and a variable which occurs in two blocks of a group with opposite signs cancels: if
+$M$ consists of the cofactor $h$ of five sieving primes, of size $1-\al_1-\dots-\al_5$, and of $p_3$ and $p_4$,
+then $\al=1-\al_1-\al_2-\al_5$. The conditions are required at the points of $\Omega$. They are \emph{not} required
+on the larger set on which the size of each block ranges independently over its range on $\Omega$ (the bounding
+box of $\Omega$ in the coordinates of the block sizes); see the remark at the end of the paragraph on groupings
+and the removal of conditions below, where it is also shown that the conditions on $\Omega$ suffice. In the
+computation a grouping is certified on a cell, a box in the variables of the decomposition which contains
+$\Omega$: the affine forms of the blocks of each group are added, the range of each of the three sums over the
+cell is formed, and every inequality is tested at the worst corner of the box of these three ranges, with
+$\al^{*}$ replaced by its supremum over the range of $\al$
+(Section~\ref{sec:comp}; in the case $D_3$ every cell of the table of Proposition~D which meets the box of the
+triples $(\mu,\beta,\gamma)$, $\inf\al\le\mu\le\sup\al^{*}+4\eps_0$, enlarged by $10^{-6}$ in every direction, must
+be accepted). This certifies the conditions at every point of the cell, hence of $\Omega$. The
+condition $\al\le\half$ is thus required of the supremum over the cell of the affine form of $M$, and the margin
+is $\eta_1=10^{-6}$ (the tests of $D_0$--$D_2$ are tightened by $4\eps_0$ and contain at most $2\eps\le2\eps_0$,
+and the error budget of the tests is $2.1\times10^{-11}$, Section~\ref{ss:num-verification}\,(iv)). Then, the
+conditions which define $\Omega$ being removed by (P) below,
+for every $\nu'\le\nu:=\inf_{\Omega}\nu(\al)$,
 \begin{equation}\label{eq:asy}
   \sum_{\Omega}S(\cA_{b_1\cdots b_r},x^{\nu'})=\frac{y}{y_1}\sum_{\Omega}S(\cB_{b_1\cdots b_r},x^{\nu'})
   +O_A\bigl(y\cL^{-A}\bigr).
@@ -333,19 +374,94 @@ part it is a reversed term, with the free block $m$ of size $\al_1>\al_3\ge w_{-
 and of the third item; no new case arises.
 \end{itemize}
 
-\emph{Groupings and the removal of conditions.} When a cross-condition is removed by the Perron integral, the sums
-which appear are sums without that condition, and the hypotheses of (I) and (II) must hold for them. In the proof of
-\Pone{}, Proposition~2.19, in its present form, this is arranged as follows. The range of every variable is first
-divided into dyadic intervals $[N,2N)$; an end of a range which is not an end of a dyadic interval becomes one more
-cross-condition, with a single non-zero coefficient, which is transversal. A product of dyadic intervals which
-contains no point satisfying all the conditions is omitted. For the others, all sizes lie within $O(1/\cL)$ of
-$\Omega$, the set cut out by the ranges and the conditions. Hence the hypotheses with a margin $4\eps_0$ hold on these
-products for large $x$, and the two without a margin, $\al\le\half$ and the bound for the level, hold up to
-$O(1/\cL)$, which is how they enter the proofs of \cite[Lemmas~10--12]{BHP} (\Pone{}, proof of Proposition~2.19 and
-\S B.4). The induction then runs over complete dyadic ranges only: the thin layer of a condition is majorised by a
-weight which is an integral of twists, so that no variable is restricted to a part of a dyadic range at any step,
-and the estimates are uniform in the twists by Lemma~\ref{lem:twist}. The formulation of (I) on the bounding box
-of $\Omega$ is therefore more than is needed; we keep it, because it is what the computation verifies.
+\emph{Groupings and the removal of conditions: the hypotheses are needed on $\Omega$ only.} When a cross-condition
+is removed by the Perron integral, the sums which appear are sums without that condition, and the hypotheses of
+\Pone{}, Lemmas~2.12 and~2.13, and of (II) must hold for them. \Pone{}, Proposition~2.19, is stated with these
+hypotheses at every point of the box of the ranges of the variables. Its proof uses them on $\Omega$, the set of
+sizes cut out by the ranges and the conditions, and says so at the end of its first paragraph. Since in this paper
+the groupings are certified on $\Omega$ and not on that box, we go through the places of that proof at which the
+hypotheses enter. The variables are the prime variables obtained by splitting every block into its prime factors;
+their number is at most a constant $r_0$, their sizes are at least $w_{-}$, and the size of a group is the sum of
+the sizes of its variables.
+
+\emph{(1) Complete dyadic ranges.} The range of every variable is divided into dyadic intervals $[N,2N)$; an end of
+a range which is not an end of a dyadic interval becomes one more cross-condition, with a single non-zero
+coefficient, which is transversal. A product of dyadic intervals which contains no point satisfying all the
+conditions is omitted; $O(\cL^{r_0})$ products $P$ remain. The induction on the number of conditions then runs
+over complete dyadic ranges only: the thin layer of a condition is majorised by a weight which is an integral of
+twists, so that no variable is restricted to a part of a dyadic range at any step, and the estimates are uniform in
+the twists, in the thresholds and in $P$ by Lemma~\ref{lem:twist}. In particular the factor of $N_1$ to which
+Heath-Brown's identity is applied in the case $D_0$ is a prime variable over a complete dyadic range.
+
+\emph{(2) A witness in $\Omega$.} In each remaining product $P=\prod_i[N_i,2N_i)$ fix a point which satisfies all
+the conditions, and let $\omega_P\in\Omega$ be its vector of sizes. The sum over $P$ without the conditions is a sum
+of \Pone{}, Lemma~2.12 or~2.13, whose polynomials $M$, $N_1$, $N_2$ are products of polynomials over dyadic
+ranges. As in \cite{BHP}, the size of such a polynomial is defined through the lower ends of its ranges:
+$\al_P=\sum_{i\in M}\log N_i/\cL$, and likewise $\beta_P$, $\gamma_P$. Since $N_i\le n_i<2N_i$ at the witness,
+\begin{equation}\label{eq:witness}
+  \al(\omega_P)-\eta\le\al_P\le\al(\omega_P),\qquad \eta=r_0\log2/\cL,
+\end{equation}
+and the same holds for $\beta_P$, $\gamma_P$; the size of the free block on $P$ differs from its size at
+$\omega_P$ by at most $2\eta$. What is known are the hypotheses at the one point $\omega_P$, and what is needed are
+the hypotheses of the lemma for the sum over $P$.
+
+\emph{(3) The hypotheses with a margin.} Let $h_P=h(\al(\omega_P))$ be the integer of \Pone{}, (2.11), at the
+witness. For a fixed integer $h$ the two functions whose maximum is $\al^{*}$ are affine in $\al$ with slopes
+$\pm1/(2h-1)$. Hence the inequalities of $D_0$, $D_1$, $D_2$, which hold at $\omega_P$ with the margin $\eta_1$,
+hold for $(\al_P,\beta_P,\gamma_P)$ and for $\al^{*}$ formed with $\al_P$ and $h_P$ as soon as $4\eta<\eta_1$. In
+the case $D_3$ the triples required for the sum over $P$ lie within $2\eta$ of triples required at $\omega_P$,
+where the hypotheses of Proposition~D are assumed on a neighbourhood of radius $\eta_1$; no continuity of these
+hypotheses in the sizes is used. The conditions of (II) carry the margin $4\eps_0$ and are treated in the same way,
+and the lower bound $\lambda_{*}$ of \eqref{eq:free} for the free block becomes $\lambda_{*}-2\eta\ge\half\lambda_{*}$.
+
+\emph{(4) The two hypotheses without a margin: $\al\le\half$ and the bound for the level.} At the witness,
+$\al(\omega_P)\le\half$, $\half-h_Pw\le\al(\omega_P)\le\half-(h_P-1)w$ and
+$\nu'\le\nu(\al(\omega_P))=\min\bigl(2(\theta-\al(\omega_P))/(2h_P-1),\Gamma(\theta)\bigr)$. By \eqref{eq:witness},
+\[
+  \al_P\le\half,\qquad \al_P\le\half-(h_P-1)w,\qquad
+  \nu'\le\min\Bigl(\frac{2(\theta-\al_P)}{2h_P-1},\Gamma(\theta)\Bigr),\qquad \al_P\ge\half-h_Pw-\eta,
+\]
+the first three exactly, because $\al_P\le\al(\omega_P)$ and $2(\theta-\al)/(2h_P-1)$ decreases in $\al$; only the
+last, the lower one of the two inequalities which define $h_P$, can fail, by at most $\eta$. The proofs of
+\cite[Lemmas~10--12]{BHP} are applied to the sum over $P$ with the integer $h_P$ of the witness, not with
+$h(\al_P)$, which may be $h_P+1$. By \Pone{}, \S B.4, these proofs are valid for every positive integer $h$ which
+satisfies the two inequalities defining it, and if the inequality $\al\ge\half-hw$ fails by $\eta\ge0$, the upper
+bound in (3.20) and the bound (3.22) of \cite{BHP} hold with $2\eta$ added on the right; with $\eta=O(1/\cL)$ this
+changes the lengths of the polynomials concerned by bounded factors, and $\al^{*}\le\half+\eps+2\eta<\theta-\eps$
+by \eqref{eq:eps1}. This is the sense in which, in the proof of \Pone{}, Proposition~2.19, the two hypotheses are
+said to hold up to $O(1/\cL)$. We note that the continuity of $\nu$ is not used and could not be: $\nu$ jumps at
+the points $\half-jw$ (for $\theta=0.518$, $\nu(0.464)=\tfrac{242}{3375}=0.0717\ldots$, while $\nu(a)\to0.036$ as
+$a$ increases to $0.464$), a level $\nu'$ admissible at a witness with $\al(\omega_P)=\half-jw$ may exceed
+$\nu(\al_P)$ by a fixed amount, and the product $P$ is nevertheless treated with the level $\nu'$, by means of the
+integer $h_P$.
+
+\emph{(5) Summation.} The error term for each $P$ is $O_A(y\cL^{-A})$ with a constant independent of $P$, and
+there are $O(\cL^{r_0})$ products. Hence \eqref{eq:asy} holds under the hypotheses of (I) as they are stated above,
+on $\Omega$.
+
+\emph{The condition on the bounding box is not verified, and is not needed.} An earlier version of this paper
+formulated (I) on the bounding box of $\Omega$ in the coordinates of the block sizes and asserted that the
+computation verifies the conditions there. This was wrong: the computation verifies them for the ranges of the
+three group sizes, as described under (I), and the stronger condition fails for groupings which it uses, as the
+referee of that version showed by the following example. In the cell
+\begin{gather*}
+  \al_1\in[0.28103,0.28344],\qquad \al_2\in[0.14330,0.14519],\qquad \al_3\in[0.14270,0.14284],\\
+  \al_4\in[0.11070,0.12052],\qquad \al_5\in[0.08435,0.09501]
+\end{gather*}
+(a cell of Mid in the box of row $5642$ of the earlier final table; the decimals are rounded outwards, the exact end
+points are those of the $157\,854$th level of the trace of this box in the archive, file
+\file{gate_v2/trace_row5642_L1_5733_drx.txt.gz}) the five blocks
+$\{h,p_2,p_3,p_4,p_5\}$ are grouped as $(h\,p_3p_4\mid p_2p_5\mid\cdot)$. At every point of the cell
+$|M|=1-\al_1-\al_2-\al_5\le0.4913128$, which is what the program tests, and the level used, $0.0533744\ldots$, is
+$8\times10^{-15}$ below $2(\theta-\sup|M|)$. But $\sup|h|+\sup\al_3+\sup\al_4=0.5012571\ldots>\half$: on the
+bounding box in the coordinates of the block sizes the condition $|M|\le\half$ fails for this grouping, and no
+other choice of the group $M$ among the five blocks has $\inf\nu$ as large as $0.05$ there (of the $32$ choices,
+$9$ exceed $\half$, and the largest infimum among the others is $0.0438$, for $M=p_2p_3p_4$). The points
+of that box at which it fails are not sizes of any term of the sum: they combine the cofactor of one point of the
+cell with the primes of another. The same is true of the cross-hyperplane rule, where a cell of $\al_3$ is cut by
+$\al_1+\al_3\le\half$ and $M=p_1p_3$: $|M|\le\half$ holds at every point of the part by its definition, and
+$\sup\al_1+\sup\al_3>\half$ whenever the hyperplane meets the interior of the cell. In both cases the conditions
+hold at every point of $\Omega$, which is what (I) requires and what (1)--(5) use.
 
 The cross-conditions introduced in this paper are transversal for the same reason as those listed in \Pone{},
 Table~1: every one of them is a condition on the sizes of named variables (the sieving primes, the prime factors
@@ -479,6 +595,9 @@ The second condition in \eqref{eq:Vhyp} says that the level stays below the size
 amount.
 
 \begin{proof}
+If all the coefficients of the sizes in $\lambda$ vanish, $\lambda$ is a constant in $[\lambda_0,\nu]$ and
+\eqref{eq:V} is \eqref{eq:asy} at this fixed level; the conditions introduced below would then be identically
+true or false and would not be cross-conditions. We therefore assume that $\lambda$ has a non-zero coefficient.
 Let $\eta=\cL^{-A}$, $\lambda_j=\lambda_0+j\eta$, $\lambda_j^{+}=\min(\lambda_{j+1},\nu)$ and
 $\Omega_j=\Omega\cap\{\lambda_j\le\lambda<\lambda_{j+1}\}$, $0\le j\le\eta^{-1}$. The sets $\Omega_j$ are
 disjoint and cover $\Omega$; each is $\Omega$ with two cross-conditions whose coefficients are those of $\lambda$,
@@ -664,8 +783,9 @@ prime factors below $q$ whose least prime factor is not in $\cG_k^{0}$, a set wh
 only, and the outer measure of the admissible $h$ of size in $dc$ is $\Fst(c,a_h;\cG_h^{0})\,dc$ (\Pone{}, (3.3)).
 By Lemma~\ref{lem:dens}, applied to the count of $k$ and to its deduction (the $k=g'k'$ with $|g'|\in\cG_k^{0}$, a
 finite union of sums of the same kind with the further variable $g'$), the sum over $S_3$ on $\cB$ is
-$(1+o(1))\,(y_1/\cL)$ times the integral of $\Fst(c,a_h;\cG_h^{0})\,\Fst(\varkappa,|q|;\cG_k^{0})$ with respect to
-the stated measure.
+$y_1/\cL$ times the sum of $o(1)$ and of the integral of $\Fst(c,a_h;\cG_h^{0})\,\Fst(\varkappa,|q|;\cG_k^{0})$
+with respect to the stated measure (the error is additive, as in Lemma~\ref{lem:dens}: if the integral vanishes,
+the sum is $o(y_1/\cL)$).
 \end{proof}
 
 With $t\ge3$ the configurations in $\cG_h$, $\cG_k$ have at least seven blocks, so that by the convention of (II)
@@ -956,7 +1076,8 @@ $(h,p_2,p_3,q,q',q'')$ have the measure $\Fst(c,\al_3;\cG_h^{0})\,dc$ in $h$ (\P
 $h\in S_1^{c}$ of size in $dc$) times $\prod d\al_i/\al_i$ in the primes; moreover $|q''|\ge z'\ge w_{-}$ and
 $R''\ge\tfrac14R>\tfrac18w_{-}$, since $2|q''|\le R'$, $2|q'|\le R$ and $R>\half w_{-}$. By Lemma~\ref{lem:dens}, applied
 on each of the finitely many polyhedra on which the conditions of $\Sigma^{+}$ are fixed, the sum of these counts is
-$(1+o(1))\,(y_1/\cL)$ times the integral of $\Fst(c,\al_3;\cG_h^{0})\,|q''|^{-1}\omega(R''/|q''|)$. Integration over
+$y_1/\cL$ times the sum of $o(1)$ and of the integral of $\Fst(c,\al_3;\cG_h^{0})\,|q''|^{-1}\omega(R''/|q''|)$ (an
+additive error, as in Lemma~\ref{lem:dens}). Integration over
 $|q''|$ and $|q'|$ gives the double integral in \eqref{eq:dec}, a function of $(c,\al_2,\al_3,|q|)$. For fixed
 $\al_2,\al_3$, $|dc|=|d\al_1|=\al_1\,d\al_1/\al_1$.
 \end{proof}
@@ -1043,7 +1164,9 @@ $\mathrm{dec}(Q)=+\infty$.
 \end{itemize}
 Here and everywhere in the decomposition a \emph{level} is a number not exceeding the infimum of $\nu$ over the cell
 concerned, as required by (I); the computation uses rigorous lower bounds for these infima, all at least $w_{-}$
-(Section~\ref{ss:levels}). The tests of admissibility are made uniformly on the cells concerned, and every
+(Section~\ref{ss:levels}). The tests of admissibility are made uniformly on the cells concerned, in the sense
+described under (I): on the ranges over the cell of the sizes of the three groups, each size being one affine form
+in the variables of the cell, and not on the ranges of the single blocks. Every
 inequality in them is tightened by $4\eps_0$, as in \Pone{}, Section~4.5: the conditions $D_0$--$D_3$ of the
 groupings (including the cells of Proposition~D), the conditions (II-9), (II-18), (II-C) of $\cG$ and the conditions
 of Propositions~C and~D (with $c=\delta=1.4\times10^{-4}$). Not tightened, because they are not conditions of the
@@ -1073,13 +1196,25 @@ density of the sum of their positive parts. (A family which only covers $\mathfr
 boxes, into disjoint half-open pieces; each piece inherits the bounds of its box, and the sum does not increase.) Each treatment is admissible by \Pone{}, Sections~3--5, by Theorem~\ref{thm:mid} and by
 Theorem~\ref{thm:dec}. The conditions of (I), (II) and of Proposition~D contain $\eps$; since every test is
 tightened by $4\eps_0$, they hold for every $\eps\in(0,\eps_0]$ simultaneously (\Pone{}, Section~4.5), so that one
-and the same decomposition is valid for all these $\eps$, with the same loss. Hence the decomposition has loss at
+and the same decomposition is valid for all $\eps\in(0,\eps_1]$, with the same loss, and with the margin $\eta_1$
+required in (I). Hence the decomposition has loss at
 most $L_{2}(\theta)+\varsigma(\delta)$, and \Pone{}, Lemma~2.1, gives
 \[
   \liminf_{x\to\infty}\ \bigl(\pi(x)-\pi(x-y)\bigr)\frac{\cL}{y}\ \ge\ 1-L_{2}(\theta)-\varsigma(\delta)
 \]
 for every $\delta>0$. Since $\varsigma(\delta)\to0$ as $\delta\to0$ by \eqref{eq:strip}, the left side is at least
-$1-L_2(\theta)$, which is the first assertion. For the second, let
+$1-L_2(\theta)$, which is the first assertion for $0<\eps\le\eps_1$, the range \eqref{eq:eps1} in which the inputs
+have been used.
+
+\emph{The values $\eps_1<\eps\le\eps_0$} (they exist only for $\theta<\half+4\times10^{-5}$). Let $y=x^{\theta+\eps}$,
+put $x_0=x$ and $x_{j+1}=x_j-x_j^{\theta+\eps_1}$, and let $J$ be the largest index with $x_J\ge x-y$. The intervals
+$(x_{j+1},x_j]$, $j<J$, are disjoint, lie in $(x-y,x]$ and cover it up to an interval of length at most
+$x^{\theta+\eps_1}=o(y)$; and $x_j\ge x-y\ge\half x$. By the case already proved, applied to $x_j$ and $\eps_1$,
+each of them contains at least $(1-L_2(\theta)-o(1))\,(x_j-x_{j+1})/\log x$ primes, where $o(1)$ is uniform in $j$:
+the case proved is a statement for all sufficiently large values of its variable, the $x_j$ are at least $\half x$,
+and $\log x_j\le\log x$. Summation over $j<J$ gives at least
+$(1-L_2(\theta)-o(1))\,(y-x^{\theta+\eps_1})/\log x=(1-L_2(\theta)-o(1))\,y/\log x$ primes in $(x-y,x]$. This is
+the first assertion for these $\eps$. For the second, let
 $\theta'\in(\theta,1)$, so that $x^{\theta'}=o(x)$. If $\theta'\le\theta+\eps_0$ it is the first assertion with $\eps=\theta'-\theta$; otherwise
 divide $[x-x^{\theta'},x]$ into intervals $[x'-x'^{\,\theta+\eps_0},x']$, as in \Pone{}, Section~2.1.
 \end{proof}
@@ -1240,11 +1375,16 @@ changes nothing else, decides the condition exactly. Every end point of a cell i
 multiple of $2^{-72}$ (this holds for every double of absolute value at least $2^{-19}$, and the sizes are at least
 $w_{-}$), so the upper end of the range of $|M|$, a sum of at most $8$ such numbers with integer coefficients and of
 the constant $1$, is formed without error in integer arithmetic with the unit $2^{-72}$ and compared with $\half$.
+The range is that of the affine form of $M$ in the variables of the cell, the coefficients of the forms of its
+blocks having been added first, as (I) requires (functions \texttt{half\_ok\_adm}, \texttt{half\_ok\_T}); it is
+the supremum of $|M|$ over the points of the cell, not the sum of the suprema of the blocks of $M$, which can be
+larger than $\half$ for a grouping which is kept (Section~\ref{ss:inputs}).
 A grouping is kept only if the exact upper end is at most $\half$; an end point which is not on the grid would
 reject it. (The two levels of the cross-hyperplane rule of \Pone{}, Proposition~5.4, need no such test. There a cell
 of $\al_3$ is divided along the hyperplane $\al_1+\al_3=\half$; on one side $M=p_1p_3$ and on the other $M$ is the
 complementary block, of size $1-\al_1-\al_3$, so that $|M|\le\half$ is the condition which defines the side, a
-cross-condition of Table~\ref{tab:faces}, and not a comparison made in floating point. The program passes the range
+cross-condition of Table~\ref{tab:faces}, and not a comparison made in floating point; by (I) the condition is
+needed at the points of each side only, and it does not hold on the whole cell. The program passes the range
 with the constant upper end $\half$ to the level function, which returns the level $w^{\rm fp}_--8.1\times10^{-15}$
 of the preceding paragraph.) The test follows the test of the previous program and can only reject groupings which that program
 accepts; no floating-point operation is added or changed. Hence, if no grouping is rejected, every record of a run
@@ -1275,10 +1415,24 @@ $3\times10^{5}$ and $3\times10^{6}$ of them). Following a suggestion of the refe
 the function concerned, the grouping, the end points of the variables of the cell, the computed range of $|M|$ and
 the level. For every box of every pass it writes the number of levels, the digest and the smallest level to a file
 (option \file{levels=}), before the record of the box. A second mode (\file{lvreplay=}, \file{lvtrace=}) evaluates any
-given box of the run again, on one thread, and writes out all these data; a replay which reproduces the digest has
-gone through the same sequence of levels. The script \file{levels_ledger_check.py} then recomputes the digest from
+given box of the run again, on one thread, and writes out all these data. The digest is a check value of $64$
+bits: a replay which reproduces it, together with the number of levels, has in all likelihood gone through the same
+sequence of levels, but equality of digests is evidence of this and not a proof, and where we say below that two
+runs have the same levels on the strength of their digests it is meant in this sense. The script
+\file{levels_ledger_check.py} then recomputes the digest from
 the trace and verifies every level in exact rational arithmetic: the range of $|M|$ is recomputed for the recorded
-grouping, and the level must not exceed the infimum of $\nu$ over the exact range. The ledger consists of integer
+grouping, and the level must not exceed the infimum of $\nu$ over the exact range. (As first written, the script
+read the output of the replay in the default encoding; a file beginning with a byte order mark then yielded no
+record, and the comparison of the replay with the trace and with the record of the run was skipped without
+notice. This was found by the referee of the previous version, for the trace of one box which is in the archive.
+The script now reads such files, and fails if a box of the trace has no record of the replay or of the run; the
+check of that box has been repeated and passes, and seven cases with altered or missing records give the expected
+results. The tests of the levels themselves were not affected. With the corrected script two further boxes have
+been replayed with a complete trace, by the executable of the computation: the box with the largest weighted
+cross-hyperplane part (level~$1$, index $8781$; $1\,023\,618$ levels, $80$ of them levels of the cross-hyperplane
+rule) and a box whose digest a build of the referee with another compiler did not reproduce (level~$1$, index
+$6330$; $1\,009\,661$ levels). In both the replay reproduces the record of the run, no grouping is rejected, and
+every level passes the exact test; the traces are in the archive, \file{gate_v2/trace_row5642_README.txt}.) The ledger consists of integer
 operations on bit patterns and does not enter the computation: on six boxes of the initial grid a build without it
 gives the same records bit for bit, and for three of them (among them one with reversal, Mid and Dec) the replay
 reproduces the digest of a run with three threads and all $4.9\times10^{6}$ levels pass the exact test (these
