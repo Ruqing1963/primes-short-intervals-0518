@@ -4,10 +4,10 @@ Ruqing Chen, *Primes in short intervals below the exponent 13/25: a role reversa
 Date of this reply: 27 December 2026
 
 - Version reviewed: [347fed5](https://github.com/Ruqing1963/primes-short-intervals-0518/tree/347fed5b9c366c39a4e2909bca51d8c33ed145d5)
-- Revised version: the commit which contains this reply (main; 39 pages, previously 37)
-- Source of the report: `paper7/0518-round5/审查报告.md` and `分组证明专项.md` in `Paper7_Paper2_Paper5_复审包.zip`. This reply concerns Paper 7 (0.518) only; the comments on Paper 2 and Paper 5 are not treated here.
+- Revised version: [7d41a2b](https://github.com/Ruqing1963/primes-short-intervals-0518/tree/7d41a2b) (main; 39 pages, previously 37)
+- Source of the report: the review report and the separate note on the proof of the grouping statement, both in the folder `paper7/0518-round5/` of the review package of 2026-12-27. This reply concerns Paper 7 (0.518) only; the comments on Paper 2 and Paper 5 are not treated here.
 - M denotes line numbers of the revised `tex/paper4_short_intervals_0518.tex`; P1 is version 3 of the 13/25 paper; BHP is the paper of Baker, Harman and Pintz.
-- This is a translation of `第五轮答复说明.md`; if the two differ, the Chinese text is the original.
+- This is a translation of the reply written in Chinese and sent to the referee. The Chinese text is not kept in the repository (it is in its history, commit 7d41a2b).
 
 ## Summary
 

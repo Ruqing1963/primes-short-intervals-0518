@@ -12,7 +12,7 @@ C++ copy xcheck_inner_v2_bhp_gm_p3_v2_drm.cpp: 24 lines inserted into bhp_gm_p3_
   sha256 ee3e4a233a3eab912f9388cd48f13ffff9a03d8f03d1047311b3fba9235fbaaf    9314849  L2_0.5180_mid1_dec1_drm.ckpt
   sha256 89660858859f95521aa46112b57116e3397a6b278ee382a77f1808bb874c69b5      81444  crosscheck_inner_v2.py
   sha256 1845937a2c8fe2f0e6451ea63e2539d68208edba07de464240142a76202df99e      15434  verify_0.5180.py
-  sha256 2926f9806b19af080b93320ff37d2f08c8202b71a84226dd262127e1bb5d114c      22969  C:\Users\LAPPIE\Desktop\Baker错文\bhp_audit\release_bhp_0.5200\stop_independent.py
+  sha256 2926f9806b19af080b93320ff37d2f08c8202b71a84226dd262127e1bb5d114c      22969  C:\Users\LAPPIE\Desktop\Baker\bhp_audit\release_bhp_0.5200\stop_independent.py
 PILOT RUN on the boxes 5 of the sample only (log crosscheck_inner_v2_pilot.log)
 sample: 1 boxes drawn with seed 20261214 among the 13331 boxes carried by dec(Q) which have at most 600 cells of alpha_3 and dec(Q) >= 0.001 (of 26502 boxes carried by dec(Q)); strata: 1 Mid, 0 Dec, 0 cross, 0 other, 0 top; regions: 1 C; levels: [0, 1, 0]
 C++ copy on the 1 boxes (3 s, one thread): stop(Q), dec(Q), the number of alpha_3 cells and the six entries of the breakdown are bit for bit the records of the run (checkpoint, hexadecimal); its output: 98 alpha_3 cells, 2104 alpha_4 cells, 1076 alpha_5 cells treated by Mid, 2240 q-cells of reversals, Dec tried on 2240 (902453 bytes, sha256 9747e07ced01df02c79b76bd1fa408b7bb14dfe498c04bce899c36b38b95b22d; not kept, it is reproduced by this script)

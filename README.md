@@ -1,6 +1,22 @@
 # Primes in short intervals below the exponent 13/25
 
-> **Revision of 2026-12-27 after the fifth referee report** (`Paper7_Paper2_Paper5_复审包.zip`, part Paper 7; text, one
+> **2026-12-27: file names and texts in ASCII only.** The archive contained Chinese characters in three places;
+> they have been removed. (a) The folder with the replies to the referees is now `referee_replies/` and holds the two
+> English texts `reply_round4_en.md`, `reply_round5_en.md`; the Chinese originals are no longer in the repository
+> (they are in its history, commits a495e41 to ddc068f). (b) In this file the names of three review packages are
+> replaced by descriptions. (c) In the six logs of `gate_v2/crosscheck_inner_v2.py`, line 15 prints the path of a
+> file on the author's computer; a directory name in it was shortened by six bytes (two Chinese characters removed).
+> **Nothing else in these logs was changed, but their SHA-256 values have changed**; old -> new:
+> `crosscheck_inner_v2_drl_top13.log` f4d57090...2c128eac -> 066ffb50...e6236f5c;
+> `..._drl_top13_v2.log` 094dccfc...d9a71bc5 -> 18291e09...9d7338c7;
+> `..._drl_top13_v3.log` 7f10f09c...095ff191 -> ac85f0e9...d6059258;
+> `..._drm_top13.log` ac54a40a...80c2bd81 -> d3e45907...f7c0c474;
+> `..._drm_top13_pilot_box5.log` bcfa58e0...a6444674 -> c2cfcf44...1f4c5584;
+> `..._drx_top13.log` d8425fd5...16e2f3b6 -> f9ef9388...6584f6c3.
+> Table 6 of the paper and `SHA256SUMS.txt` give the new values. The text of the paper is otherwise unchanged
+> (one sentence before Table 6 and one in Section 7 (iii) say this).
+
+> **Revision of 2026-12-27 after the fifth referee report** (review package of 2026-12-27, part Paper 7; text, one
 > checking script, two new test scripts; **no number of the computation has changed, the program was not touched,
 > and nothing was recomputed except the checks named below**). 39 pages.
 >
@@ -46,7 +62,7 @@
 > steps (1)–(5), has been checked by the author only; the referee recommends that a specialist in analytic number
 > theory read it before submission. The 13/25 paper has not been corrected yet. The computation was not repeated.
 
-> **Revision of 2026-12-26 after the fourth referee report** (`Paper7_0518_第四轮复审.zip`; text and one checking
+> **Revision of 2026-12-26 after the fourth referee report** (review package of 2026-12-26; text and one checking
 > script; **no number of the computation has changed, and nothing was recomputed except the checks named below**).
 > 37 pages.
 >
@@ -123,7 +139,7 @@
 > Not done: the export, asked for by the referee, of the inputs at the first point where his replay of row 5642
 > diverges from the record (his replay used another compiler).
 
-> **Revision of 2026-12-22 (second referee report, `tex/Astra 6.3审核意见/第二轮审查报告.md`).** The report found that
+> **Revision of 2026-12-22 (second referee report).** The report found that
 > the previous run (`bhp_gm_p3_v2_drl`, 2026-12-16/18) could use a sieving level above the admissible one: the level
 > function was a lower bound for the interval it was given, but that interval, the range of the size of the group M,
 > was formed in rounding to nearest (excess 6.67·10⁻¹⁷ in a cell traced by the referee). The computation was repeated

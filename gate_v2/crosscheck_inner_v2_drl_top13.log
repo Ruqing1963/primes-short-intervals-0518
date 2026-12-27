@@ -12,7 +12,7 @@ C++ copy xcheck_inner_v2_bhp_gm_p3_v2_drl.cpp: 24 lines inserted into bhp_gm_p3_
   sha256 e5114de52f0e8af0ad85c3ee5a93742cc7cc9d2d82691fb3099c2840d8473a21    9314965  L2_0.5180_mid1_dec1_drl.ckpt
   sha256 d1f895c949026ec709d3ab98616db7c620bfd79eca7f27727827964b291a9598      76041  crosscheck_inner_v2.py
   sha256 1845937a2c8fe2f0e6451ea63e2539d68208edba07de464240142a76202df99e      15434  verify_0.5180.py
-  sha256 2926f9806b19af080b93320ff37d2f08c8202b71a84226dd262127e1bb5d114c      22969  C:\Users\LAPPIE\Desktop\Baker错文\bhp_audit\release_bhp_0.5200\stop_independent.py
+  sha256 2926f9806b19af080b93320ff37d2f08c8202b71a84226dd262127e1bb5d114c      22969  C:\Users\LAPPIE\Desktop\Baker\bhp_audit\release_bhp_0.5200\stop_independent.py
 sample: 37 boxes drawn with seed 20261214 among the 13332 boxes carried by dec(Q) which have at most 600 cells of alpha_3 and dec(Q) >= 0.001 (of 26502 boxes carried by dec(Q)); strata: 8 Mid, 8 Dec, 4 cross, 4 other, 13 top; regions: 19 A, 8 C, 10 D; levels: [0, 10, 27]
 C++ copy on the 37 boxes (1433 s, one thread): stop(Q), dec(Q), the number of alpha_3 cells and the six entries of the breakdown are bit for bit the records of the run (checkpoint, hexadecimal); its output: 25560 alpha_3 cells, 454870 alpha_4 cells, 677336 alpha_5 cells treated by Mid, 775136 q-cells of reversals, Dec tried on 775136 (319976419 bytes, sha256 6cb756c1d29742febe4f8e7bbf5762a3fcc66ed31734c516f160c54386b344da; not kept, it is reproduced by this script)
 Python: 25560 cells of alpha_3 to evaluate (set-up of the boxes 18 s)

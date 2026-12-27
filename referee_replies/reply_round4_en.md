@@ -6,7 +6,7 @@ Date of this reply: 26 December 2026
 - Version reviewed: [47dd34d](https://github.com/Ruqing1963/primes-short-intervals-0518/tree/47dd34d872b6941be859529a7d09a7bd3315e4d5)
 - Revised version: [97c3c42](https://github.com/Ruqing1963/primes-short-intervals-0518/tree/97c3c42) (main; 37 pages, previously 33)
 - M and N denote line numbers of the revised `tex/paper4_short_intervals_0518.tex` and `tex/paper4_numerics_0518.tex`; P1 is version 3 of the 13/25 paper.
-- This is a translation of `第四轮答复说明.md`; if the two differ, the Chinese text is the original.
+- This is a translation of the reply written in Chinese and sent to the referee. The Chinese text is not kept in the repository (it is in its history, commit a495e41).
 
 ## Summary
 

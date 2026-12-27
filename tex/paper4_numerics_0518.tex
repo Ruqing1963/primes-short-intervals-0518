@@ -195,8 +195,8 @@ the region $A$, and have up to $826$ final cells of $\al_3$. (The first line and
 of the script describe the whole sample of $37$ boxes as drawn among the boxes with at most $600$ cells; this
 wording is that of the first sample and is inaccurate for the $13$ added boxes: the limit applies to the number of
 cells in the record of a box, which counts the bisected cells as well, and this number is at most $566$ for the
-$24$ boxes drawn and between $1182$ and $1640$ for the $13$ added ones. The script and its logs are left as they
-were run.) In all, $19$ boxes lie in the region $A$, $8$ in $C$
+$24$ boxes drawn and between $1182$ and $1640$ for the $13$ added ones. The script is left as it was run, and so are its logs, except for a directory name in one line, see the
+remark before Table~\ref{tab:num-hashes}.) In all, $19$ boxes lie in the region $A$, $8$ in $C$
 and $10$ in $D$; $10$ are of level~$1$ and $27$ of level~$2$. They contain $25\,566$ cells of $\al_3$
 ($13\,005$ final cells and the $12\,561$ cells which the program bisected), $653\,270$ cells of $\al_5$ treated by
 Theorem~\ref{thm:mid}\,(c), and $547\,110$ cells of $|q|$ on which Theorem~\ref{thm:dec} is tried, its hypotheses
@@ -347,7 +347,11 @@ this defect.
 
 \smallskip
 The files of the computation are identified by the SHA-256 values of Table~\ref{tab:num-hashes}; the complete
-list is the file \texttt{SHA256SUMS.txt} of the archive (\url{https://doi.org/10.5281/zenodo.25266794}).
+list is the file \texttt{SHA256SUMS.txt} of the archive (\url{https://doi.org/10.5281/zenodo.25266794}). (In the six
+logs of \file{crosscheck_inner_v2.py} one line, line~$15$, prints the path of a file on the author's computer; a
+directory name in that path which was not written in ASCII characters has been shortened, by six bytes, so that the
+archive contains ASCII file names and texts only. Nothing else in these logs was changed; their values below are
+those of the files after this change, and the earlier values are listed in the file \texttt{README.md}.)
 
 % Not a float: the list is tall, and as a float it was moved behind the references.  It is set in place and may break
 % across pages (a file name is kept together with its digest).
@@ -398,17 +402,17 @@ list is the file \texttt{SHA256SUMS.txt} of the archive (\url{https://doi.org/10
 \noindent crosscheck\_inner\_v2.py {\normalfont\scriptsize(second implementation of the inner cells of $\mathrm{dec}(Q)$)}\par
 \nopagebreak\hspace*{1em}fa63fea07ec66048cb74f170ceccf06ff02e2545520897cb87d99e96517311b9\par
 \noindent crosscheck\_inner\_v2\_drx\_top13.log {\normalfont\scriptsize(run on the computation: no failure)}\par
-\nopagebreak\hspace*{1em}d8425fd59278b901a8841016391847d840b3aacac7a62e4ecc5e33df16e2f3b6\par
+\nopagebreak\hspace*{1em}f9ef938833d6030297a8bdd14ad6c7f20c81c67336d0cd60749381486584f6c3\par
 \noindent crosscheck\_inner\_v2\_drm\_top13.log {\normalfont\scriptsize(preceding run, before the allowance: one tiling check fails)}\par
-\nopagebreak\hspace*{1em}ac54a40ad2561ccbd434a22034d7742f511b7d2e0df1faf648b9b96280c2bd81\par
+\nopagebreak\hspace*{1em}d3e4590701c3cff39a920f0e90c5d257b5467b7c1e86d62fba0f5eaaf7c0c474\par
 \noindent crosscheck\_inner\_v2\_drm\_top13\_pilot\_box5.log {\normalfont\scriptsize(the box concerned, with the allowance)}\par
-\nopagebreak\hspace*{1em}bcfa58e0232ec2491c208aef6befa7f819a5404124269d0d832c4b30a6444674\par
+\nopagebreak\hspace*{1em}c2cfcf44f5ce5ce1b4325b7ca4e6f82b5f505cb6c92e0e6b730c6f1c1f4c5584\par
 \noindent crosscheck\_inner\_v2\_drl\_top13\_v3.log {\normalfont\scriptsize(previous computation: third run, no failure)}\par
-\nopagebreak\hspace*{1em}7f10f09c4385142e50517820f7535f610bd9f99d2ae0472913e5a48f095ff191\par
+\nopagebreak\hspace*{1em}ac85f0e939096b69252115ea995d1386404d9c037cbfe00f840cfe9dd6059258\par
 \noindent crosscheck\_inner\_v2\_drl\_top13\_v2.log {\normalfont\scriptsize(previous computation: second run, failure on $20$ cells of Mid)}\par
-\nopagebreak\hspace*{1em}094dccfca0959016f8a2f61c0f719fade9e74e3ff7f01d13db5fb299d9a71bc5\par
+\nopagebreak\hspace*{1em}18291e0910ff428ba4ea6bd7a2634fbb7845ef2bcc750c798dc4a8f79d7338c7\par
 \noindent crosscheck\_inner\_v2\_drl\_top13.log {\normalfont\scriptsize(previous computation: first run, the same failure and a count)}\par
-\nopagebreak\hspace*{1em}f4d570907fc101146a2387ae2adf10b3ccd73a59ddf5b5e5f14899ad2c128eac\par
+\nopagebreak\hspace*{1em}066ffb5059a0b6cab60092a50181be2d5e29704d3df20361b96cd101e6236f5c\par
 \noindent audit\_mid\_dec\_budget.py {\normalfont\scriptsize(inventory script for the comparisons of Mid, Dec and the levels)}\par
 \nopagebreak\hspace*{1em}2e1122b32c91269e64e388e58ee7ff903a3bbb58d696300f41930ede4b384be7\par
 \noindent audit\_mid\_dec\_budget\_drx.txt\par
